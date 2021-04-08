@@ -3,10 +3,10 @@
 if(!defined("PHB_HK")) die("Arquivo bloqueado."); 
 
 
-$database['host'] = "177.234.159.243";
+$database['host'] = "127.0.0.1";
 $database['porta'] = "3306";
-$database['usuario']  = "phb";
-$database['senha']  = "92712296";
+$database['usuario']  = "root";
+$database['senha']  = "";
 $database['db']  = "arcturus";
 
 date_default_timezone_set("America/Sao_Paulo");

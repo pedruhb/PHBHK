@@ -80,7 +80,7 @@ if (!PHBPermissoes::Check("gerenciamento_permissoes")) {
 													<th>Duckets Premiar</th>
 													<th>Diamantes Premiar</th>
 													<th>GOTW Premiar</th>
-													<th></th>
+													<?php if (PHBPermissoes::Check("gerenciamento_permissoes_editar")) { ?><th></th><?php } ?>
 												</tr>
 											</thead>
 											<tbody>
@@ -99,7 +99,7 @@ if (!PHBPermissoes::Check("gerenciamento_permissoes")) {
 														<td class="text-primary"><?= $permissao['premiar_duckets']; ?></td>
 														<td class="text-primary"><?= $permissao['premiar_diamantes']; ?></td>
 														<td class="text-primary"><?= $permissao['premiar_gotw']; ?></td>
-														<td class="text-primary"><a href="/gerenciamento-editarpermissao/<?= $permissao['id']; ?>"><img draggable="false" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVQ4jcWTOw4DIQxEh2jPRG13PhU1vhEV4mbeCuQQVssmRVwivZnxh4CbIiKb31pr4Y4bcK3Vaq1mZpZztpXgT/CxI6aqKKW8Re9ir604i3QpJWwLxBgH6OFHCVJKEBF0mJmvBYjIROQyCTNDVddOfvo557EFX34jxwz7/rzjXB/H5J2969bh/A/GtIXeKzNvf5gh8A0MAGGO+gQGgBNnXrPwXhYvmQAAAABJRU5ErkJggg=="></a></td>
+														<?php if (PHBPermissoes::Check("gerenciamento_permissoes_editar")) { ?><td class="text-primary"><a href="/gerenciamento-editarpermissao/<?= $permissao['id']; ?>"><img draggable="false" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVQ4jcWTOw4DIQxEh2jPRG13PhU1vhEV4mbeCuQQVssmRVwivZnxh4CbIiKb31pr4Y4bcK3Vaq1mZpZztpXgT/CxI6aqKKW8Re9ir604i3QpJWwLxBgH6OFHCVJKEBF0mJmvBYjIROQyCTNDVddOfvo557EFX34jxwz7/rzjXB/H5J2969bh/A/GtIXeKzNvf5gh8A0MAGGO+gQGgBNnXrPwXhYvmQAAAABJRU5ErkJggg=="></a></td><?php } ?>
 													</tr>
 												<?php } ?>
 											</tbody>

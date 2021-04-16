@@ -70,7 +70,7 @@ if (!isset($_SESSION['id_painel'])) {
 		if ($fetch = $obtemOnlinesHoje->fetch())
 			$maxOnlinesHoje = $fetch['onlines'];
 		else
-		$maxOnlinesHoje = 0;
+			$maxOnlinesHoje = 0;
 
 		/// Obtém o máximo de onlines de ontem.
 		$obtemOnlinesOntem = $db->prepare("SELECT onlines FROM graficos_phbplugin WHERE TIMESTAMP >= :menor AND TIMESTAMP <= :maior ORDER BY onlines DESC LIMIT 1");
@@ -81,7 +81,7 @@ if (!isset($_SESSION['id_painel'])) {
 		if ($fetch = $obtemOnlinesOntem->fetch())
 			$maxOnlinesOntem = $fetch['onlines'];
 		else
-		$maxOnlinesOntem = 0;
+			$maxOnlinesOntem = 0;
 
 		/// Obtém o máximo de quartos de hoje.
 		$obtemQuartosHoje = $db->prepare("SELECT quartos FROM graficos_phbplugin WHERE TIMESTAMP >= :menor AND TIMESTAMP <= :maior ORDER BY quartos DESC LIMIT 1");
@@ -151,10 +151,11 @@ if (!isset($_SESSION['id_painel'])) {
 												<div class="card-item-body">
 													<div class="card-item-stat">
 														<?php
-														if ($maxOnlinesOntem > $maxOnlinesHoje)
+														if ($maxOnlinesOntem > $maxOnlinesHoje) {
 															$porcentagem = "Queda de <b class=\"text-danger\">" . floor(($maxOnlinesHoje * 100) / $maxOnlinesOntem) . "%</b>";
-														else
-															$porcentagem = "Aumento de <b class=\"text-success\">" . floor(($maxOnlinesOntem * 100) / $maxOnlinesHoje) . "%</b>";
+														} else {
+															$porcentagem = "Aumento de <b class=\"text-success\">" . floor((($maxOnlinesHoje * 100) / $maxOnlinesOntem)-100) . "%</b>";
+														}
 														?>
 														<h4 class="font-weight-bold"><?= $maxOnlinesHoje; ?></h4>
 														<small><?= $porcentagem; ?> - Ontem: <?= $maxOnlinesOntem; ?></small>
@@ -204,14 +205,14 @@ if (!isset($_SESSION['id_painel'])) {
 												</div>
 												<div class="card-item-body">
 													<div class="card-item-stat">
-													<?php
+														<?php
 														if ($maxEventosOntem > $maxEventosHoje)
 															$porcentagem = "Queda de <b class=\"text-danger\">" . @floor(($maxEventosHoje * 100) / $maxEventosOntem) . "%</b>";
 														else
 															$porcentagem = "Aumento de <b class=\"text-success\">" . @floor(($maxEventosOntem * 100) / $maxEventosHoje) . "%</b>";
 														?>
 														<h4 class="font-weight-bold"><?= $maxEventosHoje; ?></h4>
-														<small><?= $porcentagem;?></small>
+														<small><?= $porcentagem; ?></small>
 													</div>
 												</div>
 											</div>

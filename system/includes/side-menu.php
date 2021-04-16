@@ -179,6 +179,11 @@
 										<a class="nav-sub-link" href="/gerenciamento-permissoes">Gerenciar Permissões</a>
 									</li>
 								<?php } ?>
+								<?php if (PHBPermissoes::Check("gerenciamento_textos")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/gerenciamento-textos">Gerenciar Textos</a>
+									</li>
+								<?php } ?>
 								<?php if (PHBPermissoes::Check("gerenciamento_catalogo_paginas")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/gerenciamento-catalogo-paginas">Gerenciar Catálogo</a>

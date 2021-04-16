@@ -2,9 +2,11 @@
 include_once $_SERVER['DOCUMENT_ROOT'] . '/system/global.php';
 if (!isset($_SESSION['id_painel'])) {
 	header("Location: /index");
+	die();
 }
 if (!PHBPermissoes::Check("mod_contasip") || !isset($_GET['ip'])) {
 	header("Location: /index");
+	die();
 }
 ?>
 <!DOCTYPE html>

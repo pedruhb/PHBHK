@@ -2,10 +2,11 @@
 include_once $_SERVER['DOCUMENT_ROOT'] . '/system/global.php';
 if (!isset($_SESSION['id_painel'])) {
 	header("Location: /index");
+	die();
 }
 if (!PHBPermissoes::Check("gerenciamento_catalogo_paginas_editar")) {
 	header("Location: /index");
-	return;
+	die();
 }
 ?>
 <!DOCTYPE html>

@@ -2,12 +2,15 @@
 include_once $_SERVER['DOCUMENT_ROOT'] . '/system/global.php';
 if (!isset($_SESSION['id_painel'])) {
 	header("Location: /index");
+	die();
 }
 if (!PHBPermissoes::Check("usuarios_grupos")) {
 	header("Location: /index");
+	die();
 }
 if (!isset($_GET['user_id'])) {
 	header("Location: /index");
+	die();
 }
 ?>
 <!DOCTYPE html>

@@ -2,6 +2,7 @@
 include_once $_SERVER['DOCUMENT_ROOT'] . '/system/global.php';
 if (!isset($_SESSION['id_painel'])) {
 	header("Location: /index");
+	die();
 }
 ?>
 <!DOCTYPE html>

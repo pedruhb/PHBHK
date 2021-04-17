@@ -7,7 +7,6 @@ if (!isset($_SESSION['id_painel'])) {
 if (!PHBPermissoes::Check("gerenciamento_textos_editar") || !isset($_GET['chave'])) {
 	header("Location: /index");
 	die();
-	return;
 }
 ?>
 <!DOCTYPE html>
@@ -100,7 +99,7 @@ if (!PHBPermissoes::Check("gerenciamento_textos_editar") || !isset($_GET['chave'
 									?>
 									<form method="post">
 										<div class="row row-sm">
-											<div class="col-md-6">
+											<div class="col-md-12">
 												<div class="form-group">
 													<p class="mg-b-10">Texto</p>
 													<input type="text" class="form-control" name="value" value="<?= $textos['value']; ?>">

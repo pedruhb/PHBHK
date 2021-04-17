@@ -96,6 +96,11 @@
 										<a class="nav-sub-link" href="/logs-eventos">Eventos Realizados</a>
 									</li>
 								<?php } ?>
+								<?php if (PHBPermissoes::Check("logs_login")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/logs-login">Log's de Login</a>
+									</li>
+								<?php } ?>
 							</ul>
 						</li>
 					<?php } ?>

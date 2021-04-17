@@ -77,7 +77,7 @@ if (!PHBPermissoes::Check("emblema_hospedados")) {
 											$apagaTexto->bindValue(':codigo', $_POST['codigo_emblema']);
 											$apagaTexto->execute();
 
-											unlink($config['CaminhoUploadEmblema'] . $_POST['codigo_emblema'] . '.gif');
+											PHBTools::removerArquivo($config[' '] . $_POST['codigo_emblema'] . '.gif');
 
 											PHBLogger::AddLog("Apagou o emblema \"" . $_POST['codigo_emblema'] . "\".");
 

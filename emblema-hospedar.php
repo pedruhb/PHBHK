@@ -89,7 +89,7 @@ if (!PHBPermissoes::Check("emblema_hospedar")) {
 													<span aria-hidden="true">&times;</span></button>
 													<strong>Erro!</strong> Já existe um emblema com o mesmo código hospedado no servidor.</div>';
 												} else {
-													if (move_uploaded_file($arquivo['tmp_name'], $config['CaminhoUploadEmblema'] . $codigo . '.gif')) {
+													if (PHBTools::mover_arquivo_upado($arquivo['tmp_name'], $config['CaminhoUploadEmblema'] . $codigo . '.gif')) {
 														$addTexts = $db->prepare('INSERT INTO `phb_hk_emblemas` (`user_id`, `codigo`, `nome`, `descricao`) VALUES (:usuario, :cod, :nome, :descr)');
 														$addTexts->bindParam(':cod', $codigo);
 														$addTexts->bindParam(':nome', $nome);

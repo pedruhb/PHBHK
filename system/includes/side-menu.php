@@ -242,7 +242,12 @@
 								<?php } ?>
 								<?php if (PHBPermissoes::Check("relatorio_eventos")) { ?>
 									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/relatorio-eventos">Eventos Realizados</a>
+										<a class="nav-sub-link" href="/relatorio-eventos">Eventos Realizados Total</a>
+									</li>
+								<?php } ?>
+								<?php if (PHBPermissoes::Check("relatorio_eventos")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/relatorio-eventosusuarios">Eventos Realizados Usuário</a>
 									</li>
 								<?php } ?>
 							</ul>

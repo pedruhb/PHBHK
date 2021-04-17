@@ -14,6 +14,22 @@ class PHBTools
         return $stmt->fetch()['username'];
     }
 
+    public static function UsuariosOnlines()
+    {
+        global $db;
+        $stmt = $db->prepare("SELECT id FROM users WHERE online = '1'");
+        $stmt->execute();
+        return $stmt->rowCount();
+    }
+
+    public static function QuartosAtivos()
+    {
+        global $db;
+        $stmt = $db->prepare("SELECT id FROM rooms WHERE users > 0");
+        $stmt->execute();
+        return $stmt->rowCount();
+    }
+
     public static function mover_arquivo_upado($arquivo, $path){
         global $config;
         
@@ -25,7 +41,7 @@ class PHBTools
         } else {
            return move_uploaded_file($arquivo, $path);
         }
-        
+
     }
 
     public static function removerArquivo($path){

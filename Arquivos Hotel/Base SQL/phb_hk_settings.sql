@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS `phb_hk_settings` (
   `descricao` varchar(500) DEFAULT 'Habbo'
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
--- Copiando dados para a tabela arcturus.phb_hk_settings: ~25 rows (aproximadamente)
+-- Copiando dados para a tabela arcturus.phb_hk_settings: ~31 rows (aproximadamente)
 /*!40000 ALTER TABLE `phb_hk_settings` DISABLE KEYS */;
 INSERT INTO `phb_hk_settings` (`chave`, `valor`, `descricao`) VALUES
 	('NomeHotel', 'Habbo', 'Nome do seu hotel, exemplo: Habbo'),
@@ -45,7 +45,13 @@ INSERT INTO `phb_hk_settings` (`chave`, `valor`, `descricao`) VALUES
 	('SeasonalID', '103', 'ID do GOTW usado em seu hotel'),
 	('CatalogPageLayouts', '\'default_3x3\',\'club_buy\',\'club_gift\',\'frontpage\',\'spaces\',\'recycler\',\'recycler_info\',\'recycler_prizes\',\'trophies\',\'plasto\',\'marketplace\',\'marketplace_own_items\',\'spaces_new\',\'soundmachine\',\'guilds\',\'guild_furni\',\'info_duckets\',\'info_rentables\',\'info_pets\',\'roomads\',\'single_bundle\',\'sold_ltd_items\',\'badge_display\',\'bots\',\'pets\',\'pets2\',\'pets3\',\'productpage1\',\'room_bundle\',\'recent_purchases\',\'default_3x3_color_grouping\',\'guild_forum\',\'vip_buy\',\'info_loyalty\',\'loyalty_vip_buy\',\'collectibles\',\'petcustomization\',\'frontpage_featured\'', 'Lista de layouts do catálogo separado por vírgula.'),
 	('ArcturusRCONPort', '3001', 'Port do Rcon do emulador'),
-	('ArcturusIP', '127.0.0.1', 'IP do emulador');
+	('ArcturusIP', '127.0.0.1', 'IP do emulador'),
+	('MetodoTransferenciaArquivos', 'muf', 'ftp ou muf (move_uploaded_files)'),
+	('FTP_IP', 'localhost', 'IP do servidor FTP.'),
+	('FTP_USER', 'phb', 'Usuário do servidor FTP.'),
+	('FTP_PASS', '123', 'Senha do servidor FTP.'),
+	('LinkImagemHospedada', 'https://localhost/images/%nome%.png', 'URL da imagem que o painel hospeda.'),
+	('CaminhoUploadImagem', 'C:\\Users\\pedro\\Documents\\GitHub\\teste\\', 'Com slash no final.');
 /*!40000 ALTER TABLE `phb_hk_settings` ENABLE KEYS */;
 
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;

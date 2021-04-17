@@ -58,8 +58,6 @@ if (!isset($_SESSION['id_painel'])) {
 		$maior_timestamp_ontem = strtotime(date('Y-m-d 23:59:00')) - 86400;
 		$maxOnlinesHoje = 0;
 		$maxOnlinesOntem = 0;
-		$maxQuartosHoje = 0;
-		$maxQuartosOntem = 0;
 		$maxEventosHoje = 0;
 		$maxEventosOntem = 0;
 
@@ -83,27 +81,6 @@ if (!isset($_SESSION['id_painel'])) {
 			$maxOnlinesOntem = $fetch['onlines'];
 		else
 			$maxOnlinesOntem = 0;
-
-		/// Obtém o máximo de quartos de hoje.
-		$obtemQuartosHoje = $db->prepare("SELECT quartos FROM graficos_phbplugin WHERE TIMESTAMP >= :menor AND TIMESTAMP <= :maior ORDER BY quartos DESC LIMIT 1");
-		$obtemQuartosHoje->bindParam(":maior", $maior_timestamp_hoje);
-		$obtemQuartosHoje->bindParam(":menor", $menor_timestamp_hoje);
-		$obtemQuartosHoje->execute();
-		if ($fetch = $obtemQuartosHoje->fetch())
-			$maxQuartosHoje = $fetch['quartos'];
-		else
-			$maxQuartosHoje = 0;
-
-		/// Obtém o máximo de quartos de ontem.
-		$obtemQuartosOntem = $db->prepare("SELECT quartos FROM graficos_phbplugin WHERE TIMESTAMP >= :menor AND TIMESTAMP <= :maior ORDER BY quartos DESC LIMIT 1");
-		$obtemQuartosOntem->bindParam(":maior", $maior_timestamp_ontem);
-		$obtemQuartosOntem->bindParam(":menor", $menor_timestamp_ontem);
-		$obtemQuartosOntem->execute();
-
-		if ($fetch = $obtemQuartosOntem->fetch())
-			$maxQuartosOntem = $fetch['quartos'];
-		else
-			$maxQuartosOntem = 0;
 
 		/// Obtém o máximo de eventos de ontem.
 		$obtemEventosOntem = $db->prepare("SELECT COUNT(*) as total FROM commandlogs WHERE command = :command AND TIMESTAMP >= :menor AND TIMESTAMP <= :maior");
@@ -146,16 +123,16 @@ if (!isset($_SESSION['id_painel'])) {
 													<i class="fas fa-users" style="color: #9b92ff;"></i>
 												</div>
 												<div class="card-item-title mb-2">
-													<label class="main-content-label tx-13 font-weight-bold mb-1">Usuários onlines</label>
-													<span class="d-block tx-12 mb-0 text-muted">Pico de hoje vs ontem</span>
+													<label class="main-content-label tx-13 font-weight-bold mb-1">Pico de usuários</label>
+													<span class="d-block tx-12 mb-0 text-muted">hoje vs ontem</span>
 												</div>
 												<div class="card-item-body">
 													<div class="card-item-stat">
 														<?php
 														if ($maxOnlinesOntem > $maxOnlinesHoje) {
-															$porcentagem = "Queda de <b class=\"text-danger\">" . floor(($maxOnlinesHoje * 100) / $maxOnlinesOntem) . "%</b>";
+															$porcentagem = "Queda de <b class=\"text-danger\">" . @floor(($maxOnlinesHoje * 100) / $maxOnlinesOntem) . "%</b>";
 														} else {
-															$porcentagem = "Aumento de <b class=\"text-success\">" . floor((($maxOnlinesHoje * 100) / $maxOnlinesOntem)-100) . "%</b>";
+															$porcentagem = "Aumento de <b class=\"text-success\">" . @floor((($maxOnlinesHoje * 100) / $maxOnlinesOntem)-100) . "%</b>";
 														}
 														?>
 														<h4 class="font-weight-bold"><?= $maxOnlinesHoje; ?></h4>
@@ -174,19 +151,13 @@ if (!isset($_SESSION['id_painel'])) {
 													<i class="fa fa-bed" style="color: #9b92ff;"></i>
 												</div>
 												<div class="card-item-title mb-2">
-													<label class="main-content-label tx-13 font-weight-bold mb-1">Quartos carregados</label>
-													<span class="d-block tx-12 mb-0 text-muted">Pico de hoje vs ontem</span>
+													<label class="main-content-label tx-13 font-weight-bold mb-1">Usuários online</label>
+													<span class="d-block tx-12 mb-0 text-muted">Em tempo real</span>
 												</div>
 												<div class="card-item-body">
 													<div class="card-item-stat">
-														<?php
-														if ($maxQuartosOntem > $maxQuartosHoje)
-															$porcentagem = "Queda de <b class=\"text-danger\">" . @floor(($maxQuartosHoje * 100) / $maxQuartosOntem) . "%</b>";
-														else
-															$porcentagem = "Aumento de <b class=\"text-success\">" . @floor(($maxQuartosOntem * 100) / $maxQuartosHoje) . "%</b>";
-														?>
-														<h4 class="font-weight-bold"><?= $maxQuartosHoje; ?></h4>
-														<small><?= $porcentagem; ?></small>
+														<h4 class="font-weight-bold"><?= PHBTools::UsuariosOnlines(); ?></h4>
+														<small>Em <?= PHBTools::QuartosAtivos() ?> quartos.</small>
 													</div>
 												</div>
 											</div>
@@ -213,7 +184,7 @@ if (!isset($_SESSION['id_painel'])) {
 															$porcentagem = "Aumento de <b class=\"text-success\">" . @floor(($maxEventosOntem * 100) / $maxEventosHoje) . "%</b>";
 														?>
 														<h4 class="font-weight-bold"><?= $maxEventosHoje; ?></h4>
-														<small><?= $porcentagem; ?></small>
+														<small><?= $porcentagem; ?> - Ontem: <?= $maxEventosOntem; ?></small>
 													</div>
 												</div>
 											</div>

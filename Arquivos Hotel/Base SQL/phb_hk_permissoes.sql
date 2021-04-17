@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS `phb_hk_permissoes` (
   `id` int(11) DEFAULT NULL,
   `login` enum('0','1') DEFAULT '1',
   `noticia_escrever` enum('0','1') DEFAULT '1',
+  `logs_login` enum('0','1') DEFAULT '1',
   `noticia_historico` enum('0','1') DEFAULT '1',
   `noticia_apagar` enum('0','1') DEFAULT '1',
   `noticia_editar` enum('0','1') DEFAULT '1',
@@ -24,6 +25,7 @@ CREATE TABLE IF NOT EXISTS `phb_hk_permissoes` (
   `gerenciamento_catalogo_paginas` enum('0','1') DEFAULT '1',
   `gerenciamento_catalogo_items` enum('0','1') DEFAULT '1',
   `gerenciamento_catalogo_paginas_apagar` enum('0','1') DEFAULT '1',
+  `gerenciamento_hospedarimagem` enum('0','1') DEFAULT '1',
   `gerenciamento_catalogo_paginas_editar` enum('0','1') DEFAULT '1',
   `gerenciamento_catalogo_item_editar` enum('0','1') DEFAULT '1',
   `gerenciamento_catalogo_item_apagar` enum('0','1') DEFAULT '1',
@@ -74,10 +76,16 @@ CREATE TABLE IF NOT EXISTS `phb_hk_permissoes` (
   `raros_apagar` enum('0','1') DEFAULT '1',
   `relatorio_onlines` enum('0','1') DEFAULT '1',
   `relatorio_quartos` enum('0','1') DEFAULT '1',
-  `relatorio_eventos` enum('0','1') DEFAULT '1'
+  `relatorio_eventos` enum('0','1') DEFAULT '1',
+  `gerenciamento_textos` enum('0','1') DEFAULT '1',
+  `gerenciamento_textos_editar` enum('0','1') DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela arcturus.phb_hk_permissoes: ~0 rows (aproximadamente)
+/*!40000 ALTER TABLE `phb_hk_permissoes` DISABLE KEYS */;
+INSERT INTO `phb_hk_permissoes` (`id`, `login`, `noticia_escrever`, `logs_login`, `noticia_historico`, `noticia_apagar`, `noticia_editar`, `logs_conversas`, `logs_console`, `gerenciamento_catalogo_paginas`, `gerenciamento_catalogo_items`, `gerenciamento_catalogo_paginas_apagar`, `gerenciamento_hospedarimagem`, `gerenciamento_catalogo_paginas_editar`, `gerenciamento_catalogo_item_editar`, `gerenciamento_catalogo_item_apagar`, `gerenciamento_enviaralertastaff`, `logs_comprasdequarto`, `logs_pay`, `logs_staffs`, `logs_trocas`, `logs_raros`, `logs_hk`, `logs_marketplace`, `logs_escolhermobis`, `logs_trocadenome`, `logs_eventos`, `emblema_hospedar`, `emblema_hospedados`, `emblema_editar`, `emblema_apagar`, `mod_filtro`, `mod_filtro_adicionar`, `mod_filtro_apagar`, `mod_bans`, `mod_bans_apagar`, `mod_ip`, `mod_contasip`, `usuarios_buscar`, `usuarios_emblemas`, `usuarios_emblemas_apagar`, `usuarios_quartos`, `usuarios_editar`, `usuarios_informacoes`, `usuarios_editar_rank`, `usuarios_online`, `usuarios_staffs`, `usuarios_inventario`, `usuarios_items`, `usuarios_grupos`, `usuarios_ltds`, `usuarios_fakes`, `gerenciamento_arquivos`, `gerenciamento_bancodedados`, `gerenciamento_permissoes`, `gerenciamento_permissoes_editar`, `raros_adicionar`, `raros_adicionados`, `raros_adicionados_apagar`, `raros_editar`, `raros_apagar`, `relatorio_onlines`, `relatorio_quartos`, `relatorio_eventos`, `gerenciamento_textos`, `gerenciamento_textos_editar`) VALUES
+	(17, '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1');
+/*!40000 ALTER TABLE `phb_hk_permissoes` ENABLE KEYS */;
 
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
 /*!40014 SET FOREIGN_KEY_CHECKS=IF(@OLD_FOREIGN_KEY_CHECKS IS NULL, 1, @OLD_FOREIGN_KEY_CHECKS) */;

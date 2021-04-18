@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS `phb_hk_settings` (
   `descricao` varchar(500) DEFAULT 'Habbo'
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
--- Copiando dados para a tabela arcturus.phb_hk_settings: ~31 rows (aproximadamente)
+-- Copiando dados para a tabela arcturus.phb_hk_settings: ~33 rows (aproximadamente)
 /*!40000 ALTER TABLE `phb_hk_settings` DISABLE KEYS */;
 INSERT INTO `phb_hk_settings` (`chave`, `valor`, `descricao`) VALUES
 	('NomeHotel', 'Habbo', 'Nome do seu hotel, exemplo: Habbo'),
@@ -50,8 +50,10 @@ INSERT INTO `phb_hk_settings` (`chave`, `valor`, `descricao`) VALUES
 	('FTP_IP', 'localhost', 'IP do servidor FTP.'),
 	('FTP_USER', 'phb', 'Usuário do servidor FTP.'),
 	('FTP_PASS', '123', 'Senha do servidor FTP.'),
-	('LinkImagemHospedada', 'https://localhost/images/%nome%.png', 'URL da imagem que o painel hospeda.'),
-	('CaminhoUploadImagem', 'C:\\Users\\pedro\\Documents\\GitHub\\teste\\', 'Com slash no final.');
+	('LinkImagemHospedada', 'https://localhost/images/%nome%', 'URL da imagem que o painel hospeda.'),
+	('CaminhoUploadImagem', 'C:\\Users\\pedro\\Documents\\GitHub\\teste\\', 'Com slash no final.'),
+	('PasswordHash', 'phphash', 'md5 ou phphash'),
+	('RanksVIP', '1,2,3,4', 'Separado por vírgulas.');
 /*!40000 ALTER TABLE `phb_hk_settings` ENABLE KEYS */;
 
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;

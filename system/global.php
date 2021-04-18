@@ -32,3 +32,6 @@ if(isset($_SESSION['id_painel'])){
 foreach (glob($_SERVER['DOCUMENT_ROOT']."/system/classes/*.php") as $arquivo) {
     require_once $_SERVER['DOCUMENT_ROOT']."/system/classes/".basename($arquivo);
 }
+
+/// Verificação de VIP's vencidos
+PHBVIP::VerificarVipsVencidos();

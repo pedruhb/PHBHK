@@ -211,7 +211,7 @@
 					<?php } ?>
 					<?php if (PHBPermissoes::Categoria("raros")) { ?>
 						<li class="nav-item">
-							<a class="nav-link with-sub" href="#"><span class="shape1"></span><span class="shape2"></span><i class="fa fa-star sidemenu-icon"></i><span class="sidemenu-label">Raros LTD</span><i class="angle fe fe-chevron-right"></i></a>
+							<a class="nav-link with-sub" href="#"><span class="shape1"></span><span class="shape2"></span><i class="fa fa-shopping-cart sidemenu-icon"></i><span class="sidemenu-label">Raros LTD</span><i class="angle fe fe-chevron-right"></i></a>
 							<ul class="nav-sub">
 								<?php if (PHBPermissoes::Check("raros_adicionar")) { ?>
 									<li class="nav-sub-item">
@@ -248,6 +248,28 @@
 								<?php if (PHBPermissoes::Check("relatorio_eventos")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/relatorio-eventosusuarios">Eventos Realizados Usuário</a>
+									</li>
+								<?php } ?>
+							</ul>
+						</li>
+					<?php } ?>
+					<?php if (PHBPermissoes::Categoria("vips")) { ?>
+						<li class="nav-item">
+							<a class="nav-link with-sub" href="#"><span class="shape1"></span><span class="shape2"></span><i class="fa fa-star sidemenu-icon"></i><span class="sidemenu-label">Usuários VIP</span><i class="angle fe fe-chevron-right"></i></a>
+							<ul class="nav-sub">
+								<?php if (PHBPermissoes::Check("vips_adicionar")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/vips-adicionar">Adicionar usuário</a>
+									</li>
+								<?php } ?>
+								<?php if (PHBPermissoes::Check("vips_usuarios")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/vips-usuarios">Visualizar usuários</a>
+									</li>
+								<?php } ?>
+								<?php if (PHBPermissoes::Check("vips_logs")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/vips-logs">Log's Vips</a>
 									</li>
 								<?php } ?>
 							</ul>

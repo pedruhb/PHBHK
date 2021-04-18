@@ -4,8 +4,7 @@ if (!isset($_SESSION['id_painel'])) {
 	header("Location: /index");
 	die();
 }
-if(!PHBPermissoes::Check("noticia_historico"))
-{
+if (!PHBPermissoes::Check("vips_logs")) {
 	header("Location: /index");
 	die();
 }
@@ -17,13 +16,13 @@ if(!PHBPermissoes::Check("noticia_historico"))
 <head>
 	<meta charset="utf-8">
 	<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
-	<title><?= $config['NomeHotel']; ?> - Histórico de notícias</title>
+	<title><?= $config['NomeHotel']; ?> - Histórico de VIP's</title>
 	<meta name="author" content="PHB">
 	<meta name="keywords" content="<?= $config['WebsiteKeywords']; ?> ">
 	<!-- Favicon -->
 	<link rel="icon" href="<?= $config['Favicon']; ?>" type="image/x-icon" />
 	<!-- Title -->
-	<title><?= $config['NomeHotel']; ?> - Histórico de notícias</title>
+	<title><?= $config['NomeHotel']; ?> - Histórico de VIP's</title>
 	<!-- Bootstrap css-->
 	<link href="/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 	<!-- Icons css-->
@@ -46,8 +45,8 @@ if(!PHBPermissoes::Check("noticia_historico"))
 	<link href="/assets/switcher/demo.css" rel="stylesheet">
 	<!-- Mutipleselect css-->
 	<link rel="stylesheet" href="/assets/plugins/multipleselect/multiple-select.css">
-	<!-- Internal Datetimepicker-slider css -->
-	<link href="/assets/plugins/amazeui-datetimepicker/css/amazeui.datetimepicker.css" rel="stylesheet">
+	<!-- Internal DataTables css-->
+	<link href="/assets/plugins/datatable/dataTables.bootstrap4.min.css" rel="stylesheet" />
 </head>
 
 <body class="main-body leftmenu <?= $config['TemaHK']; ?>-theme">
@@ -62,7 +61,44 @@ if(!PHBPermissoes::Check("noticia_historico"))
 			<div class="container-fluid">
 				<div class="inner-body">
 					<!-- Row -->
-					
+					<div class="row row-sm">
+						<div class="col-lg-12 mt-xl-4">
+							<div class="card custom-card overflow-hidden">
+								<div class="card-body">
+									<div>
+										<h6 class="main-content-label mb-1">Histórico de VIP's</h6>
+										<p class="text-muted card-sub-title">Veja aqui as o histórico de VIP's.</p>
+									</div>
+									<div class="table-responsive">
+										<table class="table" id="example1">
+											<thead>
+												<tr>
+													<th class="wd-25p">Usuário</th>
+													<th class="wd-15p">Staff</th>
+													<th class="wd-15p">Log</th>
+													<th class="wd-20p">Data</th>
+												</tr>
+											</thead>
+											<tbody>
+												<?php
+												$obtemLogs = $db->prepare("SELECT phb_hk_vips_logs.*, u1.username AS staff, u2.username AS usuario FROM phb_hk_vips_logs, users u1, users u2 WHERE u1.id = staff_id AND u2.id = user_id ORDER BY id DESC");
+												$obtemLogs->execute();
+												while ($log = $obtemLogs->fetch()) {
+												?>
+													<tr>
+														<td class="text-primary"><?= $log['staff']; ?></td>
+														<td class="text-primary"><?= $log['usuario']; ?></td>
+														<td class="text-primary"><?= $log['log']; ?></td>
+														<td class="text-primary"><?= date("d/m/y H:i", $log['time']); ?></td>
+													</tr>
+												<?php } ?>
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
 					<!-- End Row -->
 				</div>
 			</div>
@@ -98,8 +134,12 @@ if(!PHBPermissoes::Check("noticia_historico"))
 	<!-- Internal Morris js -->
 	<script src="/assets/plugins/raphael/raphael.min.js"></script>
 	<script src="/assets/plugins/morris.js/morris.min.js"></script>
-	<!-- Internal Dashboard js-->
-	<script src="/assets/js/index.js"></script>
+	<!-- Internal Data Table js -->
+	<script src="/assets/plugins/datatable/jquery.dataTables.min.js"></script>
+	<script src="/assets/plugins/datatable/dataTables.bootstrap4.min.js"></script>
+	<script src="/assets/plugins/datatable/dataTables.responsive.min.js"></script>
+	<script src="/assets/plugins/datatable/fileexport/dataTables.buttons.min.js"></script>
+	<script src="/assets/js/table-data.js"></script>
 </body>
 
 </html>

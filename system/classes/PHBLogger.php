@@ -113,4 +113,17 @@ class PHBLogger
         $stmt->bindParam(':data', $data);
         $stmt->execute();
     }
+
+    public static function AddVipLog($mensagem, $usuario){
+        global $_SESSION;
+        global $db;
+        $data = time();
+        $stmt = $db->prepare("INSERT INTO `phb_hk_vips_logs` (`staff_id`, `user_id`, `log`, `time`) VALUES (:staff, :user, :logs, :tim);");
+        $stmt->bindParam(':staff', $_SESSION['id_painel']);
+        $stmt->bindParam(':user', $usuario);
+        $stmt->bindParam(':logs', $mensagem);
+        $stmt->bindParam(':tim', $data);
+        $stmt->execute();
+    }
+
 }

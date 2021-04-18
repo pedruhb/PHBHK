@@ -104,7 +104,7 @@ function LoginError($mensagem)
                                                         if ($stmt->RowCount() == 1) {
                                                             $userdb = $stmt->fetch();
                                                             $passwordDb = $userdb['password'];
-                                                            if (password_verify($senha, $passwordDb)) {
+                                                            if (PHBTools::check_pass($senha, $passwordDb)) {
                                                                 if ($userdb['login'] == '0') {
                                                                     LoginError("Você não pode acessar o painel, seu rank não é o suficente.");
                                                                 } else {

@@ -79,11 +79,11 @@ if (!PHBPermissoes::Check("gerenciamento_hospedarimagem")) {
 												<strong>Erro!</strong> A extensão do arquivo deve ser em .gif, .png ou .jpg</div>';
 											} else {
 												if (PHBTools::mover_arquivo_upado($arquivo['tmp_name'], $config['CaminhoUploadImagem'] . $nome . $extensao_arquivo)) {
-													PHBLogger::AddLog("Hospedou a imagem " . str_replace("%nome%", $nome, $config['LinkImagemHospedada']) . ".");
+													PHBLogger::AddLog("Hospedou a imagem " . str_replace("%nome%", $nome . $extensao_arquivo, $config['LinkImagemHospedada']) . ".");
 													echo '<div class="alert alert-solid-success" role="alert">
 														<button aria-label="Close" class="close" data-dismiss="alert" type="button">
 														<span aria-hidden="true">&times;</span></button>
-														<strong>Sucesso!</strong> ' . str_replace("%nome%", $nome, $config['LinkImagemHospedada']) . '</div>';
+														<strong>Sucesso!</strong> ' . str_replace("%nome%", $nome . $extensao_arquivo, $config['LinkImagemHospedada']) . '</div>';
 												} else {
 													echo '<div class="alert alert-solid-danger" role="alert">
 														<button aria-label="Close" class="close" data-dismiss="alert" type="button">

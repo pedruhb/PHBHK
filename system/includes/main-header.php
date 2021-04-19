@@ -111,7 +111,7 @@
 					</div>
 					<div class="dropdown main-profile-menu">
 						<a class="d-flex" href="#">
-							<span class="main-img-user"><img alt="avatar" style="height: 75px;margin-top: -20px;" src="<?= $config['AvatarImageURL']; ?>?figure=<?= $myUser['look']; ?>&action=std&gesture=std&direction=2&head_direction=2&size=&headonly=1&img_format=png"></span>
+							<span class="main-img-user"><img alt="avatar" style="height: 115px;margin-top: -20px;" src="<?= $config['AvatarImageURL']; ?>?figure=<?= $myUser['look']; ?>&action=std&gesture=std&direction=2&head_direction=2&size=&headonly=1&img_format=png"></span>
 						</a>
 						<div class="dropdown-menu">
 							<div class="header-navheading">

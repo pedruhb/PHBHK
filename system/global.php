@@ -33,5 +33,8 @@ foreach (glob($_SERVER['DOCUMENT_ROOT']."/system/classes/*.php") as $arquivo) {
     require_once $_SERVER['DOCUMENT_ROOT']."/system/classes/".basename($arquivo);
 }
 
+/// Database
+PHBDatabase::checkDB();
+
 /// Verificação de VIP's vencidos
 PHBVIP::VerificarVipsVencidos();

@@ -169,7 +169,7 @@
 						<li class="nav-item">
 							<a class="nav-link with-sub" href="#"><span class="shape1"></span><span class="shape2"></span><i class="fas fa-cogs sidemenu-icon"></i><span class="sidemenu-label">Gerenciamento</span><i class="angle fe fe-chevron-right"></i></a>
 							<ul class="nav-sub">
-							<?php if (PHBPermissoes::Check("gerenciamento_hospedarimagem")) { ?>
+								<?php if (PHBPermissoes::Check("gerenciamento_hospedarimagem")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/gerenciamento-hospedarimagem">Hospedar Imagem</a>
 									</li>
@@ -177,6 +177,11 @@
 								<?php if (PHBPermissoes::Check("gerenciamento_arquivos")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/gerenciamento-arquivos">Gerenciar Arquivos</a>
+									</li>
+								<?php } ?>
+								<?php if (PHBPermissoes::Check("gerenciamento_emulador")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/gerenciamento-emulador">Gerenciar Emulador</a>
 									</li>
 								<?php } ?>
 								<?php if (PHBPermissoes::Check("gerenciamento_bancodedados")) { ?>

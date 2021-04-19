@@ -88,7 +88,7 @@ if (!PHBPermissoes::Check("usuarios_staffs")) {
 												while ($log = $obtemLogs->fetch()) {
 												?>
 													<tr>
-														<td class="text-primary"><img style="padding-top: 0px;/*margin-bottom: -40px;*/width: 85px;height: 90px;object-fit: cover;object-position: center;" src="<?= $config['AvatarImageURL']; ?>?figure=<?= $log['look']; ?>&action=std&gesture=std&direction=2&head_direction=2&size=&headonly=1&img_format=png"></td>
+														<td class="text-primary"><img style="width: 97px;height: 59px;padding-top: 0;margin-top: -19px;object-fit: none;object-position: top;" src="<?= $config['AvatarImageURL']; ?>?figure=<?= $log['look']; ?>&action=std&gesture=std&direction=2&head_direction=2&size=&headonly=1&img_format=png"></td>
 														<td class="text-primary"><?= $log['username']; ?></td>
 														<td class="text-primary"><?= $log['mail']; ?></td>
 														<td class="text-primary"><?= $log['rank']; ?></td>

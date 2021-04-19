@@ -83,28 +83,18 @@ if (!isset($_SESSION['id_painel'])) {
 			$maxOnlinesOntem = 0;
 
 		/// Obtém o máximo de eventos de ontem.
-		$obtemEventosOntem = $db->prepare("SELECT COUNT(*) as total FROM commandlogs WHERE command = :command AND TIMESTAMP >= :menor AND TIMESTAMP <= :maior");
-		$obtemEventosOntem->bindParam(":maior", $maior_timestamp_ontem);
-		$obtemEventosOntem->bindParam(":menor", $menor_timestamp_ontem);
+		$obtemEventosOntem = $db->prepare("SELECT phbcommandlogs.timestamp FROM phbcommandlogs,commandlogs WHERE commandlogs.timestamp = phbcommandlogs.timestamp AND commandlogs.user_id = phbcommandlogs.user_id AND commandlogs.command = :command AND commandlogs.succes = 'yes' AND DATE_FORMAT(FROM_UNIXTIME(phbcommandlogs.timestamp), '%Y-%m-%d') = :data");
+		$obtemEventosOntem->bindValue(":data", date("Y-m-d", strtotime('- 1 day')));
 		$obtemEventosOntem->bindParam(":command", $config['ClasseComandoEventAlert']);
 		$obtemEventosOntem->execute();
-
-		if ($fetch = $obtemEventosOntem->fetch())
-			$maxEventosOntem = $fetch['total'];
-		else
-			$maxEventosOntem = 0;
+		$maxEventosOntem = $obtemEventosOntem->rowCount();
 
 		/// Obtém o máximo de eventos de hoje.
-		$obtemEventosHoje = $db->prepare("SELECT COUNT(*) as total FROM commandlogs WHERE command = :command AND TIMESTAMP >= :menor AND TIMESTAMP <= :maior");
-		$obtemEventosHoje->bindParam(":maior", $maior_timestamp_hoje);
-		$obtemEventosHoje->bindParam(":menor", $maior_timestamp_hoje);
+		$obtemEventosHoje = $db->prepare("SELECT phbcommandlogs.timestamp FROM phbcommandlogs,commandlogs WHERE commandlogs.timestamp = phbcommandlogs.timestamp AND commandlogs.user_id = phbcommandlogs.user_id AND commandlogs.command = :command AND commandlogs.succes = 'yes' AND DATE_FORMAT(FROM_UNIXTIME(phbcommandlogs.timestamp), '%Y-%m-%d') = :data");
+		$obtemEventosHoje->bindValue(":data", date("Y-m-d"));
 		$obtemEventosHoje->bindParam(":command", $config['ClasseComandoEventAlert']);
 		$obtemEventosHoje->execute();
-
-		if ($fetch = $obtemEventosHoje->fetch())
-			$maxEventosHoje = $fetch['total'];
-		else
-			$maxEventosHoje = 0;
+		$maxEventosHoje = $obtemEventosHoje->rowCount();
 
 		?>
 		<div class="main-content side-content pt-0">
@@ -130,9 +120,21 @@ if (!isset($_SESSION['id_painel'])) {
 													<div class="card-item-stat">
 														<?php
 														if ($maxOnlinesOntem > $maxOnlinesHoje) {
-															$porcentagem = "Queda de <b class=\"text-danger\">" . @floor(($maxOnlinesHoje * 100) / $maxOnlinesOntem) . "%</b>";
+															$porcentagem = "Queda de <b class=\"text-danger\">";
+															$time = @floor(((($maxOnlinesOntem - $maxOnlinesHoje) * 100) / $maxOnlinesOntem));
+															if ($time > 0)
+																$porcentagem .= $time;
+															else
+																$porcentagem .= '0';
+															$porcentagem .= "%</b>";
 														} else {
-															$porcentagem = "Aumento de <b class=\"text-success\">" . @floor((($maxOnlinesHoje * 100) / $maxOnlinesOntem)-100) . "%</b>";
+															$porcentagem = "Aumento de <b class=\"text-success\">";
+															$time = @floor((($maxOnlinesHoje * 100) / $maxOnlinesOntem) - 100);
+															if ($time > 0)
+																$porcentagem .= $time;
+															else
+																$porcentagem .= '0';
+															$porcentagem .= "%</b>";
 														}
 														?>
 														<h4 class="font-weight-bold"><?= $maxOnlinesHoje; ?></h4>
@@ -178,10 +180,23 @@ if (!isset($_SESSION['id_painel'])) {
 												<div class="card-item-body">
 													<div class="card-item-stat">
 														<?php
-														if ($maxEventosOntem > $maxEventosHoje)
-															$porcentagem = "Queda de <b class=\"text-danger\">" . @floor(($maxEventosHoje * 100) / $maxEventosOntem) . "%</b>";
-														else
-															$porcentagem = "Aumento de <b class=\"text-success\">" . @floor(($maxEventosOntem * 100) / $maxEventosHoje) . "%</b>";
+														if ($maxEventosOntem > $maxEventosHoje) {
+															$porcentagem = "Queda de <b class=\"text-danger\">";
+															$time = @floor(((($maxEventosOntem - $maxEventosHoje) * 100) / $maxEventosOntem));
+															if ($time > 0)
+																$porcentagem .= $time;
+															else
+																$porcentagem .= '0';
+															$porcentagem .= "%</b>";
+														} else {
+															$porcentagem = "Aumento de <b class=\"text-success\">";
+															$time = @floor((($maxEventosHoje * 100) / $maxEventosOntem) - 100);
+															if ($time > 0)
+																$porcentagem .= $time;
+															else
+																$porcentagem .= '0';
+															$porcentagem .= "%</b>";
+														}
 														?>
 														<h4 class="font-weight-bold"><?= $maxEventosHoje; ?></h4>
 														<small><?= $porcentagem; ?> - Ontem: <?= $maxEventosOntem; ?></small>
@@ -293,7 +308,7 @@ if (!isset($_SESSION['id_painel'])) {
 											<tr>
 												<td class="wd-5p">
 													<div class="main-img-user avatar-md">
-														<img style="margin-top: -20px;height: 195%;" alt="avatar" class="rounded-circle mr-3" src="<?= $config['AvatarImageURL']; ?>?figure=<?= $msg['look']; ?>&action=std&gesture=std&direction=2&head_direction=2&size=&headonly=1&img_format=png">
+														<img style="margin-top: -24px;height: 300%;" alt="avatar" class="rounded-circle mr-3" src="<?= $config['AvatarImageURL']; ?>?figure=<?= $msg['look']; ?>&action=std&gesture=std&direction=2&head_direction=2&size=&headonly=1&img_format=png">
 													</div>
 												</td>
 												<td>

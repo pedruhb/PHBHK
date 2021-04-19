@@ -204,8 +204,11 @@
 										<a class="nav-sub-link" href="/gerenciamento-enviaralertastaff">Alerta Staff</a>
 									</li>
 								<?php } ?>
-
-								
+								<?php if (PHBPermissoes::Check("gerenciamento_addmobis")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/gerenciamento-addmobis">Adicionar Mobis</a>
+									</li>
+								<?php } ?>
 							</ul>
 						</li>
 					<?php } ?>

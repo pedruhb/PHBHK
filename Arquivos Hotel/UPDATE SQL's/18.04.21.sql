@@ -1,6 +1,5 @@
 ALTER TABLE `phb_hk_permissoes`
-	ADD COLUMN `gerenciamento_addmobis` ENUM('0','1') NULL DEFAULT '1' AFTER `vips_usuarios_remover`,
-	DROP COLUMN `gerenciamento_baixarmobis`;
+	ADD COLUMN `gerenciamento_addmobis` ENUM('0','1') NULL DEFAULT '1' AFTER `vips_usuarios_remover`;
 
 
 ALTER TABLE `phb_hk_settings`

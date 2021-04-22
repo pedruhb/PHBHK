@@ -301,7 +301,7 @@ $userSettings = $pegaUsersSettings->fetch();
 														}
 													}
 
-													$diferencaConquistas = $_POST['achievement_score']-$userSettings['achievement_score'];
+													$diferencaConquistas = $_POST['achievement_score'] - $userSettings['achievement_score'];
 													$updateConquistas = json_decode(PHBSocket::SendMessage(json_encode(['key' => 'updateuser', 'data' => ['user_id' => $userId, 'achievement_score' => $diferencaConquistas]])));
 													if ($updateConquistas->status == "0") {
 														$editarUsuarioSettings = $db->prepare("UPDATE users_settings SET respects_received = :respects_received WHERE user_id = :userid");
@@ -321,7 +321,7 @@ $userSettings = $pegaUsersSettings->fetch();
 													echo '<div class="alert alert-solid-success" role="alert">
 												<button aria-label="Close" class="close" data-dismiss="alert" type="button">
 												<span aria-hidden="true">&times;</span></button>
-												<strong>Sucesso!</strong> Usuário editado com sucesso..</div>';
+												<strong>Sucesso!</strong> Usuário editado com sucesso.</div>';
 												}
 											} else {
 												echo '<div class="alert alert-solid-danger" role="alert">
@@ -434,7 +434,88 @@ $userSettings = $pegaUsersSettings->fetch();
 							</div>
 						</div>
 						<!-- End Row -->
+					<?php }
+					if (PHBPermissoes::Check("usuarios_editar_creditos")) { ?>
+						<div class="row row-sm mt-xl-2">
+							<div class="col-lg-12 col-md-12">
+								<div class="card custom-card">
+									<div class="card-body">
+										<div>
+											<h6 class="main-content-label mb-1">Editando créditos do usuário</h6>
+											<p class="text-muted card-sub-title">Edite as moedas do usuário</p>
+										</div>
+										<?php
+										if (isset($_POST['atualizar-creditos'])) {
+
+											$erro = false;
+											$diferencaCreditos = $_POST['credits'] - $user['credits'];
+											
+											if (!PHBSocket::SendMessage(json_encode(['key' => 'givecredits', 'data' => ['user_id' => $user['id'], 'credits' => $diferencaCreditos]])))
+												$erro = true;
+
+											foreach ($_POST as $field => $value) {
+												if (substr($field, 0, 9) === "currency_") {
+
+													$currencyId = str_replace("currency_", "", $field);
+
+													$obtemCurrency = $db->prepare("SELECT amount FROM users_currency WHERE user_id = :user AND type = :tipo");
+													$obtemCurrency->bindValue(":user", $user['id']);
+													$obtemCurrency->bindValue(":tipo", $currencyId);
+													$obtemCurrency->execute();
+													$currency = $obtemCurrency->fetch();
+
+													$diferencaCurrency = $value - $currency['amount'];
+													if (!PHBSocket::SendMessage(json_encode(['key' => 'givepoints', 'data' => ['user_id' => $user['id'], 'points' => $diferencaCurrency, 'type' => $currencyId]])))
+														$erro = true;
+												}
+											}
+
+											if ($erro) {
+												echo '<div class="alert alert-solid-danger" role="alert">
+												<button aria-label="Close" class="close" data-dismiss="alert" type="button">
+												<span aria-hidden="true">&times;</span></button>
+												<strong>Erro!</strong> Verifique se o emulador está ligado.</div>';
+											} else {
+												$user['credits'] = $_POST['credits'];
+												PHBLogger::AddLog("Editou os créditos do usuário " . $user['username'] . " (" . $user['id'] . ")");
+												echo '<div class="alert alert-solid-success" role="alert">
+												<button aria-label="Close" class="close" data-dismiss="alert" type="button">
+												<span aria-hidden="true">&times;</span></button>
+												<strong>Sucesso!</strong> Créditos editado com sucesso..</div>';
+											}
+										}
+										?>
+										<form method="post">
+											<div class="row row-sm">
+												<div class="col-md-2">
+													<div class="form-group">
+														<p class="mg-b-10">Créditos</p>
+														<input type="text" class="form-control" name="credits" value="<?= $user['credits']; ?>">
+													</div>
+												</div>
+												<?php
+												$obtemCurrency = $db->prepare("SELECT * FROM users_currency WHERE user_id = :user");
+												$obtemCurrency->bindValue(":user", $user['id']);
+												$obtemCurrency->execute();
+												while ($currency = $obtemCurrency->fetch()) {
+												?>
+													<div class="col-md-2">
+														<div class="form-group">
+															<p class="mg-b-10"><?= $config['NomeCurrency.' . $currency['type']]; ?></p>
+															<input type="text" class="form-control" name="currency_<?= $currency['type']; ?>" value="<?= $currency['amount']; ?>">
+														</div>
+													</div>
+												<?php } ?>
+											</div>
+											<button type="submit" class="btn ripple btn-primary" name="atualizar-creditos" style="float: right;margin-top: 15px;">Salvar Alterações</button>
+										</form>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- End Row -->
 					<?php } ?>
+
 				</div>
 			</div>
 		</div>

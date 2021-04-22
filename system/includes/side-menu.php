@@ -147,6 +147,11 @@
 						<li class="nav-item">
 							<a class="nav-link with-sub" href="#"><span class="shape1"></span><span class="shape2"></span><i class="fas fa-users sidemenu-icon"></i><span class="sidemenu-label">Usuários</span><i class="angle fe fe-chevron-right"></i></a>
 							<ul class="nav-sub">
+								<?php if (PHBPermissoes::Check("usuarios_darcreditos")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/usuarios-darcreditos">Dar créditos</a>
+									</li>
+								<?php } ?>
 								<?php if (PHBPermissoes::Check("usuarios_online")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/usuarios-online">Usuários Onlines</a>

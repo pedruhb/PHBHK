@@ -86,8 +86,8 @@ if (!PHBPermissoes::Check("vips_logs")) {
 												while ($log = $obtemLogs->fetch()) {
 												?>
 													<tr>
-														<td class="text-primary"><?= $log['staff']; ?></td>
 														<td class="text-primary"><?= $log['usuario']; ?></td>
+														<td class="text-primary"><?= $log['staff']; ?></td>
 														<td class="text-primary"><?= $log['log']; ?></td>
 														<td class="text-primary"><?= date("d/m/y H:i", $log['time']); ?></td>
 													</tr>

@@ -101,7 +101,7 @@ if (!PHBPermissoes::Check("emblema_hospedados")) {
 											</thead>
 											<tbody>
 												<?php
-												$obtemLogs = $db->prepare("SELECT phb_hk_emblemas.*, users.username FROM phb_hk_emblemas, users WHERE users.id = phb_hk_emblemas.user_id;");
+												$obtemLogs = $db->prepare("SELECT phb_hk_emblemas.*, users.username FROM phb_hk_emblemas, users WHERE users.id = phb_hk_emblemas.user_id ORDER BY phb_hk_emblemas.id DESC");
 												$obtemLogs->execute();
 												while ($log = $obtemLogs->fetch()) {
 												?>

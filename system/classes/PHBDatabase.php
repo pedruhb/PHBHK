@@ -81,6 +81,7 @@ class PHBDatabase
         PHBDatabase::addPermissao("usuarios_editar", 0);
         PHBDatabase::addPermissao("usuarios_informacoes", 0);
         PHBDatabase::addPermissao("usuarios_editar_rank", 0);
+        PHBDatabase::addPermissao("usuarios_editar_creditos", 0);
         PHBDatabase::addPermissao("usuarios_online", 0);
         PHBDatabase::addPermissao("usuarios_staffs", 0);
         PHBDatabase::addPermissao("usuarios_inventario", 0);
@@ -88,6 +89,7 @@ class PHBDatabase
         PHBDatabase::addPermissao("usuarios_grupos", 0);
         PHBDatabase::addPermissao("usuarios_ltds", 0);
         PHBDatabase::addPermissao("usuarios_fakes", 0);
+        PHBDatabase::addPermissao("usuarios_darcreditos", 0);
 
         /// Raros
         PHBDatabase::addPermissao("raros_adicionar", 0);

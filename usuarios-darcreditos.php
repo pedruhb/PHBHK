@@ -68,7 +68,7 @@ if (!PHBPermissoes::Check("usuarios_darcreditos")) {
 										<p class="text-muted card-sub-title">Dê créditos ao usuário.</p>
 									</div>
 									<?php
-									if (isset($_POST['dar-creditos'])) {
+									if (isset($_POST['dar-creditos']) && PHBPermissoes::Check("usuarios_darcreditos")) {
 
 										$erro = false;
 

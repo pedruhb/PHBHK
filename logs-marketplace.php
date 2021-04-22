@@ -83,7 +83,7 @@ if (!PHBPermissoes::Check("logs_marketplace")) {
 											</thead>
 											<tbody>
 												<?php
-												$obtemLogs = $db->prepare("SELECT phbplugin_marketplace_logs.time, items_base.item_name, items_base.public_name, vendedor.username AS vendedor, comprador.username AS comprador, items.limited_data FROM phbplugin_marketplace_logs, users comprador, users vendedor, items_base, items WHERE items.id = phbplugin_marketplace_logs.item_id AND comprador.id = phbplugin_marketplace_logs.comprador AND vendedor.id = phbplugin_marketplace_logs.vendedor AND items_base.id = phbplugin_marketplace_logs.base_item_id;");
+												$obtemLogs = $db->prepare("SELECT phbplugin_marketplace_logs.time, items_base.item_name, items_base.public_name, vendedor.username AS vendedor, comprador.username AS comprador, items.limited_data FROM phbplugin_marketplace_logs, users comprador, users vendedor, items_base, items WHERE items.id = phbplugin_marketplace_logs.item_id AND comprador.id = phbplugin_marketplace_logs.comprador AND vendedor.id = phbplugin_marketplace_logs.vendedor AND items_base.id = phbplugin_marketplace_logs.base_item_id ORDER BY phbplugin_marketplace_logs.id DESC;");
 												$obtemLogs->execute();
 												while ($log = $obtemLogs->fetch()) {
 												?>

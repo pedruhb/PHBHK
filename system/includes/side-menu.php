@@ -199,6 +199,11 @@
 										<a class="nav-sub-link" href="/gerenciamento-permissoes">Gerenciar Permissões</a>
 									</li>
 								<?php } ?>
+								<?php if (PHBPermissoes::Check("gerenciamento_permissoespainel")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/gerenciamento-permissoespainel">Gerenciar Permissões Painel</a>
+									</li>
+								<?php } ?>
 								<?php if (PHBPermissoes::Check("gerenciamento_textos")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/gerenciamento-textos">Gerenciar Textos</a>

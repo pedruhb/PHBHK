@@ -57,6 +57,8 @@ class PHBDatabase
         PHBDatabase::addPermissao("gerenciamento_bancodedados", 0);
         PHBDatabase::addPermissao("gerenciamento_permissoes", 0);
         PHBDatabase::addPermissao("gerenciamento_permissoes_editar", 0);
+        PHBDatabase::addPermissao("gerenciamento_permissoespainel", 0);
+        PHBDatabase::addPermissao("gerenciamento_permissoespainel_editar", 0);
 
         /// Emblema
         PHBDatabase::addPermissao("emblema_hospedar", 0);

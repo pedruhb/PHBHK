@@ -81,13 +81,13 @@ if (!PHBPermissoes::Check("vips_logs")) {
 											</thead>
 											<tbody>
 												<?php
-												$obtemLogs = $db->prepare("SELECT phb_hk_vips_logs.*, u1.username AS staff, u2.username AS usuario FROM phb_hk_vips_logs, users u1, users u2 WHERE u1.id = staff_id AND u2.id = user_id ORDER BY id DESC");
+												$obtemLogs = $db->prepare("SELECT * FROM phb_hk_vips_logs ORDER BY id DESC");
 												$obtemLogs->execute();
 												while ($log = $obtemLogs->fetch()) {
 												?>
 													<tr>
-														<td class="text-primary"><?= $log['usuario']; ?></td>
-														<td class="text-primary"><?= $log['staff']; ?></td>
+														<td class="text-primary"><?= PHBTools::GetUsernameById($log['user_id']); ?></td>
+														<td class="text-primary"><?= PHBTools::GetUsernameById($log['staff_id']); ?></td>
 														<td class="text-primary"><?= $log['log']; ?></td>
 														<td class="text-primary"><?= date("d/m/y H:i", $log['time']); ?></td>
 													</tr>

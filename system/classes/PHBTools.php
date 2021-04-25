@@ -11,7 +11,10 @@ class PHBTools
         $stmt = $db->prepare("SELECT username FROM users WHERE id = :id");
         $stmt->bindParam(':id', $id);
         $stmt->execute();
-        return $stmt->fetch()['username'];
+        if ($stmt->rowCount() == 1)
+            return $stmt->fetch()['username'];
+        else
+            return '?';
     }
 
     public static function UsuariosOnlines()
@@ -129,5 +132,4 @@ class PHBTools
             unlink($target);
         }
     }
-
 }

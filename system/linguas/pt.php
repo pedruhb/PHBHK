@@ -333,7 +333,7 @@ $lingua['emblemas-hospedar-codigo-placeholder'] = "Código do emblema";
 $lingua['emblemas-hospedar-nome'] = "Nome";
 $lingua['emblemas-hospedar-nome-placeholder'] = "Nome do emblema";
 $lingua['emblemas-hospedar-desc'] = "Descrição";
-$lingua['emblemas-hospedar-desc-placeholder'] = "Nome do emblema";
+$lingua['emblemas-hospedar-desc-placeholder'] = "Descrição do emblema";
 $lingua['emblemas-hospedar-botao'] = "Hospedar Emblema";
 
 // emblemas-hospedados.php
@@ -347,3 +347,20 @@ $lingua['emblemas-hospedados-nome'] = "Nome";
 $lingua['emblemas-hospedados-descricao'] = "Descrição";
 $lingua['emblemas-hospedados-usuario'] = "Usuário";
 $lingua['emblemas-hospedados-apagar-confirmacao'] = "Tem certeza que deseja excluir este emblema? A ação não pode ser desfeita.";
+
+// emblemas-editar.php
+$lingua['emblemas-editar-titulo'] = "Editar Emblema";
+$lingua['emblemas-editar-texto1'] = "Editando um Emblema";
+$lingua['emblemas-editar-texto2'] = "Preencha os campos para editar o emblema.";
+$lingua['emblemas-editar-erro-extensao'] = "A extensão do arquivo deve ser em .gif.";
+$lingua['emblemas-editar-erro-permissao'] = "Não foi possível mover o emblema para a pasta configurada, verifique as permissões da pasta e tente novamente.";
+$lingua['emblemas-editar-sucesso'] = "O emblema foi editado com sucesso.";
+$lingua['emblemas-editar-erro-preencha'] = "Preencha todos os dados para editar um emblema.";
+$lingua['emblemas-editar-log'] = "Editou o emblema";
+$lingua['emblemas-editar-codigo'] = "Código";
+$lingua['emblemas-editar-codigo-placeholder'] = "Código do emblema";
+$lingua['emblemas-editar-nome'] = "Nome";
+$lingua['emblemas-editar-nome-placeholder'] = "Nome do emblema";
+$lingua['emblemas-editar-desc'] = "Descrição";
+$lingua['emblemas-editar-desc-placeholder'] = "Descrição do emblema";
+$lingua['emblemas-editar-botao'] = "Editar Emblema";

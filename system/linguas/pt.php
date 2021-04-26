@@ -467,3 +467,16 @@ $lingua['usuarios-emblema-nome'] = "Nome";
 $lingua['usuarios-emblema-descricao'] = "Descrição";
 $lingua['usuarios-emblema-nome-naocadastrado'] = "Nome não cadastrado.";
 $lingua['usuarios-emblema-descricao-naocadastrado'] = "Descrição não cadastrada.";
+
+// usuarios-darcreditos.php 
+$lingua['usuarios-darcreditos-titulo'] = "Dar créditos";
+$lingua['usuarios-darcreditos-texto1'] = "Dar créditos ao usuário";
+$lingua['usuarios-darcreditos-texto2'] = "Dê créditos ao usuário.";
+$lingua['usuarios-darcreditos-erro'] = "Verifique se o emulador está ligado.";
+$lingua['usuarios-darcreditos-sucesso'] = "Créditos adicionado com sucesso.";
+$lingua['usuarios-darcreditos-usuarionaoencontrado'] = "Usuário não encontrado.";
+$lingua['usuarios-darcreditos-log'] = "Adicionou %quantidade% %tipo% à conta do usuário %usuario%.";
+$lingua['usuarios-darcreditos-usuario'] = "Usuário";
+$lingua['usuarios-darcreditos-tipo'] = "Tipo";
+$lingua['usuarios-darcreditos-quantidade'] = "Quantidade";
+$lingua['usuarios-darcreditos-darcreditos'] = "Dar créditos";

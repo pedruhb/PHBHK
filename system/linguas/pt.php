@@ -245,3 +245,12 @@ $lingua['logs-hk-texto2'] = "Veja aqui as últimas interações no painel.";
 $lingua['logs-hk-usuario'] = "Usuário";
 $lingua['logs-hk-acao'] = "Ação";
 $lingua['logs-hk-data'] = "Data";
+
+// logs-login.php
+$lingua['logs-login-titulo'] = "Histórico de logins";
+$lingua['logs-login-texto1'] = "Histórico de login de usuários";
+$lingua['logs-login-texto2'] = "Veja aqui o histórico de logins.";
+$lingua['logs-login-usuario'] = "Usuário";
+$lingua['logs-login-ip'] = "IP";
+$lingua['logs-login-navegador'] = "Navegador";
+$lingua['logs-login-data'] = "Data";

@@ -7,6 +7,10 @@ $lingua['generico-ontem'] = "Ontem";
 $lingua['generico-hoje-vs-ontem'] = "Hoje vs Ontem";
 $lingua['generico-sucesso'] = "Sucesso!";
 $lingua['generico-erro'] = "Erro!";
+$lingua['generico-sim'] = "Sim";
+$lingua['generico-nao'] = "Não";
+$lingua['generico-segundos'] = "segundos";
+$lingua['generico-excluir-confirmacao'] = "Tem certeza que deseja excluir? A ação não pode ser desfeita.";
 
 /* HEADER */
 /// Search
@@ -364,3 +368,25 @@ $lingua['emblemas-editar-nome-placeholder'] = "Nome do emblema";
 $lingua['emblemas-editar-desc'] = "Descrição";
 $lingua['emblemas-editar-desc-placeholder'] = "Descrição do emblema";
 $lingua['emblemas-editar-botao'] = "Editar Emblema";
+
+/* Moderação */
+
+// mod-filtro.php 
+$lingua['mod-filtro-titulo'] = "Filtro de Palavras";
+$lingua['mod-filtro-texto1'] = "Proibir uma Palavra";
+$lingua['mod-filtro-texto2'] = "Preencha os campos para proibir uma palavra";
+$lingua['mod-filtro-palavra-adicionada'] = "A palavra foi adicionada ao filtro.";
+$lingua['mod-filtro-erro-preencha'] = "Preencha todos os dados para proibir uma palavra.";
+$lingua['mod-filtro-log'] = "Adicionou ao filtro a palavra";
+$lingua['mod-filtro-palavra'] = "Palavra";
+$lingua['mod-filtro-palavra-placeholder'] = "Ex: Habbo";
+$lingua['mod-filtro-substituicao'] = "Substituição";
+$lingua['mod-filtro-substituicao-placeholder'] = "Ex: Bobba";
+$lingua['mod-filtro-muta'] = "Muta?";
+$lingua['mod-filtro-muta-placeholder'] = "Tempo do mute em segundos";
+$lingua['mod-filtro-reporta'] = "Reporta?";
+$lingua['mod-filtro-salvar'] = "Salvar";
+$lingua['mod-filtro-texto3'] = "Palavras proibidas do hotel";
+$lingua['mod-filtro-texto4'] = "Veja e gerencie aqui as palavras proibidas do hotel.";
+$lingua['mod-filtro-apagada'] = "A palavra foi apagada com sucesso.";
+$lingua['mod-filtro-apagar-log'] = "Apagou a palavra";

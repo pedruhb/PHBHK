@@ -64,12 +64,12 @@ if (!PHBPermissoes::Check("emblema_editar") || !isset($_GET['codigo'])) {
 								<div class="card-body">
 									<div>
 										<h6 class="main-content-label mb-1"><?= $lingua['emblemas-editar-texto1']; ?></h6>
-										<p class="text-muted card-sub-title"><?= $lingua['emblemas-editar-texto2']; ?>F</p>
+										<p class="text-muted card-sub-title"><?= $lingua['emblemas-editar-texto2']; ?></p>
 									</div>
 									<?php
 									if (isset($_POST['editar-emblema']) && PHBPermissoes::Check("emblema_editar")) {
-										if (isset($_POST['codigo']) && isset($_POST['nome']) && isset($_POST['descricao']) && isset($_FILES['arquivo'])) {
-											$codigo = $_POST['codigo'];
+										if (isset($_POST['nome']) && isset($_POST['descricao'])) {
+											$codigo = $_GET['codigo'];
 											$nome = $_POST['nome'];
 											$descricao = $_POST['descricao'];
 											$arquivo = $_FILES['arquivo'];

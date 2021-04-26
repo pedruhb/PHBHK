@@ -295,3 +295,14 @@ $lingua['logs-staffs-quarto'] = "Quarto";
 $lingua['logs-staffs-comando'] = "Comando";
 $lingua['logs-staffs-parametros'] = "Parâmetros";
 $lingua['logs-staffs-data'] = "Data";
+
+// logs-trocas.php 
+$lingua['logs-trocas-titulo'] = "Histórico de trocas";
+$lingua['logs-trocas-texto1'] = "Histórico de trocas";
+$lingua['logs-trocas-texto2'] = "Veja aqui as últimas trocas realizadas no hotel.";
+$lingua['logs-trocas-id'] = "ID";
+$lingua['logs-trocas-usuario1'] = "Usuário 1";
+$lingua['logs-trocas-usuario1-deu'] = "Usuário 1 deu";
+$lingua['logs-trocas-usuario2'] = "Usuário 2";
+$lingua['logs-trocas-usuario2-deu'] = "Usuário 2 deu";
+$lingua['logs-trocas-data'] = "Data";

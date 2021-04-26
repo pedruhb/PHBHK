@@ -455,3 +455,15 @@ $lingua['usuarios-fakes-texto1'] = "Listagem de contas fakes.";
 $lingua['usuarios-fakes-texto2'] = "Veja aqui as fakes onlines no momento.";
 $lingua['usuarios-fakes-ip'] = "IP";
 $lingua['usuarios-fakes-contas'] = "Contas";
+
+// usuarios-emblemas.php 
+$lingua['usuarios-emblemas-titulo'] = "Emblemas do usuário";
+$lingua['usuarios-emblemas-texto1'] = "Emblemas do usuário";
+$lingua['usuarios-emblemas-texto2'] = "Veja aqui os todos os emblemas do usuário.";
+$lingua['usuarios-emblemas-remover-log'] = "Removeu o emblema %codigo% do usuário %usuario%.";
+$lingua['usuarios-emblema-sucesso'] = "O emblema foi removido com sucesso.";
+$lingua['usuarios-emblema-codigo'] = "Código";
+$lingua['usuarios-emblema-nome'] = "Nome";
+$lingua['usuarios-emblema-descricao'] = "Descrição";
+$lingua['usuarios-emblema-nome-naocadastrado'] = "Nome não cadastrado.";
+$lingua['usuarios-emblema-descricao-naocadastrado'] = "Descrição não cadastrada.";

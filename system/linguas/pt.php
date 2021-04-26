@@ -41,7 +41,7 @@ $lingua['menu-logs-feiralivre'] = "Feira Livre";
 $lingua['menu-logs-escolhermobis'] = "Escolher Mobis";
 $lingua['menu-logs-trocasdenome'] = "Trocas de nome";
 $lingua['menu-logs-comprasdequarto'] = "Compras de Quarto";
-$lingua['menu-logs-pagamentos'] = "Pagamentos Pa";
+$lingua['menu-logs-pagamentos'] = "Pagamentos Pay";
 $lingua['menu-logs-eventosrealizados'] = "Eventos Realizados";
 $lingua['menu-logs-login'] = "Log's de Login";
 // Emblemas
@@ -229,3 +229,11 @@ $lingua['logs-escolher-item'] = "Item";
 $lingua['logs-escolher-quarto'] = "Quarto";
 $lingua['logs-escolher-lote'] = "Lote";
 $lingua['logs-escolher-data'] = "Data";
+
+// logs-eventos.php
+$lingua['logs-eventos-titulo'] = "Histórico de eventos";
+$lingua['logs-eventos-texto1'] = "Histórico de eventos";
+$lingua['logs-eventos-texto2'] = "Veja aqui os últimos eventos realizados no hotel.";
+$lingua['logs-eventos-usuario'] = "Usuário";
+$lingua['logs-eventos-quarto'] = "Quarto";
+$lingua['logs-eventos-data'] = "Data";

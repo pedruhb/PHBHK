@@ -178,3 +178,15 @@ $lingua['noticia-editar-erro'] = "Preencha todos os dados para editar uma notíc
 $lingua['noticia-editar-sucesso'] = "Sua notícia foi editada com sucesso.";
 $lingua['noticia-editar-log'] = "Editou a notícia:";
 
+/// noticia-historico.php
+$lingua['noticia-historico-titulo'] = "Histórico de Notícias";
+$lingua['noticia-historico-texto1'] = "Histórico de Notícias";
+$lingua['noticia-historico-texto2'] = "Veja aqui as notícias do hotel.";
+$lingua['noticia-historico-apagada'] = "Sua notícia foi apagada com sucesso.";
+$lingua['noticia-historico-apagar-log'] = "Apagou a notícia";
+$lingua['noticia-historico-id'] = "ID";
+$lingua['noticia-historico-titulo2'] = "Título";
+$lingua['noticia-historico-subtitulo'] = "Subtítulo";
+$lingua['noticia-historico-autor'] = "Autor";
+$lingua['noticia-historico-tipo'] = "Tipo";
+$lingua['noticia-historico-data'] = "Data";

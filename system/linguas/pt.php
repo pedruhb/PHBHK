@@ -399,3 +399,20 @@ $lingua['mod-contasip-usuario'] = "Usuário";
 $lingua['mod-contasip-email'] = "Email";
 $lingua['mod-contasip-ipregistro'] = "IP Registro";
 $lingua['mod-contasip-ipatual'] = "IP Atual";
+
+// mod-filtro.php
+$lingua['mod-bans-titulo'] = "Usuários Banidos";
+$lingua['mod-bans-texto1'] = "Usuários Banidos";
+$lingua['mod-bans-texto2'] = "Veja e gerencie aqui os usuários banidos do hotel.";
+$lingua['mod-bans-revogado'] = "O banimento foi revogado com sucesso.";
+$lingua['mod-bans-log'] = "Apagou o banimento";
+$lingua['mod-bans-tipo'] = "Tipo";
+$lingua['mod-bans-data'] = "Data";
+$lingua['mod-bans-expiracao'] = "Expiração";
+$lingua['mod-bans-motivo'] = "Motivo";
+$lingua['mod-bans-staff'] = "Staff";
+$lingua['mod-bans-valor'] = "Valor";
+$lingua['mod-bans-ip'] = "IP";
+$lingua['mod-bans-conta'] = "Conta";
+$lingua['mod-bans-maquina'] = "Máquina";
+$lingua['mod-bans-super'] = "Super";

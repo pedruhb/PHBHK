@@ -264,3 +264,13 @@ $lingua['logs-marketplace-comprador'] = "Comprador";
 $lingua['logs-marketplace-mobi'] = "Mobi";
 $lingua['logs-marketplace-lote'] = "Lote";
 $lingua['logs-marketplace-data'] = "Data";
+
+// logs-pay.php
+$lingua['logs-pay-titulo'] = "Histórico de Pagamentos";
+$lingua['logs-pay-texto1'] = "Histórico de Pagamentos";
+$lingua['logs-pay-texto2'] = "Veja aqui os últimos pagamentos realizaados no hotel.";
+$lingua['logs-pay-remetente'] = "Remetente";
+$lingua['logs-pay-destinatario'] = "Destinatário";
+$lingua['logs-pay-valor'] = "Valor";
+$lingua['logs-pay-tipo'] = "Tipo";
+$lingua['logs-pay-data'] = "Data";

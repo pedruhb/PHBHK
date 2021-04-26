@@ -209,3 +209,12 @@ $lingua['logs-console-de'] = "De";
 $lingua['logs-console-para'] = "Para";
 $lingua['logs-console-mensagem'] = "Mensagem";
 $lingua['logs-console-data'] = "Data";
+
+// logs-conversas.php
+$lingua['logs-conversas-titulo'] = "Histórico de conversas";
+$lingua['logs-conversas-texto1'] = "Histórico de conversas";
+$lingua['logs-conversas-texto2'] = "Veja aqui as últimas conversas do hotel.";
+$lingua['logs-conversas-usuario'] = "Usuário";
+$lingua['logs-conversas-quarto'] = "Quarto";
+$lingua['logs-conversas-mensagem'] = "Mensagem";
+$lingua['logs-conversas-data'] = "Data";

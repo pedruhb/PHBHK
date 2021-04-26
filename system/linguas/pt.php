@@ -315,3 +315,23 @@ $lingua['logs-trocasdenome-nomeatual'] = "Nome Atual";
 $lingua['logs-trocasdenome-nomenovo'] = "Nome Novo";
 $lingua['logs-trocasdenome-nomeantigo'] = "Nome Antigo";
 $lingua['logs-trocasdenome-data'] = "Data";
+
+/* Emblemas */
+
+// emblemas-hospedar.php
+$lingua['emblemas-hospedar-titulo'] = "Hospedar Emblema";
+$lingua['emblemas-hospedar-texto1'] = "Hospedar Emblema";
+$lingua['emblemas-hospedar-texto2'] = "Preencha os campos para hospedar o emblema.";
+$lingua['emblemas-hospedar-erro-extensao'] = "A extensão do arquivo deve ser em .gif.";
+$lingua['emblemas-hospedar-erro-permissao'] = "Não foi possível mover o emblema para a pasta configurada, verifique as permissões da pasta e tente novamente.";
+$lingua['emblemas-hospedar-erro-existente'] = "Já existe um emblema com o mesmo código hospedado no servidor.";
+$lingua['emblemas-hospedar-erro-preencha'] = "Preencha todos os dados para hospedar um emblema.";
+$lingua['emblemas-hospedar-sucesso'] = "O emblema foi hospedado com sucesso.";
+$lingua['emblemas-hospedar-log'] = "Hospedou o emblema";
+$lingua['emblemas-hospedar-codigo'] = "Código";
+$lingua['emblemas-hospedar-codigo-placeholder'] = "Código do emblema";
+$lingua['emblemas-hospedar-nome'] = "Nome";
+$lingua['emblemas-hospedar-nome-placeholder'] = "Nome do emblema";
+$lingua['emblemas-hospedar-desc'] = "Descrição";
+$lingua['emblemas-hospedar-desc-placeholder'] = "Nome do emblema";
+$lingua['emblemas-hospedar-botao'] = "Hospedar Emblema";

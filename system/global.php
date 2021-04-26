@@ -28,6 +28,10 @@ if(isset($_SESSION['id_painel'])){
     $myUser = $getUser->fetch();
 }
 
+/// Carrega arquivo de linguagem
+if($config['IdiomaHK'] == null || $config['IdiomaHK'] == "") $config['IdiomaHK'] = "pt";
+require_once $_SERVER['DOCUMENT_ROOT'].'/system/linguas/'.$config['IdiomaHK'].'.php';
+
 /// Carrega todas as classes
 foreach (glob($_SERVER['DOCUMENT_ROOT']."/system/classes/*.php") as $arquivo) {
     require_once $_SERVER['DOCUMENT_ROOT']."/system/classes/".basename($arquivo);

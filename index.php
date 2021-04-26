@@ -23,16 +23,17 @@ function LoginError($mensagem)
 <!DOCTYPE html>
 <html lang="en">
 <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
-    <meta name="description" content="<?= $config['NomeHotel']; ?> - Login no Painel de Administração">
+    <meta name="description" content="<?= $config['NomeHotel']; ?> - <?= $lingua['index-titulo']; ?>">
     <meta name="author" content="PHB">
     <meta name="keywords" content="<?= $config['WebsiteKeywords']; ?> ">
     <!-- Favicon -->
     <link rel="icon" href="<?= $config['Favicon']; ?>" type="image/x-icon" />
     <!-- Title -->
-    <title><?= $config['NomeHotel']; ?> - Login no Painel de Administração</title>
+    <title><?= $config['NomeHotel']; ?> - <?= $lingua['index-titulo']; ?></title>
     <!-- Bootstrap css-->
     <link href="/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
     <!-- Icons css-->
@@ -54,6 +55,7 @@ function LoginError($mensagem)
     <link href="/assets/switcher/css/switcher.css" rel="stylesheet">
     <link href="/assets/switcher/demo.css" rel="stylesheet">
 </head>
+
 <body class="main-body leftmenu">
     <!-- Loader -->
     <div id="global-loader">
@@ -73,8 +75,8 @@ function LoginError($mensagem)
                                     <div class="card-body mt-2 mb-2">
                                         <div class="clearfix"></div>
                                         <form method="post">
-                                            <h5 class="text-left mb-2">Faça login em sua conta</h5>
-                                            <p class="mb-4 text-muted tx-13 ml-0 text-left">Insira seus dados abaixo para obter acesso ao Painel de controle.</p>
+                                            <h5 class="text-left mb-2"><?= $lingua['index-texto1']; ?></h5>
+                                            <p class="mb-4 text-muted tx-13 ml-0 text-left"><?= $lingua['index-texto2']; ?></p>
                                             <?php
                                             if (isset($_POST['login'])) {
 
@@ -84,7 +86,7 @@ function LoginError($mensagem)
                                                         $continua = true;
                                                     } else {
                                                         $faltasegundos = $segundosblock - 600;
-                                                        LoginError("Espere " . str_replace("-", "", $faltasegundos) . " segundos para tentar logar novamente.");
+                                                        LoginError(str_replace("%segundos%",  str_replace("-", "", $faltasegundos), $lingua['index-erro-cooldown']));
                                                         $continua = false;
                                                     }
                                                 } else {
@@ -92,9 +94,9 @@ function LoginError($mensagem)
                                                 }
                                                 if ($continua) {
                                                     if (empty($_POST['email']))
-                                                        LoginError("Email vazio.");
+                                                        LoginError($lingua['index-erro-email']);
                                                     else if (empty($_POST['senha']))
-                                                        LoginError("Senha vazia.");
+                                                        LoginError($lingua['index-erro-senha']);
                                                     else {
                                                         $email = $_POST['email'];
                                                         $senha = $_POST['senha'];
@@ -106,10 +108,10 @@ function LoginError($mensagem)
                                                             $passwordDb = $userdb['password'];
                                                             if (PHBTools::check_pass($senha, $passwordDb)) {
                                                                 if ($userdb['login'] == '0') {
-                                                                    LoginError("Você não pode acessar o painel, seu rank não é o suficente.");
+                                                                    LoginError($lingua['index-erro-rank']);
                                                                 } else {
                                                                     $_SESSION['id_painel'] = $userdb['id'];
-                                                                    PHBLogger::AddLog('Entrou no painel de controle');
+                                                                    PHBLogger::AddLog($lingua['index-login-log']);
                                                                     $_SESSION['count_login_error'] = 0;
                                                                     $_SESSION['last_login_error'] = 0;
                                                                     header("Location: /principal");
@@ -117,26 +119,26 @@ function LoginError($mensagem)
                                                             } else {
                                                                 $_SESSION['last_login_error'] = time();
                                                                 $_SESSION['count_login_error'] = $_SESSION['count_login_error'] + 1;
-                                                                LoginError("Dados incorretos. (" . $_SESSION['count_login_error'] . ")");
+                                                                LoginError($lingua['index-erro-dados'] . " (" . $_SESSION['count_login_error'] . ")");
                                                             }
                                                         } else {
                                                             $_SESSION['last_login_error'] = time();
                                                             $_SESSION['count_login_error'] = $_SESSION['count_login_error'] + 1;
-                                                            LoginError("Dados incorretos. (" . $_SESSION['count_login_error'] . ")");
+                                                            LoginError($lingua['index-erro-dados'] . " (" . $_SESSION['count_login_error'] . ")");
                                                         }
                                                     }
                                                 }
                                             }
                                             ?>
                                             <div class="form-group text-left">
-                                                <label>Email</label>
-                                                <input class="form-control" placeholder="Insira seu email" name="email" type="text">
+                                                <label><?= $lingua['index-email']; ?></label>
+                                                <input class="form-control" placeholder="<?= $lingua['index-email-placeholder']; ?>" name="email" type="text">
                                             </div>
                                             <div class="form-group text-left">
-                                                <label>Senha</label>
-                                                <input class="form-control" placeholder="Insira sua senha" name="senha" type="password">
+                                                <label><?= $lingua['index-senha']; ?></label>
+                                                <input class="form-control" placeholder="<?= $lingua['index-senha-placeholder']; ?>" name="senha" type="password">
                                             </div>
-                                            <button class="btn ripple btn-main-primary btn-block" name="login">Login</button>
+                                            <button class="btn ripple btn-main-primary btn-block" name="login"><?= $lingua['index-botao-login']; ?></button>
                                         </form>
                                     </div>
                                 </div>
@@ -159,4 +161,5 @@ function LoginError($mensagem)
     <!-- Custom js -->
     <script src="/assets/js/custom.js"></script>
 </body>
+
 </html>

@@ -1,0 +1,130 @@
+<?php
+
+$lingua = array();
+
+/// Palavras genéricas
+$lingua['generico-ontem'] = "Ontem";
+$lingua['generico-hoje-vs-ontem'] = "Hoje vs Ontem";
+
+/// Search
+$lingua['search-nome'] = "Nome de usuário";
+$lingua['search-id'] = "ID do usuário";
+$lingua['search-email'] = "Email de usuário";
+$lingua['search-ip'] = "Endereço de IP";
+$lingua['search-placeholder'] = "Pesquise por algo...";
+$lingua['search-erro-nome'] = "Não há nenhum usuário com esse nome.";
+$lingua['search-erro-email'] = "Não há nenhum usuário com esse email.";
+$lingua['search-erro-id'] = "Não há nenhum usuário com esse id.";
+$lingua['search-erro-ip'] = "Não há nenhum usuário com esse ip.";
+
+/// Sign Out
+$lingua['sign-out'] = "Sair";
+
+/* MENU */
+// Notícias
+$lingua['menu-titulo'] = "Menu do PHB HK";
+$lingua['menu-principal'] = "Principal";
+$lingua['menu-noticias'] = "Notícias";
+$lingua['menu-noticias-escrever'] = "Escrever notícia";
+$lingua['menu-noticias-historico'] = "Histórico de notícias";
+// Log's
+$lingua['menu-logs'] = "Log's";
+$lingua['menu-logs-conversasdequarto'] = "Conversas de Quarto";
+$lingua['menu-logs-conversasprivadas'] = "Conversas Privadas";
+$lingua['menu-logs-comandosstaffs'] = "Comandos Staffs";
+$lingua['menu-logs-trocas'] = "Trocas";
+$lingua['menu-logs-comprasderaros'] = "Compras de Raros";
+$lingua['menu-logs-paineldecontrole'] = "Painel de Controle";
+$lingua['menu-logs-feiralivre'] = "Feira Livre";
+$lingua['menu-logs-escolhermobis'] = "Escolher Mobis";
+$lingua['menu-logs-trocasdenome'] = "Trocas de nome";
+$lingua['menu-logs-comprasdequarto'] = "Compras de Quarto";
+$lingua['menu-logs-pagamentos'] = "Pagamentos Pa";
+$lingua['menu-logs-eventosrealizados'] = "Eventos Realizados";
+$lingua['menu-logs-login'] = "Log's de Login";
+// Emblemas
+$lingua['menu-emblemas'] = "Emblemas";
+$lingua['menu-emblemas-hospedar'] = "Hospedar Emblema";
+$lingua['menu-emblemas-hospedados'] = "Emblemas Hospedados";
+// Moderação
+$lingua['menu-moderacao'] = "Moderação";
+$lingua['menu-moderacao-filtro'] = "Filtro de Palavras";
+$lingua['menu-moderacao-banidos'] = "Usuários Banidos";
+$lingua['menu-moderacao-contasip'] = "Contas IP";
+// Usuários
+$lingua['menu-usuarios'] = "Usuários";
+$lingua['menu-usuarios-darcreditos'] = "Dar créditos";
+$lingua['menu-usuarios-usuarios-onlines'] = "Usuários Onlines";
+$lingua['menu-usuarios-staffs-onlines'] = "Staffs Onlines";
+$lingua['menu-usuarios-contas-fakes'] = "Contas Fakes";
+// Gerenciamento
+$lingua['menu-gerenciamento'] = "Gerenciamento";
+$lingua['menu-gerenciamento-hospedar-imagem'] = "Hospedar Imagem";
+$lingua['menu-gerenciamento-gerenciar-arquivos'] = "Gerenciar Arquivos";
+$lingua['menu-gerenciamento-gerenciar-emulador'] = "Gerenciar Emulador";
+$lingua['menu-gerenciamento-gerenciar-bancodedados'] = "Gerenciar Banco de Dados";
+$lingua['menu-gerenciamento-gerenciar-permissoes'] = "Gerenciar Permissões";
+$lingua['menu-gerenciamento-gerenciar-permissoes-painel'] = "Gerenciar Permissões Painel";
+$lingua['menu-gerenciamento-gerenciar-textos'] = "Gerenciar Textos";
+$lingua['menu-gerenciamento-gerenciar-catalogo'] = "Gerenciar Catálogo";
+$lingua['menu-gerenciamento-alerta-staff'] = "Alerta Staff";
+$lingua['menu-gerenciamento-adicionar-mobis'] = "Adicionar Mobis";
+// Raros
+$lingua['menu-raros'] = "Raros LTD";
+$lingua['menu-raros-adicionar'] = "Adicionar Raro";
+$lingua['menu-raros-adicionados'] = "Raros adicionados";
+// Relatório
+$lingua['menu-relatorio'] = "Relatórios";
+$lingua['menu-relatorio-usuarios-online'] = "Usuários Online";
+$lingua['menu-relatorio-eventos-realizados'] = "Eventos Realizados Total";
+$lingua['menu-relatorio-eventos-realizados-usuario'] = "Eventos Realizados Usuário";
+// VIP's
+$lingua['menu-vips'] = "Usuários VIP";
+$lingua['menu-vips-adicionar'] = "Adicionar usuário";
+$lingua['menu-vips-usuarios'] = "Visualizar usuários";
+$lingua['menu-vips-logs'] = "Log's Vips";
+
+/// index.php
+$lingua['index-titulo'] = "Login no Painel de Administração";
+$lingua['index-texto1'] = "Faça login em sua conta";
+$lingua['index-texto2'] = "Insira seus dados abaixo para obter acesso ao Painel de controle.";
+$lingua['index-email'] = "Email";
+$lingua['index-email-placeholder'] = "Insira seu email";
+$lingua['index-senha'] = "Senha";
+$lingua['index-senha-placeholder'] = "Insira sua senha";
+$lingua['index-botao-login'] = "Login";
+$lingua['index-erro-dados'] = "Dados incorretos.";
+$lingua['index-login-log'] = "Entrou no painel de controle.";
+$lingua['index-erro-rank'] = "Você não pode acessar o painel, seu rank não é o suficente.";
+$lingua['index-erro-cooldown'] = "Espere %segundos% segundos para tentar logar novamente.";
+$lingua['index-erro-senha'] = "O campo senha não pode ser vazio.";
+$lingua['index-erro-email'] = "O campo email não pode ser vazio.";
+
+/// principal.php
+$lingua['principal-titulo'] = "Painel de Administração";
+$lingua['principal-pico-usuarios'] = "Pico de usuários";
+$lingua['principal-pico-usuarios-queda'] = "Queda de";
+$lingua['principal-pico-usuarios-aumento'] = "Aumento de";
+$lingua['principal-usuarios-online'] = "Usuários online";
+$lingua['principal-usuarios-online-tempo-real'] = "Em tempo real";
+$lingua['principal-usuarios-online-quartos'] = "Em %quartos% quartos.";
+$lingua['principal-eventos-realizados'] = "Eventos Realizados";
+$lingua['principal-eventos-queda'] = "Queda de";
+$lingua['principal-eventos-aumento'] = "Aumento de";
+$lingua['principal-grafico-de-onlines'] = 'Gráfico de onlines';
+$lingua['principal-grafico-de-onlines-desc'] = 'Acompanhe o gráfico de usuários de online.';
+$lingua['principal-banimentos'] = "Banimentos";
+$lingua['principal-banimentos-desc'] = "Confira os últimos banimentos";
+$lingua['principal-banimentos-tipo'] = "Tipo";
+$lingua['principal-banimentos-data'] = "Data";
+$lingua['principal-banimentos-expiracao'] = "Expiração";
+$lingua['principal-banimentos-razao'] = "Razão";
+$lingua['principal-banimentos-staff'] = "Staff";
+$lingua['principal-banimentos-valor'] = "Valor";
+$lingua['principal-banimentos-tipo-ip'] = "IP";
+$lingua['principal-banimentos-tipo-conta'] = "Conta";
+$lingua['principal-banimentos-tipo-maquina'] = "Máquina";
+$lingua['principal-banimentos-tipo-super'] = "Super";
+$lingua['principal-conversas'] = "Últimas conversas";
+$lingua['principal-conversas-desc'] = "Confira as últimas conversas de usuários.";
+$lingua['principal-conversas-iraoquarto'] = "Ir ao quarto";

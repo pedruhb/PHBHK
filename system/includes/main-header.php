@@ -22,7 +22,7 @@
 									if ($pesquisaUser->rowCount() > 0) {
 										echo '<meta http-equiv="refresh" content="0;url=/usuarios-editar/' . $pesquisaUser->fetch()['username'] . '">';
 									} else {
-										echo "Não há nenhum usuário com esse nome.";
+										echo $lingua['search-erro-nome'];
 									}
 									break;
 								case "email":
@@ -32,7 +32,7 @@
 									if ($pesquisaUser->rowCount() > 0) {
 										echo '<meta http-equiv="refresh" content="0;url=/usuarios-editar/' . $pesquisaUser->fetch()['username'] . '">';
 									} else {
-										echo "Não há nenhum usuário com esse email.";
+										echo $lingua['search-erro-email'];
 									}
 									break;
 								case "id_user":
@@ -42,7 +42,7 @@
 									if ($pesquisaUser->rowCount() > 0) {
 										echo '<meta http-equiv="refresh" content="0;url=/usuarios-editar/' . $pesquisaUser->fetch()['username'] . '">';
 									} else {
-										echo "Não há nenhum usuário com esse id.";
+										echo $lingua['search-erro-id'];
 									}
 									break;
 								case "ip":
@@ -52,29 +52,10 @@
 									if ($pesquisaUser->rowCount() > 0) {
 										echo '<meta http-equiv="refresh" content="0;url=/mod-contasip/' . $_POST['valor'] . '">';
 									} else {
-										echo "Não há nenhum usuário com esse ip.";
+										echo $lingua['search-erro-ip'];
 									}
 									break;
-								case "room":
-									$pesquisaUser = $db->prepare("SELECT id FROM rooms WHERE name LIKE :nome LIMIT 1");
-									$pesquisaUser->bindValue(":nome", $_POST['valor']);
-									$pesquisaUser->execute();
-									if ($pesquisaUser->rowCount() > 0) {
-										echo '<meta http-equiv="refresh" content="0;url=/quarto-pesquisar/' . $_POST['valor'] . '">';
-									} else {
-										echo "Não há nenhum quarto com esse nome.";
-									}
-									break;
-								case "id_quarto":
-									$pesquisaUser = $db->prepare("SELECT id FROM rooms WHERE id = :id LIMIT 1");
-									$pesquisaUser->bindValue(":id", $_POST['valor']);
-									$pesquisaUser->execute();
-									if ($pesquisaUser->rowCount() > 0) {
-										echo '<meta http-equiv="refresh" content="0;url=/quarto-editar/' . $pesquisaUser->fetch()['id'] . '">';
-									} else {
-										echo "Não há nenhum quarto com esse id.";
-									}
-									break;
+
 							}
 						}
 						?>
@@ -83,20 +64,20 @@
 								<div class="input-group-btn search-panel">
 									<select class="form-control select2-no-search select2-hidden-accessible" name="search" data-select2-id="1" tabindex="-1" aria-hidden="true">
 										<option value="username">
-											Nome de usuário
+											<?= $lingua['search-nome'];?>
 										</option>
 										<option value="id_user">
-											Id do usuário
+											<?= $lingua['search-id'];?>
 										</option>
 										<option value="email">
-											Email de usuário
+											<?= $lingua['search-email'];?>
 										</option>
 										<option value="ip">
-											Endereço de IP
+											<?= $lingua['search-ip'];?>
 										</option>>
 									</select>
 								</div>
-								<input type="search" class="form-control rounded-0" placeholder="Pesquise por algo..." name="valor">
+								<input type="search" class="form-control rounded-0" placeholder="<?= $lingua['search-placeholder'];?>" name="valor">
 								<button class="btn search-btn"><i class="fe fe-search"></i></button>
 							</div>
 						</form>
@@ -119,7 +100,7 @@
 								<p class="main-notification-text"><?= $myUser['rank_name']; ?></p>
 							</div>
 							<a class="dropdown-item" href="/sair">
-								<i class="fe fe-power"></i> Sign Out
+								<i class="fe fe-power"></i> <?= $lingua['sign-out'];?>
 							</a>
 						</div>
 					</div>

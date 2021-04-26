@@ -285,3 +285,13 @@ $lingua['logs-raros-raro'] = "Raro";
 $lingua['logs-raros-lote'] = "Lote";
 $lingua['logs-raros-quarto'] = "Quarto Atual";
 $lingua['logs-raros-data'] = "Data";
+
+// logs-staffs.php
+$lingua['logs-staffs-titulo'] = "Histórico de Comandos Staff";
+$lingua['logs-staffs-texto1'] = "Histórico de Comandos Staff";
+$lingua['logs-staffs-texto2'] = "Veja aqui os últimos usos de comandos por staffs.";
+$lingua['logs-staffs-usuario'] = "Usuário";
+$lingua['logs-staffs-quarto'] = "Quarto";
+$lingua['logs-staffs-comando'] = "Comando";
+$lingua['logs-staffs-parametros'] = "Parâmetros";
+$lingua['logs-staffs-data'] = "Data";

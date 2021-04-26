@@ -218,3 +218,14 @@ $lingua['logs-conversas-usuario'] = "Usuário";
 $lingua['logs-conversas-quarto'] = "Quarto";
 $lingua['logs-conversas-mensagem'] = "Mensagem";
 $lingua['logs-conversas-data'] = "Data";
+
+// logs-escolher.php
+$lingua['logs-escolher-titulo'] = "Histórico de mobis escolhidos";
+$lingua['logs-escolher-texto1'] = "Histórico de mobis escolhidos";
+$lingua['logs-escolher-texto2'] = "Veja aqui os mobis de outros usuários que os staffs escolheram.";
+$lingua['logs-escolher-usuario'] = "Usuário";
+$lingua['logs-escolher-dono'] = "Dono do Item";
+$lingua['logs-escolher-item'] = "Item";
+$lingua['logs-escolher-quarto'] = "Quarto";
+$lingua['logs-escolher-lote'] = "Lote";
+$lingua['logs-escolher-data'] = "Data";

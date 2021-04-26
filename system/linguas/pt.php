@@ -448,3 +448,10 @@ $lingua['usuarios-staffs-email'] = "Email";
 $lingua['usuarios-staffs-rank'] = "Rank";
 $lingua['usuarios-staffs-ipatual'] = "IP Atual";
 $lingua['usuarios-staffs-registro'] = "Registro";
+
+// usuarios-fakes.php
+$lingua['usuarios-fakes-titulo'] = "Contas Fakes";
+$lingua['usuarios-fakes-texto1'] = "Listagem de contas fakes.";
+$lingua['usuarios-fakes-texto2'] = "Veja aqui as fakes onlines no momento.";
+$lingua['usuarios-fakes-ip'] = "IP";
+$lingua['usuarios-fakes-contas'] = "Contas";

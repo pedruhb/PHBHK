@@ -274,3 +274,14 @@ $lingua['logs-pay-destinatario'] = "Destinatário";
 $lingua['logs-pay-valor'] = "Valor";
 $lingua['logs-pay-tipo'] = "Tipo";
 $lingua['logs-pay-data'] = "Data";
+
+// logs-raros.php
+$lingua['logs-raros-titulo'] = "Histórico de compras de Raros LTD";
+$lingua['logs-raros-texto1'] = "Histórico de compras de Raros LTD";
+$lingua['logs-raros-texto2'] = "Veja aqui as últimas compras de raros realizadas.";
+$lingua['logs-raros-comprador'] = "Comprador";
+$lingua['logs-raros-dono'] = "Dono Atual";
+$lingua['logs-raros-raro'] = "Raro";
+$lingua['logs-raros-lote'] = "Lote";
+$lingua['logs-raros-quarto'] = "Quarto Atual";
+$lingua['logs-raros-data'] = "Data";

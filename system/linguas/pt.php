@@ -200,3 +200,12 @@ $lingua['logs-compradequarto-texto2'] = "Veja aqui os últimos usos de comandos 
 $lingua['logs-compradequarto-usuario'] = "Usuário";
 $lingua['logs-compradequarto-quarto'] = "Quarto";
 $lingua['logs-compradequarto-data'] = "Data";
+
+// logs-console.php
+$lingua['logs-console-titulo'] = "Histórico de conversas privadas";
+$lingua['logs-console-texto1'] = "Histórico de conversas privadas";
+$lingua['logs-console-texto2'] = "Veja aqui as últimas conversas privadas do hotel.";
+$lingua['logs-console-de'] = "De";
+$lingua['logs-console-para'] = "Para";
+$lingua['logs-console-mensagem'] = "Mensagem";
+$lingua['logs-console-data'] = "Data";

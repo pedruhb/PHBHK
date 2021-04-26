@@ -427,4 +427,16 @@ $lingua['mod-ip-localizacao'] = "Localização";
 $lingua['mod-ip-provedor'] = "Provedor";
 $lingua['mod-ip-ver-contas'] = "Ver Contas";
 
+/* Usuários */
+
+// usuarios-online.php 
+$lingua['usuarios-online-titulo'] = "Usuários onlines";
+$lingua['usuarios-online-texto1'] = "Listagem de usuários online";
+$lingua['usuarios-online-texto2'] = "Veja aqui os usuários onlines no momento.";
+$lingua['usuarios-online-usuario'] = "Usuário";
+$lingua['usuarios-online-rank'] = "Rank";
+$lingua['usuarios-online-ipatual'] = "IP Atual";
+$lingua['usuarios-online-email'] = "Email";
+$lingua['usuarios-online-registro'] = "Registro";
+
 //

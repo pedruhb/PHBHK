@@ -254,3 +254,13 @@ $lingua['logs-login-usuario'] = "Usuário";
 $lingua['logs-login-ip'] = "IP";
 $lingua['logs-login-navegador'] = "Navegador";
 $lingua['logs-login-data'] = "Data";
+
+// logs-marketplace.php
+$lingua['logs-marketplace-titulo'] = "Histórico da Feira Livre";
+$lingua['logs-marketplace-texto1'] = "Histórico da Feira Livre";
+$lingua['logs-marketplace-texto2'] = "Veja aqui os mobis vendidos pela feira livre.";
+$lingua['logs-marketplace-vendedor'] = "Vendedor";
+$lingua['logs-marketplace-comprador'] = "Comprador";
+$lingua['logs-marketplace-mobi'] = "Mobi";
+$lingua['logs-marketplace-lote'] = "Lote";
+$lingua['logs-marketplace-data'] = "Data";

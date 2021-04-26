@@ -66,7 +66,7 @@ if (!PHBPermissoes::Check("logs_eventos")) {
 							<div class="card custom-card overflow-hidden">
 								<div class="card-body">
 									<div>
-										<h6 class="main-content-label mb-1"><?= $lingua['logs-eventos-texto1'];?>/h6>
+										<h6 class="main-content-label mb-1"><?= $lingua['logs-eventos-texto1'];?></h6>
 										<p class="text-muted card-sub-title"><?= $lingua['logs-eventos-texto2'];?></p>
 									</div>
 									<div class="table-responsive">

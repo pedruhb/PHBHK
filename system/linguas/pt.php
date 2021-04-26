@@ -237,3 +237,11 @@ $lingua['logs-eventos-texto2'] = "Veja aqui os últimos eventos realizados no ho
 $lingua['logs-eventos-usuario'] = "Usuário";
 $lingua['logs-eventos-quarto'] = "Quarto";
 $lingua['logs-eventos-data'] = "Data";
+
+// logs-hk.php
+$lingua['logs-hk-titulo'] = "Histórico do Painel";
+$lingua['logs-hk-texto1'] = "Histórico do Painel";
+$lingua['logs-hk-texto2'] = "Veja aqui as últimas interações no painel.";
+$lingua['logs-hk-usuario'] = "Usuário";
+$lingua['logs-hk-acao'] = "Ação";
+$lingua['logs-hk-data'] = "Data";

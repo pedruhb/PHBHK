@@ -416,3 +416,15 @@ $lingua['mod-bans-ip'] = "IP";
 $lingua['mod-bans-conta'] = "Conta";
 $lingua['mod-bans-maquina'] = "Máquina";
 $lingua['mod-bans-super'] = "Super";
+
+// mod-ip.php
+$lingua['mod-ip-titulo'] = "Contas por IP";
+$lingua['mod-ip-texto1'] = "IP com contas fakes";
+$lingua['mod-ip-texto2'] = "Listagem de ips com muitas contas cadastradas, com grande possibilidade de fraude.";
+$lingua['mod-ip-ip'] = "IP";
+$lingua['mod-ip-total'] = "Total de contas";
+$lingua['mod-ip-localizacao'] = "Localização";
+$lingua['mod-ip-provedor'] = "Provedor";
+$lingua['mod-ip-ver-contas'] = "Ver Contas";
+
+//

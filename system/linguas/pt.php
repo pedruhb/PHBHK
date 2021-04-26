@@ -5,7 +5,10 @@ $lingua = array();
 /// Palavras genéricas
 $lingua['generico-ontem'] = "Ontem";
 $lingua['generico-hoje-vs-ontem'] = "Hoje vs Ontem";
+$lingua['generico-sucesso'] = "Sucesso!";
+$lingua['generico-erro'] = "Erro!";
 
+/* HEADER */
 /// Search
 $lingua['search-nome'] = "Nome de usuário";
 $lingua['search-id'] = "ID do usuário";
@@ -16,14 +19,13 @@ $lingua['search-erro-nome'] = "Não há nenhum usuário com esse nome.";
 $lingua['search-erro-email'] = "Não há nenhum usuário com esse email.";
 $lingua['search-erro-id'] = "Não há nenhum usuário com esse id.";
 $lingua['search-erro-ip'] = "Não há nenhum usuário com esse ip.";
-
 /// Sign Out
 $lingua['sign-out'] = "Sair";
 
 /* MENU */
-// Notícias
 $lingua['menu-titulo'] = "Menu do PHB HK";
 $lingua['menu-principal'] = "Principal";
+// Notícias
 $lingua['menu-noticias'] = "Notícias";
 $lingua['menu-noticias-escrever'] = "Escrever notícia";
 $lingua['menu-noticias-historico'] = "Histórico de notícias";
@@ -84,6 +86,7 @@ $lingua['menu-vips-adicionar'] = "Adicionar usuário";
 $lingua['menu-vips-usuarios'] = "Visualizar usuários";
 $lingua['menu-vips-logs'] = "Log's Vips";
 
+/* Páginas */
 /// index.php
 $lingua['index-titulo'] = "Login no Painel de Administração";
 $lingua['index-texto1'] = "Faça login em sua conta";
@@ -128,3 +131,26 @@ $lingua['principal-banimentos-tipo-super'] = "Super";
 $lingua['principal-conversas'] = "Últimas conversas";
 $lingua['principal-conversas-desc'] = "Confira as últimas conversas de usuários.";
 $lingua['principal-conversas-iraoquarto'] = "Ir ao quarto";
+
+/// noticia-escrever.php
+$lingua['noticia-escrever-titulo'] = "Escrever uma notícia";
+$lingua['noticia-escrever-texto1'] = "ESCREVENDO UMA NOTÍCIA.";
+$lingua['noticia-escrever-texto2'] = "Preencha os campos para publicar a notícia.";
+$lingua['noticia-titulo'] = "Título";
+$lingua['noticia-titulo-placeholder'] = "Título da notícia.";
+$lingua['noticia-subtitulo'] = "Subtítulo";
+$lingua['noticia-subtitulo-placeholder'] = "Subtítulo da notícia.";
+$lingua['noticia-link-imagem'] = "Link da Imagem";
+$lingua['noticia-link-imagem-placeholder'] = "Imagem da notícia.";
+$lingua['noticia-tipo'] = "Tipo";
+$lingua['noticia-tipo-noticia'] = "Notícia";
+$lingua['noticia-tipo-promocao'] = "Promoção";
+$lingua['noticia-conteudo'] = "Conteúdo Principal";
+$lingua['noticia-postar'] = "Postar notícia";
+$lingua['noticia-promocao-inicio'] = "Início Promoção";
+$lingua['noticia-promocao-inicio-placeholder'] = "Clique aqui para selecionar a data.";
+$lingua['noticia-promocao-fim'] = "Fim Promoção";
+$lingua['noticia-promocao-fim-placeholder'] = "Clique aqui para selecionar a data.";
+$lingua['noticia-erro'] = "Preencha todos os dados para publicar uma notícia.";
+$lingua['noticia-sucesso'] = "Sua notícia foi publicada com sucesso.";
+$lingua['noticia-log'] = "Publicou a notícia:";

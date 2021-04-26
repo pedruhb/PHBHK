@@ -154,3 +154,27 @@ $lingua['noticia-promocao-fim-placeholder'] = "Clique aqui para selecionar a dat
 $lingua['noticia-erro'] = "Preencha todos os dados para publicar uma notícia.";
 $lingua['noticia-sucesso'] = "Sua notícia foi publicada com sucesso.";
 $lingua['noticia-log'] = "Publicou a notícia:";
+
+/// noticia-editar.php
+$lingua['noticia-editar-titulo'] = "Editar uma notícia";
+$lingua['noticia-editar-texto1'] = "EDITANDO UMA NOTÍCIA.";
+$lingua['noticia-editar-texto2'] = "Preencha os campos para editar a notícia.";
+$lingua['noticia-editar-titulo'] = "Título";
+$lingua['noticia-editar-titulo-placeholder'] = "Título da notícia.";
+$lingua['noticia-editar-subtitulo'] = "Subtítulo";
+$lingua['noticia-editar-subtitulo-placeholder'] = "Subtítulo da notícia.";
+$lingua['noticia-editar-link-imagem'] = "Link da Imagem";
+$lingua['noticia-editar-link-imagem-placeholder'] = "Imagem da notícia.";
+$lingua['noticia-editar-tipo'] = "Tipo";
+$lingua['noticia-editar-tipo-noticia'] = "Notícia";
+$lingua['noticia-editar-tipo-promocao'] = "Promoção";
+$lingua['noticia-editar-conteudo'] = "Conteúdo Principal";
+$lingua['noticia-editar-postar'] = "Postar notícia";
+$lingua['noticia-editar-promocao-inicio'] = "Início Promoção";
+$lingua['noticia-editar-promocao-inicio-placeholder'] = "Clique aqui para selecionar a data.";
+$lingua['noticia-editar-promocao-fim'] = "Fim Promoção";
+$lingua['noticia-editar-promocao-fim-placeholder'] = "Clique aqui para selecionar a data.";
+$lingua['noticia-editar-erro'] = "Preencha todos os dados para editar uma notícia.";
+$lingua['noticia-editar-sucesso'] = "Sua notícia foi editada com sucesso.";
+$lingua['noticia-editar-log'] = "Editou a notícia:";
+

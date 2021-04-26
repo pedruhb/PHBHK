@@ -190,3 +190,13 @@ $lingua['noticia-historico-subtitulo'] = "Subtítulo";
 $lingua['noticia-historico-autor'] = "Autor";
 $lingua['noticia-historico-tipo'] = "Tipo";
 $lingua['noticia-historico-data'] = "Data";
+
+/* LOG's */
+
+// logs-comprasdequarto.php
+$lingua['logs-compradequarto-titulo'] = "Histórico de compras de quarto";
+$lingua['logs-compradequarto-texto1'] = "Histórico de compras de quarto";
+$lingua['logs-compradequarto-texto2'] = "Veja aqui os últimos usos de comandos por staffs.";
+$lingua['logs-compradequarto-usuario'] = "Usuário";
+$lingua['logs-compradequarto-quarto'] = "Quarto";
+$lingua['logs-compradequarto-data'] = "Data";

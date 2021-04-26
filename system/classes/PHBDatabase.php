@@ -102,7 +102,6 @@ class PHBDatabase
 
         /// Relatórios
         PHBDatabase::addPermissao("relatorio_onlines", 0);
-        PHBDatabase::addPermissao("relatorio_quartos", 0);
         PHBDatabase::addPermissao("relatorio_eventos", 0);
 
         /// VIP's
@@ -152,6 +151,7 @@ class PHBDatabase
        PHBDatabase::addConfig("SWFMobisPath", "C:\inetpub\wwwroot\\teste\hof_furni\\", "Local onde o painel colocará mobis baixados.  COM SLASH /");
        PHBDatabase::addConfig("TemaHK", "dark", "Tema do painel, escolha entre light e dark.");
        PHBDatabase::addConfig("WebsiteKeywords", "habbo painel, habbo admin panel, phb hk, phb plugin", "Keywords para o head da página.");
+       PHBDatabase::addConfig("IdiomaHK", "pt", "Nome do arquivo de linguagem sem .php");
   
     }
 

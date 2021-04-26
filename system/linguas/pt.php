@@ -335,3 +335,15 @@ $lingua['emblemas-hospedar-nome-placeholder'] = "Nome do emblema";
 $lingua['emblemas-hospedar-desc'] = "Descrição";
 $lingua['emblemas-hospedar-desc-placeholder'] = "Nome do emblema";
 $lingua['emblemas-hospedar-botao'] = "Hospedar Emblema";
+
+// emblemas-hospedados.php
+$lingua['emblemas-hospedados-titulo'] = "Histórico de emblemas hospedados";
+$lingua['emblemas-hospedados-texto1'] = "Histórico de emblemas hospedados";
+$lingua['emblemas-hospedados-texto2'] = "Veja aqui os últimos emblemas hospedados no servidor.";
+$lingua['emblemas-hospedados-apagar-log'] = "Apagou o emblema";
+$lingua['emblemas-hospedados-apagar'] = "O emblema foi apagado com sucesso.";
+$lingua['emblemas-hospedados-codigo'] = "Código";
+$lingua['emblemas-hospedados-nome'] = "Nome";
+$lingua['emblemas-hospedados-descricao'] = "Descrição";
+$lingua['emblemas-hospedados-usuario'] = "Usuário";
+$lingua['emblemas-hospedados-apagar-confirmacao'] = "Tem certeza que deseja excluir este emblema? A ação não pode ser desfeita.";

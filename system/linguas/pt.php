@@ -439,4 +439,12 @@ $lingua['usuarios-online-ipatual'] = "IP Atual";
 $lingua['usuarios-online-email'] = "Email";
 $lingua['usuarios-online-registro'] = "Registro";
 
-//
+// usuarios-staffs.php
+$lingua['usuarios-staffs-titulo'] = "Staffs onlines";
+$lingua['usuarios-staffs-texto1'] = "Listagem de staffs online";
+$lingua['usuarios-staffs-texto2'] = "Veja aqui os staffs onlines no momento.";
+$lingua['usuarios-staffs-usuario'] = "Usuário";
+$lingua['usuarios-staffs-email'] = "Email";
+$lingua['usuarios-staffs-rank'] = "Rank";
+$lingua['usuarios-staffs-ipatual'] = "IP Atual";
+$lingua['usuarios-staffs-registro'] = "Registro";

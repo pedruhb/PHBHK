@@ -306,3 +306,12 @@ $lingua['logs-trocas-usuario1-deu'] = "Usuário 1 deu";
 $lingua['logs-trocas-usuario2'] = "Usuário 2";
 $lingua['logs-trocas-usuario2-deu'] = "Usuário 2 deu";
 $lingua['logs-trocas-data'] = "Data";
+
+// logs-trocasdenome.php
+$lingua['logs-trocasdenome-titulo'] = "Histórico de trocas de nome";
+$lingua['logs-trocasdenome-texto1'] = "Histórico de trocas de nome";
+$lingua['logs-trocasdenome-texto2'] = "Veja aqui o histórico de troca de nome de usuários.";
+$lingua['logs-trocasdenome-nomeatual'] = "Nome Atual";
+$lingua['logs-trocasdenome-nomenovo'] = "Nome Novo";
+$lingua['logs-trocasdenome-nomeantigo'] = "Nome Antigo";
+$lingua['logs-trocasdenome-data'] = "Data";

@@ -390,3 +390,12 @@ $lingua['mod-filtro-texto3'] = "Palavras proibidas do hotel";
 $lingua['mod-filtro-texto4'] = "Veja e gerencie aqui as palavras proibidas do hotel.";
 $lingua['mod-filtro-apagada'] = "A palavra foi apagada com sucesso.";
 $lingua['mod-filtro-apagar-log'] = "Apagou a palavra";
+
+// mod-contasip.php 
+$lingua['mod-contasip-titulo'] = "Contas por IP";
+$lingua['mod-contasip-texto1'] = "Contas no IP";
+$lingua['mod-contasip-texto2'] = "Listagem de ips com muitas contas cadastradas, com grande possibilidade de fraude";
+$lingua['mod-contasip-usuario'] = "Usuário";
+$lingua['mod-contasip-email'] = "Email";
+$lingua['mod-contasip-ipregistro'] = "IP Registro";
+$lingua['mod-contasip-ipatual'] = "IP Atual";

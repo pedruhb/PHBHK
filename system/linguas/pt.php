@@ -653,3 +653,27 @@ $lingua['vips-usuarios-emblema-placeholder'] = "Emblema dado.";
 $lingua['vips-usuarios-observacoes'] = "Observações";
 $lingua['vips-usuarios-observacoes-placeholder'] = "Visível apenas para staffs no painel.";
 $lingua['vips-usuarios-attvip'] = "Atualizar VIP";
+
+/* Relatórios */
+
+// relatorio-onlines.php 
+$lingua['relatorio-onlines-titulo'] = "Relatório de Onlines";
+$lingua['relatorio-onlines-texto1'] = "Relatório de Onlines";
+$lingua['relatorio-onlines-texto2'] = "Veja aqui quantos usuários onlines o hotel conseguiu nos últimos dias.";
+$lingua['relatorio-onlines-data'] = "Data";
+$lingua['relatorio-onlines-onlines'] = "Onlines";
+
+// relatorio-eventosusuarios.php 
+$lingua['relatorio-eventosusuarios-titulo'] = "Relatório de Eventos";
+$lingua['relatorio-eventosusuarios-texto1'] = "Relatório de Eventos";
+$lingua['relatorio-eventosusuarios-texto2'] = "Veja aqui quantos eventos foram realizados nos últimos dias.";
+$lingua['relatorio-eventosusuarios-data'] = "Data";
+$lingua['relatorio-eventosusuarios-usuario'] = "Usuário";
+$lingua['relatorio-eventosusuarios-eventos'] = "Eventos Realizados";
+
+// relatorio-eventosusuarios.php 
+$lingua['relatorio-eventos-titulo'] = "Relatório de Eventos";
+$lingua['relatorio-eventos-texto1'] = "Relatório de Eventos";
+$lingua['relatorio-eventos-texto2'] = "Veja aqui quantos eventos foram realizados nos últimos dias.";
+$lingua['relatorio-eventos-data'] = "Data";
+$lingua['relatorio-eventos-eventos'] = "Eventos Realizados";

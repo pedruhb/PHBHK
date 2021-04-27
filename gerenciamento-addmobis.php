@@ -258,7 +258,7 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 	fwrite(fopen($path_xml, "w"), $xml_escreve);
 	fwrite(fopen($path_xml_original, "w"), "<roomitemtypes>" . $xml . "</roomitemtypes><wallitemtypes>" . $xmlwall . "</wallitemtypes>");
 
-	PHBLogger::AddLog("Adicionou " . $i . " mobis à página " . $pagina . " (" . $itemPageId . ").");
+	PHBLogger::AddLog(str_replace("%count%", $i, str_replace("%pagina%", $pagina . " (" . $itemPageId . ")", $lingua['gerenciamento-addmobis-log'])));
 
 	/// Gera arquivo ZIP e realiza o download.
 	$zipDownload = new PHBZip($zip_path, $zip_file);
@@ -273,13 +273,13 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 <head>
 	<meta charset="utf-8">
 	<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
-	<title><?= $config['NomeHotel']; ?> - Adicionar Mobis</title>
+	<title><?= $config['NomeHotel']; ?> - <?= $lingua['gerenciamento-addmobis-titulo'];?></title>
 	<meta name="author" content="PHB">
 	<meta name="keywords" content="<?= $config['WebsiteKeywords']; ?> ">
 	<!-- Favicon -->
 	<link rel="icon" href="<?= $config['Favicon']; ?>" type="image/x-icon" />
 	<!-- Title -->
-	<title><?= $config['NomeHotel']; ?> - Adicionar Mobis</title>
+	<title><?= $config['NomeHotel']; ?> - <?= $lingua['gerenciamento-addmobis-titulo'];?></title>
 	<!-- Bootstrap css-->
 	<link href="/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 	<!-- Icons css-->
@@ -323,25 +323,25 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 							<div class="card custom-card">
 								<div class="card-body">
 									<div>
-										<h6 class="main-content-label mb-1">Adicionar Mobis</h6>
-										<p class="text-muted card-sub-title">Preencha os campos para adicionar os mobis ao hotel.</p>
+										<h6 class="main-content-label mb-1"><?= $lingua['gerenciamento-addmobis-texto1'];?></h6>
+										<p class="text-muted card-sub-title"><?= $lingua['gerenciamento-addmobis-texto2'];?></p>
 									</div>
 									<div class="alert alert-solid-success" role="alert" id="mensagem" style="display:none"> 
 										<button aria-label="Close" class="close" data-dismiss="alert" type="button">
 											<span aria-hidden="true">&times;</span></button>
-										<strong>Sucesso!</strong> o Script foi executado.
+										<strong><?= $lingua['generico-sucesso'];?></strong> <?= $lingua['gerenciamento-addmobis-sucesso'];?>
 									</div>
 									<form method="post">
 										<div class="row row-sm">
 											<div class="col-md-6">
 												<div class="form-group">
-													<p class="mg-b-10">Nome</p>
-													<input type="text" class="form-control" name="catalog_name" placeholder="Nome da página">
+													<p class="mg-b-10"><?= $lingua['gerenciamento-addmobis-nome'];?></p>
+													<input type="text" class="form-control" name="catalog_name" placeholder="<?= $lingua['gerenciamento-addmobis-nome-placeholder'];?>">
 												</div>
 											</div>
 											<div class="col-md-6">
 												<div class="form-group">
-													<p class="mg-b-10">Página Pai</p>
+													<p class="mg-b-10"><?= $lingua['gerenciamento-addmobis-paginapai'];?></p>
 													<select class="form-control" name="parent_id">
 														<?php
 														$getCatalogPages = $db->prepare("SELECT id,caption FROM catalog_pages ORDER BY id");
@@ -355,13 +355,13 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 											</div>
 											<div class="col-md-2">
 												<div class="form-group">
-													<p class="mg-b-10">Ícone Página</p>
-													<input type="number" class="form-control" name="catalog_icon" placeholder="ID do Ícone">
+													<p class="mg-b-10"><?= $lingua['gerenciamento-addmobis-iconepagina'];?></p>
+													<input type="number" class="form-control" name="catalog_icon" placeholder="<?= $lingua['gerenciamento-addmobis-iconepagina-placeholder'];?>">
 												</div>
 											</div>
 											<div class="col-md-3">
 												<div class="form-group">
-													<p class="mg-b-10">Hotel</p>
+													<p class="mg-b-10"><?= $lingua['gerenciamento-addmobis-hotel'];?></p>
 													<select class="form-control" name="hotel">
 														<option value="habbo">habbo.com</option>
 														<option value="habbocity">habbocity.me</option>
@@ -372,20 +372,20 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 											</div>
 											<div class="col-md-12 ">
 												<div class="form-group mb-0">
-													<p class="mg-b-10">XML roomitemtypes Furnitype Tag's</p>
+													<p class="mg-b-10"><?= $lingua['gerenciamento-addmobis-xmlroom'];?></p>
 													<textarea class="form-control" name="xml" rows="4" id="ckeditor"></textarea>
 												</div>
 											</div>
 
 											<div class="col-md-12" style="margin-top:10px">
 												<div class="form-group mb-0">
-													<p class="mg-b-10">XML wallitemtypes Furnitype Tag's</p>
+													<p class="mg-b-10"><?= $lingua['gerenciamento-addmobis-xmlwall'];?></p>
 													<textarea class="form-control" name="xml_wall" rows="4" id="ckeditor"></textarea>
 												</div>
 											</div>
 
 										</div>
-										<button type="submit" class="btn ripple btn-primary" name="baixar-mobis" style="float: right;margin-top: 15px;">Adicionar Mobis</button>
+										<button type="submit" class="btn ripple btn-primary" name="baixar-mobis" style="float: right;margin-top: 15px;"><?= $lingua['gerenciamento-addmobis-botao'];?></button>
 									</form>
 								</div>
 							</div>

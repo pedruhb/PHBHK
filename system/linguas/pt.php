@@ -677,3 +677,139 @@ $lingua['relatorio-eventos-texto1'] = "Relatório de Eventos";
 $lingua['relatorio-eventos-texto2'] = "Veja aqui quantos eventos foram realizados nos últimos dias.";
 $lingua['relatorio-eventos-data'] = "Data";
 $lingua['relatorio-eventos-eventos'] = "Eventos Realizados";
+
+/* Gerenciamento */
+
+// gerenciamento-addmobis.php
+$lingua['gerenciamento-addmobis-titulo'] = "Adicionar Mobis";
+$lingua['gerenciamento-addmobis-texto1'] = "Adicionar Mobis";
+$lingua['gerenciamento-addmobis-texto2'] = "Preencha os campos para adicionar os mobis ao hotel.";
+$lingua['gerenciamento-addmobis-sucesso'] = "O Script foi executado.";
+$lingua['gerenciamento-addmobis-nome'] = "Nome";
+$lingua['gerenciamento-addmobis-nome-placeholder'] = "Nome da Página";
+$lingua['gerenciamento-addmobis-paginapai'] = "Página Pai";
+$lingua['gerenciamento-addmobis-iconepagina'] = "Ícone Página";
+$lingua['gerenciamento-addmobis-iconepagina-placeholder'] = "ID do Ícone";
+$lingua['gerenciamento-addmobis-hotel'] = "Hotel";
+$lingua['gerenciamento-addmobis-xmlroom'] = "XML roomitemtypes Furnitype Tag's";
+$lingua['gerenciamento-addmobis-xmlwall'] = "XML wallitemtypes Furnitype Tag's";
+$lingua['gerenciamento-addmobis-botao'] = "Adicionar Mobis";
+$lingua['gerenciamento-addmobis-log'] = "Adicionou %count% mobis à página %pagina%.";
+
+// gerenciamento-arquivos.php 
+$lingua['gerenciamento-arquivos-titulo'] = "Gerenciador de Arquivos";
+$lingua['gerenciamento-arquivos-texto1'] = "Gerenciador de Arquivos";
+$lingua['gerenciamento-arquivos-texto2'] = "Gerencie os arquivos do hotel.";
+
+// gerenciamento-bancodedados.php 
+$lingua['gerenciamento-bancodedados-titulo'] = "Gerenciar Banco de Dados";
+$lingua['gerenciamento-bancodedados-texto1'] = "Gerenciar Banco de Dados";
+$lingua['gerenciamento-bancodedados-texto2'] = "phpMyAdmin";
+
+// gerenciamento-catalogo-editaritem.php 
+$lingua['gerenciamento-editaritem-titulo'] = "Editando item";
+$lingua['gerenciamento-editaritem-texto1'] = "Editando um item";
+$lingua['gerenciamento-editaritem-texto2'] = "Preencha os campos para editar o item.";
+$lingua['gerenciamento-editaritem-log'] = "Editou o item";
+$lingua['gerenciamento-editaritem-sucesso'] = "O item foi editado com sucesso.";
+$lingua['gerenciamento-editaritem-errosql'] = "Erro ao executar código SQL.";
+$lingua['gerenciamento-editaritem-erro'] = "Preencha todos os dados para editar o item.";
+$lingua['gerenciamento-editaritem-nome'] = "Nome";
+$lingua['gerenciamento-editaritem-nome-placeholder'] = "Nome do item";
+$lingua['gerenciamento-editaritem-itemids'] = "Item IDS";
+$lingua['gerenciamento-editaritem-itemids-placeholder'] = "IDS separados por ;";
+$lingua['gerenciamento-editaritem-pagina'] = "Página";
+$lingua['gerenciamento-editaritem-creditos'] = "Créditos";
+$lingua['gerenciamento-editaritem-pontos'] = "Pontos";
+$lingua['gerenciamento-editaritem-tipo-pontos'] = "Tipo Ponto";
+$lingua['gerenciamento-editaritem-quantidade'] = "Quantidade";
+$lingua['gerenciamento-editaritem-estoque'] = "Estoque";
+$lingua['gerenciamento-editaritem-ordem'] = "Ordem";
+$lingua['gerenciamento-editaritem-extradata'] = "Extradata";
+$lingua['gerenciamento-editaritem-salvar'] = "Salvar Item";
+
+// gerenciamento-catalogo-editarpagina
+$lingua['gerenciamento-editarpagina-titulo'] = "Editando página";
+$lingua['gerenciamento-editarpagina-texto1'] = "Editando página";
+$lingua['gerenciamento-editarpagina-texto2'] = "Preencha os campos para editar a página.";
+$lingua['gerenciamento-editarpagina-sucesso'] = "A página foi editada com sucesso.";
+$lingua['gerenciamento-editarpagina-log'] = "Editou a página do catálogo";
+$lingua['gerenciamento-editarpagina-paginapai'] = "Página Pai";
+$lingua['gerenciamento-editarpagina-paginapai-aba'] = "Uma aba | -1";
+$lingua['gerenciamento-editarpagina-captionsave'] = "Caption Save";
+$lingua['gerenciamento-editarpagina-nome'] = "Nome";
+$lingua['gerenciamento-editarpagina-layout'] = "Layout da página";
+$lingua['gerenciamento-editarpagina-icone'] = "Ícone";
+$lingua['gerenciamento-editarpagina-rank'] = "Rank Mínimo";
+$lingua['gerenciamento-editarpagina-ordem'] = "Ordem";
+$lingua['gerenciamento-editarpagina-visivel'] = "Visível";
+$lingua['gerenciamento-editarpagina-ativa'] = "Ativa";
+$lingua['gerenciamento-editarpagina-apenasclub'] = "Apenas Club";
+$lingua['gerenciamento-editarpagina-apenasvip'] = "Apenas VIP";
+$lingua['gerenciamento-editarpagina-headline'] = "Headline";
+$lingua['gerenciamento-editarpagina-teaser'] = "Teaser";
+$lingua['gerenciamento-editarpagina-idquarto'] = "ID Quarto";
+$lingua['gerenciamento-editarpagina-special'] = "Special";
+$lingua['gerenciamento-editarpagina-detalhestexto'] = "Detalhes do Texto";
+$lingua['gerenciamento-editarpagina-teasertexto'] = "Teaser do Texto";
+$lingua['gerenciamento-editarpagina-includes'] = "Includes";
+$lingua['gerenciamento-editarpagina-texto12'] = "Texto 1";
+$lingua['gerenciamento-editarpagina-texto22'] = "Texto 2";
+$lingua['gerenciamento-editarpagina-botao'] = "Salvar Página";
+
+// gerenciamento-catalogo-items.php 
+$lingua['gerenciamento-catalogo-items-titulo'] = "Catálogo";
+$lingua['gerenciamento-catalogo-items-texto1'] = "Items do catálogo";
+$lingua['gerenciamento-catalogo-items-texto2'] = "Veja aqui todas os items da página.";
+$lingua['gerenciamento-catalogo-items-apagar-log'] = "Apagou o mobi com o id";
+$lingua['gerenciamento-catalogo-items-sucesso'] = "O mobi foi removido com sucesso.";
+$lingua['gerenciamento-catalogo-items-id'] = "ID";
+$lingua['gerenciamento-catalogo-items-nome'] = "Nome";
+$lingua['gerenciamento-catalogo-items-quantidade'] = "Quantidade";
+$lingua['gerenciamento-catalogo-items-creditos'] = "Créditos";
+$lingua['gerenciamento-catalogo-items-pontos'] = "Pontos";
+$lingua['gerenciamento-catalogo-items-tipopontos'] = "Tipo Pontos";
+$lingua['gerenciamento-catalogo-items-ltd'] = "LTD";
+
+// gerenciamento-catalogo-paginas.php 
+$lingua['gerenciamento-catalogo-paginas-titulo'] = "Catálogo";
+$lingua['gerenciamento-catalogo-paginas-texto1'] = "Páginas do catálogo";
+$lingua['gerenciamento-catalogo-paginas-texto2'] = "Veja aqui todas as páginas do catálogo.";
+$lingua['gerenciamento-catalogo-paginas-log'] = "Apagou a página do catálogo com id";
+$lingua['gerenciamento-catalogo-paginas-sucesso'] = "A página foi removida com sucesso.";
+$lingua['gerenciamento-catalogo-paginas-id'] = "ID";
+$lingua['gerenciamento-catalogo-paginas-parentid'] = "Parent ID";
+$lingua['gerenciamento-catalogo-paginas-items'] = "Items";
+$lingua['gerenciamento-catalogo-paginas-nome'] = "Nome";
+$lingua['gerenciamento-catalogo-paginas-layout'] = "Layout";
+$lingua['gerenciamento-catalogo-paginas-rankminimo'] = "Rank Mínimo";
+$lingua['gerenciamento-catalogo-paginas-visivel'] = "Visível";
+
+// gerenciamento-editarpermissao.php 
+$lingua['gerenciamento-editarpermissao-titulo'] = "Editando uma Permissão";
+$lingua['gerenciamento-editarpermissao-texto1'] = "Editando uma Permissão.";
+$lingua['gerenciamento-editarpermissao-texto2'] = "Preencha os campos para editar a permissão.";
+$lingua['gerenciamento-editarpermissao-errosql'] = "Erro ao executar SQL";
+$lingua['gerenciamento-editarpermissao-sucesso'] = "A permissão foi editada com sucesso.";
+$lingua['gerenciamento-editarpermissao-log'] = "Editou a permissão";
+$lingua['gerenciamento-editarpermissao-salvar'] = "Salvar Alterações";
+$lingua['gerenciamento-editarpermissao-donodoquarto'] = "Apenas dono do quarto";
+
+// gerenciamento-editarpermissaopainel.php 
+$lingua['gerenciamento-editarpermissaopainel-titulo'] = "Editando uma Permissão do Painel";
+$lingua['gerenciamento-editarpermissaopainel-texto1'] = "Editando uma Permissão do Painel.";
+$lingua['gerenciamento-editarpermissaopainel-texto2'] = "Preencha os campos para editar a permissão.";
+$lingua['gerenciamento-editarpermissaopainel-errosql'] = "Erro ao executar SQL";
+$lingua['gerenciamento-editarpermissaopainel-sucesso'] = "A permissão foi editada com sucesso.";
+$lingua['gerenciamento-editarpermissaopainel-log'] = "Editou a permissão do painel";
+$lingua['gerenciamento-editarpermissaopainel-salvar'] = "Salvar Alterações";
+
+// gerenciamento-editartexto.php 
+$lingua['gerenciamento-editartexto-titulo'] = "Editar Texto";
+$lingua['gerenciamento-editartexto-texto1'] = "Editando um texto.";
+$lingua['gerenciamento-editartexto-texto2'] = "Preencha os campos para editar o texto.";
+$lingua['gerenciamento-editartexto-sucesso'] = "O texto foi editado com sucesso.";
+$lingua['gerenciamento-editartexto-erro'] = "Nenhum texto encontrado com essa chave.";
+$lingua['gerenciamento-editartexto-log'] = "Editou o texto";
+$lingua['gerenciamento-editartexto-salvar'] = "Salvar Alterações";
+$lingua['gerenciamento-editartexto-texto'] = "Texto";

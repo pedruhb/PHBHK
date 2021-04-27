@@ -118,6 +118,8 @@ $lingua['index-texto1'] = "Faça login em sua conta";
 $lingua['index-texto2'] = "Insira seus dados abaixo para obter acesso ao Painel de controle.";
 $lingua['index-email'] = "Email";
 $lingua['index-email-placeholder'] = "Insira seu email";
+$lingua['index-usuario'] = "Usuário";
+$lingua['index-usuario-placeholder'] = "Insira seu nome de usuário";
 $lingua['index-senha'] = "Senha";
 $lingua['index-senha-placeholder'] = "Insira sua senha";
 $lingua['index-botao-login'] = "Login";
@@ -127,6 +129,7 @@ $lingua['index-erro-rank'] = "Você não pode acessar o painel, seu rank não é
 $lingua['index-erro-cooldown'] = "Espere %segundos% segundos para tentar logar novamente.";
 $lingua['index-erro-senha'] = "O campo senha não pode ser vazio.";
 $lingua['index-erro-email'] = "O campo email não pode ser vazio.";
+$lingua['index-erro-usuario'] = "O campo usuario não pode ser vazio.";
 
 /// principal.php
 $lingua['principal-titulo'] = "Painel de Administração";

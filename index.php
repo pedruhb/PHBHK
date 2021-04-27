@@ -34,21 +34,40 @@ if (isset($_POST['login'])) {
         $continua = true;
     }
     if ($continua) {
-        if (empty($_POST['email']))
+        if (empty($_POST['email']) && $config['TipoLogin'] == "email")
             $mensagem_erro = $lingua['index-erro-email'];
+        else if (empty($_POST['usuario']) && $config['TipoLogin'] == "usuario")
+            $mensagem_erro = $lingua['index-erro-usuario'];
         else if (empty($_POST['senha']))
             $mensagem_erro = $lingua['index-erro-senha'];
         else {
-            $email = $_POST['email'];
+
             $senha = $_POST['senha'];
-            $stmt = $db->prepare("SELECT phb_hk_permissoes.login, users.id, users.password FROM phb_hk_permissoes, users WHERE phb_hk_permissoes.id = users.rank AND users.mail = :mail");
-            $stmt->bindParam(':mail', $email);
-            $stmt->execute();
+
+            if ($config['TipoLogin'] == "email") {
+                $stmt = $db->prepare("SELECT * FROM users WHERE mail = :mail");
+                $stmt->bindValue(':mail', $_POST['email']);
+                $stmt->execute();
+            } else {
+                $stmt = $db->prepare("SELECT * FROM users WHERE username = :username");
+                $stmt->bindValue(':username', $_POST['usuario']);
+                $stmt->execute();
+            }
+
             if ($stmt->RowCount() == 1) {
+
                 $userdb = $stmt->fetch();
+
+                $checkPermission = $db->prepare("SELECT login FROM phb_hk_permissoes WHERE id = :rankid");
+                $checkPermission->bindValue(':rankid', $userdb['rank']);
+                $checkPermission->execute();
+                $permission = $checkPermission->fetch();
+
                 $passwordDb = $userdb['password'];
                 if (PHBTools::check_pass($senha, $passwordDb)) {
-                    if ($userdb['login'] == '0') {
+                    if ($checkPermission->rowCount() != 1) {
+                        $mensagem_erro = $lingua['index-erro-rank'];
+                    } else if ($permission['login'] == '0') {
                         $mensagem_erro = $lingua['index-erro-rank'];
                     } else {
                         $_SESSION['id_painel'] = $userdb['id'];
@@ -131,10 +150,18 @@ if (isset($_POST['login'])) {
                                             <?php if (isset($mensagem_erro)) {
                                                 LoginError($mensagem_erro);
                                             } ?>
-                                            <div class="form-group text-left">
-                                                <label><?= $lingua['index-email']; ?></label>
-                                                <input class="form-control" placeholder="<?= $lingua['index-email-placeholder']; ?>" name="email" type="text">
-                                            </div>
+                                            <?php
+                                            if ($config['TipoLogin'] == "email") { ?>
+                                                <div class="form-group text-left">
+                                                    <label><?= $lingua['index-email']; ?></label>
+                                                    <input class="form-control" placeholder="<?= $lingua['index-email-placeholder']; ?>" name="email" type="mail">
+                                                </div>
+                                            <?php } else { ?>
+                                                <div class="form-group text-left">
+                                                    <label><?= $lingua['index-usuario']; ?></label>
+                                                    <input class="form-control" placeholder="<?= $lingua['index-usuario-placeholder']; ?>" name="usuario" type="text">
+                                                </div>
+                                            <?php } ?>
                                             <div class="form-group text-left">
                                                 <label><?= $lingua['index-senha']; ?></label>
                                                 <input class="form-control" placeholder="<?= $lingua['index-senha-placeholder']; ?>" name="senha" type="password">

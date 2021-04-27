@@ -152,6 +152,7 @@ class PHBDatabase
        PHBDatabase::addConfig("TemaHK", "dark", "Tema do painel, escolha entre light e dark.");
        PHBDatabase::addConfig("WebsiteKeywords", "habbo painel, habbo admin panel, phb hk, phb plugin", "Keywords para o head da página.");
        PHBDatabase::addConfig("IdiomaHK", "pt", "Nome do arquivo de linguagem sem .php");
+       PHBDatabase::addConfig("TipoLogin", "email", "Login por email ou usuario.");
   
     }
 

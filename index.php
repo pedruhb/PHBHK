@@ -14,7 +14,7 @@ function LoginError($mensagem)
     echo '<div class="alert alert-solid-danger mg-b-0" role="alert">
     <button aria-label="Close" class="close" data-dismiss="alert" type="button">
     <span aria-hidden="true">&times;</span></button>
-    <strong>Erro!</strong> ' . $mensagem . '
+    <strong>'.$lingua['generico-erro'].'</strong> ' . $mensagem . '
     </div>
     <br>';
 }

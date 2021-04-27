@@ -98,12 +98,12 @@ if (!isset($_GET['user_id'])) {
 														$lote0 = $lote[0];
 
 														if ($lote1 > 0) {
-															$ltd = "Lote " . $lote1 . " de " . $lote0;
+															$ltd = str_replace("%lote%", $lote1, str_replace("%total%", $lote0, $lingua['usuarios-items-ltd']));
 														} else {
-															$ltd = "Não é LTD.";
+															$ltd = $lingua['usuarios-items-naoltd'];
 														}
 													} else {
-														$ltd = "Não é LTD.";
+														$ltd = $lingua['usuarios-items-naoltd'];
 													}
 
 												?>

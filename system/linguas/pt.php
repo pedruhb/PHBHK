@@ -580,4 +580,5 @@ $lingua['usuarios-items-classname'] = "Class name";
 $lingua['usuarios-items-itemname'] = "Item name";
 $lingua['usuarios-items-quarto'] = "Quarto";
 $lingua['usuarios-items-quantidade'] = "Quantidade";
-$lingua['usuarios-items-lote'] = "Lote";
+$lingua['usuarios-items-ltd'] = "Lote %lote% de %total%.";
+$lingua['usuarios-items-naoltd'] = "Não é LTD.";

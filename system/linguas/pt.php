@@ -813,3 +813,70 @@ $lingua['gerenciamento-editartexto-erro'] = "Nenhum texto encontrado com essa ch
 $lingua['gerenciamento-editartexto-log'] = "Editou o texto";
 $lingua['gerenciamento-editartexto-salvar'] = "Salvar Alterações";
 $lingua['gerenciamento-editartexto-texto'] = "Texto";
+
+// gerenciamento-emulador.php
+$lingua['gerenciamento-emulador-titulo'] = "Gerenciamento do Emulador";
+$lingua['gerenciamento-emulador-texto1'] = "Gerenciamento do Emulador.";
+$lingua['gerenciamento-emulador-texto2'] = "Controle o emulador com os botões abaixo.";
+$lingua['gerenciamento-emulador-uptime'] = "O emulador com um uptime de";
+$lingua['gerenciamento-emulador-desligar-log'] = "Desligou o emulador.";
+$lingua['gerenciamento-emulador-ligar-log'] = "Ligou o emulador.";
+$lingua['gerenciamento-emulador-reiniciar-log'] = "Reiniciou o emulador.";
+$lingua['gerenciamento-emulador-desligar-sucesso'] = "O emulador foi desligado com sucesso.";
+$lingua['gerenciamento-emulador-ligar-sucesso'] = "O emulador foi ligado com sucesso.";
+$lingua['gerenciamento-emulador-reiniciar-sucesso'] = "O emulador foi reiniciado com sucesso.";
+$lingua['gerenciamento-emulador-desligar-erro'] = "Não foi possível desligar o emulador.";
+$lingua['gerenciamento-emulador-ligar-erro'] = "Não foi possível ligar o emulador.";
+$lingua['gerenciamento-emulador-reiniciar-erro'] = "Não foi possível reiniciar o emulador.";
+$lingua['gerenciamento-emulador-reiniciar'] = "Reiniciar";
+$lingua['gerenciamento-emulador-desligar'] = "Desligar";
+$lingua['gerenciamento-emulador-ligar'] = "Ligar";
+
+// gerenciamento-enviaralertastaff.php
+$lingua['gerenciamento-alertastaff-titulo'] = "Enviar Alerta Staff";
+$lingua['gerenciamento-alertastaff-texto1'] = "Enviar Alerta Staff";
+$lingua['gerenciamento-alertastaff-texto2'] = "Preencha o campo para alertar todos os membros da equipe.";
+$lingua['gerenciamento-alertastaff-log'] = "Enviou um alerta staff.";
+$lingua['gerenciamento-alertastaff-sucesso'] = "O alerta foi enviado com sucesso.";
+$lingua['gerenciamento-alertastaff-erro'] = "Ocorreu um erro ao enviar o alerta.";
+$lingua['gerenciamento-alertastaff-erro2'] = "Preencha todos os dados para enviar.";
+$lingua['gerenciamento-alertastaff-conteudo'] = "Conteúdo do Alerta";
+$lingua['gerenciamento-alertastaff-conteudo-placeholder'] = "Mensagem";
+$lingua['gerenciamento-alertastaff-botao'] = "Enviar Alerta";
+
+// gerenciamento-hospedarimagem.php
+$lingua['gerenciamento-hospedarimagem-titulo'] = "Hospedar Imagem";
+$lingua['gerenciamento-hospedarimagem-texto1'] = "Hospedando uma Imagem";
+$lingua['gerenciamento-hospedarimagem-texto2'] = "A imagem pode ser usada em ADS ou em notícias.";
+$lingua['gerenciamento-hospedarimagem-erro1'] = "A extensão do arquivo deve ser em .gif, .png ou .jpg";
+$lingua['gerenciamento-hospedarimagem-erro2'] = "Não foi possível mover a imagem para a pasta configurada, verifique as permissões da pasta e tente novamente.";
+$lingua['gerenciamento-hospedarimagem-erro3'] = "Preencha todos os dados para hospedar uma imagem.";
+$lingua['gerenciamento-hospedarimagem-botao'] = "Hospedar Imagem";
+
+// gerenciamento-permissoes.php
+$lingua['gerenciamento-permissoes-titulo'] = "Gerenciamento de Permissões";
+$lingua['gerenciamento-permissoes-texto1'] = "Gerenciamento de Permissões";
+$lingua['gerenciamento-permissoes-texto2'] = "Edite as permissões do hotel.";
+$lingua['gerenciamento-permissoes-id'] = "ID";
+$lingua['gerenciamento-permissoes-nome'] = "Nome";
+$lingua['gerenciamento-permissoes-respeitos'] = "Respeitos";
+$lingua['gerenciamento-permissoes-respeitospet'] = "Respeitos Pet";
+$lingua['gerenciamento-permissoes-efeito'] = "Efeito Quarto";
+$lingua['gerenciamento-permissoes-moedas'] = "Moedas Premiar";
+$lingua['gerenciamento-permissoes-duckets'] = "Duckets Premiar";
+$lingua['gerenciamento-permissoes-diamantes'] = "Diamantes Premiar";
+$lingua['gerenciamento-permissoes-gotw'] = "GOTW Premiar";
+
+// gerenciamento-permissoespainel.php
+$lingua['gerenciamento-permissoespainel-titulo'] = "Gerenciamento de Permissões do Painel";
+$lingua['gerenciamento-permissoespainel-texto1'] = "Gerenciamento de Permissões do Painel";
+$lingua['gerenciamento-permissoespainel-texto2'] = "Edite as permissões do painel.";
+$lingua['gerenciamento-permissoespainel-id'] = "ID";
+$lingua['gerenciamento-permissoespainel-nome'] = "Nome";
+
+// gerenciamento-gerenciamentotextos.php
+$lingua['gerenciamento-gerenciamentotextos-titulo'] = "Gerenciamento de textos";
+$lingua['gerenciamento-gerenciamentotextos-texto1'] = "Gerenciamento de textos";
+$lingua['gerenciamento-gerenciamentotextos-texto2'] = "Edite os textos de seu hotel.";
+$lingua['gerenciamento-gerenciamentotextos-chave'] = "Chave";
+$lingua['gerenciamento-gerenciamentotextos-valor'] = "Valor";

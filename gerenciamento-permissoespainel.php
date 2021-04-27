@@ -16,13 +16,13 @@ if (!PHBPermissoes::Check("gerenciamento_permissoespainel")) {
 <head>
 	<meta charset="utf-8">
 	<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
-	<title><?= $config['NomeHotel']; ?> - Gerenciamento de Permissões do Painel</title>
+	<title><?= $config['NomeHotel']; ?> - <?= $lingua['gerenciamento-permissoespainel-titulo']; ?></title>
 	<meta name="author" content="PHB">
 	<meta name="keywords" content="<?= $config['WebsiteKeywords']; ?> ">
 	<!-- Favicon -->
 	<link rel="icon" href="<?= $config['Favicon']; ?>" type="image/x-icon" />
 	<!-- Title -->
-	<title><?= $config['NomeHotel']; ?> - Gerenciamento de Permissões do Painel</title>
+	<title><?= $config['NomeHotel']; ?> - <?= $lingua['gerenciamento-permissoespainel-titulo']; ?></title>
 	<!-- Bootstrap css-->
 	<link href="/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 	<!-- Icons css-->
@@ -66,15 +66,15 @@ if (!PHBPermissoes::Check("gerenciamento_permissoespainel")) {
 							<div class="card custom-card overflow-hidden">
 								<div class="card-body">
 									<div>
-										<h6 class="main-content-label mb-1">Gerenciamento de Permissões do Painel</h6>
-										<p class="text-muted card-sub-title">Edite as permissões do painel.</p>
+										<h6 class="main-content-label mb-1"><?= $lingua['gerenciamento-permissoespainel-texto1']; ?></h6>
+										<p class="text-muted card-sub-title"><?= $lingua['gerenciamento-permissoespainel-texto2']; ?></p>
 									</div>
 									<div class="table-responsive">
 										<table class="table" id="example1">
 											<thead>
 												<tr>
-													<th>ID</th>
-													<th>Nome</th>
+													<th><?= $lingua['gerenciamento-permissoespainel-id']; ?></th>
+													<th><?= $lingua['gerenciamento-permissoespainel-nome']; ?></th>
 													<?php if (PHBPermissoes::Check("gerenciamento_permissoespainel_editar")) { ?><th></th><?php } ?>
 												</tr>
 											</thead>

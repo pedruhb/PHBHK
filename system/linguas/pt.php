@@ -547,3 +547,18 @@ $lingua['usuarios-inventario-quantidade'] = "Quantidade";
 $lingua['usuarios-inventario-lote'] = "Lote";
 $lingua['usuarios-inventario-ltd'] = "Lote %lote% de %total%.";
 $lingua['usuarios-inventario-naoltd'] = "Não é LTD.";
+
+// usuarios-quartos.php 
+$lingua['usuarios-quartos-titulo'] = "Quartos do usuário";
+$lingua['usuarios-quartos-texto1'] = "Quartos do usuário";
+$lingua['usuarios-quartos-texto2'] = "Veja aqui os todos os quartos do usuário.";
+$lingua['usuarios-quartos-id'] = "ID";
+$lingua['usuarios-quartos-nome'] = "Nome";
+$lingua['usuarios-quartos-descricoes'] = "Descrições";
+$lingua['usuarios-quartos-status'] = "Status";
+$lingua['usuarios-quartos-pontuacao'] = "Pontuação";
+$lingua['usuarios-quartos-aberto'] = "Aberto";
+$lingua['usuarios-quartos-trancado'] = "Trancado";
+$lingua['usuarios-quartos-senha'] = "Trancado com senha";
+$lingua['usuarios-quartos-invisivel'] = "Invisivel";
+$lingua['usuarios-quartos-iraoquarto'] = "Ir ao Quarto";

@@ -562,3 +562,12 @@ $lingua['usuarios-quartos-trancado'] = "Trancado";
 $lingua['usuarios-quartos-senha'] = "Trancado com senha";
 $lingua['usuarios-quartos-invisivel'] = "Invisivel";
 $lingua['usuarios-quartos-iraoquarto'] = "Ir ao Quarto";
+
+// usuarios-ltds.php
+$lingua['usuarios-ltds-titulo'] = "Raros do usuário";
+$lingua['usuarios-ltds-texto1'] = "Raros do usuário";
+$lingua['usuarios-ltds-texto2'] = "Veja aqui todos os raros do usuário";
+$lingua['usuarios-ltds-itemname'] = "Item name";
+$lingua['usuarios-ltds-publicname'] = "Public name";
+$lingua['usuarios-ltds-lote'] = "Lote";
+$lingua['usuarios-ltds-quartoatual'] = "Quarto Atual";

@@ -536,3 +536,14 @@ $lingua['usuarios-grupos-descricao'] = "Descrição";
 $lingua['usuarios-grupos-quartos'] = "Quartos";
 $lingua['usuarios-grupos-membros'] = "Membros";
 $lingua['usuarios-grupos-criacao'] = "Criação";
+
+// usuarios-inventario.php 
+$lingua['usuarios-inventario-titulo'] = "Inventário do usuário";
+$lingua['usuarios-inventario-texto1'] = "Inventário do usuário";
+$lingua['usuarios-inventario-texto2'] = "Veja aqui os todos os items do usuário.";
+$lingua['usuarios-inventario-classname'] = "Class name";
+$lingua['usuarios-inventario-itemname'] = "Item name";
+$lingua['usuarios-inventario-quantidade'] = "Quantidade";
+$lingua['usuarios-inventario-lote'] = "Lote";
+$lingua['usuarios-inventario-ltd'] = "Lote %lote% de %total%.";
+$lingua['usuarios-inventario-naoltd'] = "Não é LTD.";

@@ -19,6 +19,57 @@ function LoginError($mensagem)
     <br>';
 }
 
+if (isset($_POST['login'])) {
+
+    if ($_SESSION['count_login_error'] >= 10) {
+        $segundosblock = time() - $_SESSION['last_login_error'];
+        if ($segundosblock >= 600) {
+            $continua = true;
+        } else {
+            $faltasegundos = $segundosblock - 600;
+            $mensagem_erro = str_replace("%segundos%",  str_replace("-", "", $faltasegundos), $lingua['index-erro-cooldown']);
+            $continua = false;
+        }
+    } else {
+        $continua = true;
+    }
+    if ($continua) {
+        if (empty($_POST['email']))
+            $mensagem_erro = $lingua['index-erro-email'];
+        else if (empty($_POST['senha']))
+            $mensagem_erro = $lingua['index-erro-senha'];
+        else {
+            $email = $_POST['email'];
+            $senha = $_POST['senha'];
+            $stmt = $db->prepare("SELECT phb_hk_permissoes.login, users.id, users.password FROM phb_hk_permissoes, users WHERE phb_hk_permissoes.id = users.rank AND users.mail = :mail");
+            $stmt->bindParam(':mail', $email);
+            $stmt->execute();
+            if ($stmt->RowCount() == 1) {
+                $userdb = $stmt->fetch();
+                $passwordDb = $userdb['password'];
+                if (PHBTools::check_pass($senha, $passwordDb)) {
+                    if ($userdb['login'] == '0') {
+                        $mensagem_erro = $lingua['index-erro-rank'];
+                    } else {
+                        $_SESSION['id_painel'] = $userdb['id'];
+                        PHBLogger::AddLog($lingua['index-login-log']);
+                        $_SESSION['count_login_error'] = 0;
+                        $_SESSION['last_login_error'] = 0;
+                        header("Location: /principal");
+                    }
+                } else {
+                    $_SESSION['last_login_error'] = time();
+                    $_SESSION['count_login_error'] = $_SESSION['count_login_error'] + 1;
+                    $mensagem_erro = $lingua['index-erro-dados'] . " (" . $_SESSION['count_login_error'] . ")";
+                }
+            } else {
+                $_SESSION['last_login_error'] = time();
+                $_SESSION['count_login_error'] = $_SESSION['count_login_error'] + 1;
+                $mensagem_erro = $lingua['index-erro-dados'] . " (" . $_SESSION['count_login_error'] . ")";
+            }
+        }
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -77,59 +128,9 @@ function LoginError($mensagem)
                                         <form method="post">
                                             <h5 class="text-left mb-2"><?= $lingua['index-texto1']; ?></h5>
                                             <p class="mb-4 text-muted tx-13 ml-0 text-left"><?= $lingua['index-texto2']; ?></p>
-                                            <?php
-                                            if (isset($_POST['login'])) {
-
-                                                if ($_SESSION['count_login_error'] >= 10) {
-                                                    $segundosblock = time() - $_SESSION['last_login_error'];
-                                                    if ($segundosblock >= 600) {
-                                                        $continua = true;
-                                                    } else {
-                                                        $faltasegundos = $segundosblock - 600;
-                                                        LoginError(str_replace("%segundos%",  str_replace("-", "", $faltasegundos), $lingua['index-erro-cooldown']));
-                                                        $continua = false;
-                                                    }
-                                                } else {
-                                                    $continua = true;
-                                                }
-                                                if ($continua) {
-                                                    if (empty($_POST['email']))
-                                                        LoginError($lingua['index-erro-email']);
-                                                    else if (empty($_POST['senha']))
-                                                        LoginError($lingua['index-erro-senha']);
-                                                    else {
-                                                        $email = $_POST['email'];
-                                                        $senha = $_POST['senha'];
-                                                        $stmt = $db->prepare("SELECT phb_hk_permissoes.login, users.id, users.password FROM phb_hk_permissoes, users WHERE phb_hk_permissoes.id = users.rank AND users.mail = :mail");
-                                                        $stmt->bindParam(':mail', $email);
-                                                        $stmt->execute();
-                                                        if ($stmt->RowCount() == 1) {
-                                                            $userdb = $stmt->fetch();
-                                                            $passwordDb = $userdb['password'];
-                                                            if (PHBTools::check_pass($senha, $passwordDb)) {
-                                                                if ($userdb['login'] == '0') {
-                                                                    LoginError($lingua['index-erro-rank']);
-                                                                } else {
-                                                                    $_SESSION['id_painel'] = $userdb['id'];
-                                                                    PHBLogger::AddLog($lingua['index-login-log']);
-                                                                    $_SESSION['count_login_error'] = 0;
-                                                                    $_SESSION['last_login_error'] = 0;
-                                                                    header("Location: /principal");
-                                                                }
-                                                            } else {
-                                                                $_SESSION['last_login_error'] = time();
-                                                                $_SESSION['count_login_error'] = $_SESSION['count_login_error'] + 1;
-                                                                LoginError($lingua['index-erro-dados'] . " (" . $_SESSION['count_login_error'] . ")");
-                                                            }
-                                                        } else {
-                                                            $_SESSION['last_login_error'] = time();
-                                                            $_SESSION['count_login_error'] = $_SESSION['count_login_error'] + 1;
-                                                            LoginError($lingua['index-erro-dados'] . " (" . $_SESSION['count_login_error'] . ")");
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                            ?>
+                                            <?php if (isset($mensagem_erro)) {
+                                                LoginError($mensagem_erro);
+                                            } ?>
                                             <div class="form-group text-left">
                                                 <label><?= $lingua['index-email']; ?></label>
                                                 <input class="form-control" placeholder="<?= $lingua['index-email-placeholder']; ?>" name="email" type="text">

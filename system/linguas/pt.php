@@ -526,3 +526,13 @@ $lingua['usuarios-editar-creditos-sucesso'] = "Créditos editado com sucesso.";
 $lingua['usuarios-editar-creditos-log'] = "Editou os créditos do usuário";
 $lingua['usuarios-editar-creditos-creditos'] = "Créditos";
 $lingua['usuarios-editar-creditos-salvar'] = "Salvar Alterações";
+
+// usuarios-grupos.php
+$lingua['usuarios-grupos-titulo'] = "Grupos do usuário";
+$lingua['usuarios-grupos-texto1'] = "Grupos do usuário";
+$lingua['usuarios-grupos-texto2'] = "Veja aqui os todos os grupos do usuário.";
+$lingua['usuarios-grupos-nome'] = "Nome";
+$lingua['usuarios-grupos-descricao'] = "Descrição";
+$lingua['usuarios-grupos-quartos'] = "Quartos";
+$lingua['usuarios-grupos-membros'] = "Membros";
+$lingua['usuarios-grupos-criacao'] = "Criação";

@@ -105,7 +105,7 @@ if (!PHBPermissoes::Check("logs_trocas")) {
 															$itemname = $getItemName->fetch();
 															echo $itemname['item_name'] . " (" . $items1['item_id'] . ")<br>";
 														} else {
-															echo "Mobi não existe mais, id: " . $items1['item_id'] . "<br>";
+															echo $lingua['logs-trocas-naoexiste'] . " " . $items1['item_id'] . "<br>";
 														}
 													}
 													echo '</td><td>' . $log["usuario2"] . '</td><td>';
@@ -125,7 +125,7 @@ if (!PHBPermissoes::Check("logs_trocas")) {
 															$itemname = $getItemName->fetch();
 															echo $itemname['item_name'] . " (" . $items1['item_id'] . ")<br>";
 														} else {
-															echo "Mobi não existe mais, id: " . $items1['item_id'] . "<br>";
+															echo $lingua['logs-trocas-naoexiste'] . " " . $items1['item_id'] . "<br>";
 														}
 													}
 													echo '<td>' . date('d/m/y h:i:s', $log["timestamp"]) . '</td></td>';

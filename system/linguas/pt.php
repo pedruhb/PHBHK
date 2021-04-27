@@ -21,6 +21,17 @@ $lingua['removervip-logvip-automatico'] = "O VIP do usuário %usuario% foi remov
 $lingua['removervip-logvip'] = "O VIP do usuário %usuario% foi removido manualmente pelo %staff%.";
 $lingua['removervip-nao'] = "Não há nenhum vip com esse ID.";
 
+/// footer
+$lingua['footer-criado'] = "Criado por";
+$lingua['footer-direitos'] = "Todos os direitos reservados.";
+
+// Discord WebHook
+$lingua['discord-webhook-error'] = "Houve um erro ao enviar o WebHook, código do erro:"; 
+$lingua['discord-webhook-news-content'] = "@everyone, Uma nova notícia foi postada! clique [aqui](%url%) para ver.";
+$lingua['discord-webhook-postadapor'] = "Postada por"; 
+$lingua['discord-webhook-usuario'] = "Usuário";
+$lingua['discord-webhook-rank'] = "Rank";
+$lingua['discord-webhook-data'] = "Data";
 
 /* HEADER */
 /// Search
@@ -243,6 +254,7 @@ $lingua['logs-escolher-item'] = "Item";
 $lingua['logs-escolher-quarto'] = "Quarto";
 $lingua['logs-escolher-lote'] = "Lote";
 $lingua['logs-escolher-data'] = "Data";
+$lingua['logs-escolher-apagado'] = "Quarto Apagado.";
 
 // logs-eventos.php
 $lingua['logs-eventos-titulo'] = "Histórico de eventos";
@@ -320,6 +332,7 @@ $lingua['logs-trocas-usuario1-deu'] = "Usuário 1 deu";
 $lingua['logs-trocas-usuario2'] = "Usuário 2";
 $lingua['logs-trocas-usuario2-deu'] = "Usuário 2 deu";
 $lingua['logs-trocas-data'] = "Data";
+$lingua['logs-trocas-naoexiste'] = "Mobi não existe mais, id:";
 
 // logs-trocasdenome.php
 $lingua['logs-trocasdenome-titulo'] = "Histórico de trocas de nome";
@@ -880,3 +893,41 @@ $lingua['gerenciamento-gerenciamentotextos-texto1'] = "Gerenciamento de textos";
 $lingua['gerenciamento-gerenciamentotextos-texto2'] = "Edite os textos de seu hotel.";
 $lingua['gerenciamento-gerenciamentotextos-chave'] = "Chave";
 $lingua['gerenciamento-gerenciamentotextos-valor'] = "Valor";
+
+// raros-adicionados.php    
+$lingua['raros-adicionados-titulo'] = "Raros do Hotel";
+$lingua['raros-adicionados-texto1'] = "Raros do Hotel";
+$lingua['raros-adicionados-texto2'] = "Veja aqui todos os raros adicionados do hotel.";
+$lingua['raros-adicionados-log'] = "Apagou o Raro LTD com o id";
+$lingua['raros-adicionados-sucesso'] = "O raro foi removido com sucesso.";
+$lingua['raros-adicionados-mobi'] = "Mobi";
+$lingua['raros-adicionados-pagina'] = "Página";
+$lingua['raros-adicionados-estoque'] = "Estoque";
+$lingua['raros-adicionados-vendidos'] = "Vendidos";
+
+// raros-adicionar.php 
+$lingua['raros-adicionar-titulo'] = "Adicionar Raro";   
+$lingua['raros-adicionar-texto1'] = "Adicionar Raro";   
+$lingua['raros-adicionar-texto2'] = "Preencha os campos para adicionar um raro ao catálogo.";   
+$lingua['raros-adicionar-erro1'] = "Não há nenhum item com esse id.";   
+$lingua['raros-adicionar-erro2'] = "Não há nenhuma página com esse id.";   
+$lingua['raros-adicionar-erro3'] = "Erro ao adicionar o raro.";   
+$lingua['raros-adicionar-erro4'] = "Preencha todos os dados.";   
+$lingua['raros-adicionar-sucesso'] = "Raro adicionado com sucesso.";   
+$lingua['raros-adicionar-log'] = "Adicionou um raro ao hotel.";   
+$lingua['raros-adicionar-nome'] = "Nome";   
+$lingua['raros-adicionar-nome-placeholder'] = "Nome que aparecerá no catálogo";   
+$lingua['raros-adicionar-moedas'] = "Moedas"; 
+$lingua['raros-adicionar-moedas-placeholder'] = "Quantidade de moedas"; 
+$lingua['raros-adicionar-pontos'] = "Pontos";
+$lingua['raros-adicionar-pontos-placeholder'] = "Quantidade de pontos";
+$lingua['raros-adicionar-tipoponto'] = "Tipo Ponto"; 
+$lingua['raros-adicionar-furnitureid'] = "Furniture ID"; 
+$lingua['raros-adicionar-furnitureid-placeholder'] = "Base Item ID"; 
+$lingua['raros-adicionar-pagina'] = "Página"; 
+$lingua['raros-adicionar-estoque'] = "Estoque"; 
+$lingua['raros-adicionar-estoque-placeholder'] = "Quantidade de raros disponíveis"; 
+$lingua['raros-adicionar-emblema'] = "Emblema";
+$lingua['raros-adicionar-emblema-placeholder'] = "Código do Emblema";
+$lingua['raros-adicionar-atualizar'] = "Atualizar catálogo automaticamente";   
+$lingua['raros-adicionar-add'] = "Adicionar Raro";   

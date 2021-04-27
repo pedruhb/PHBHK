@@ -6,6 +6,7 @@ class PHBLogger
 {
     private static function processDiscord($dataPacket, $link_webhook)
     {
+        global $lingua;
         $dataString = json_encode($dataPacket);
         $curl = curl_init();
         curl_setopt($curl, CURLOPT_URL, $link_webhook);
@@ -23,7 +24,7 @@ class PHBLogger
             echo '<div class="alert alert-solid-danger" role="alert">
 				<button aria-label="Close" class="close" data-dismiss="alert" type="button">
 				<span aria-hidden="true">&times;</span></button>
-				<strong>Erro!</strong> Houve um erro ao enviar o WebHook, código do erro: ' . curl_getinfo($curl, CURLINFO_HTTP_CODE) . '</div>';
+				<strong>' . $lingua['generico-erro'] . '</strong> ' . $lingua['discord-webhook-error'] . ' ' . curl_getinfo($curl, CURLINFO_HTTP_CODE) . '</div>';
         }
         curl_close($curl);
     }
@@ -32,6 +33,8 @@ class PHBLogger
     {
         global $db;
         global $config;
+        global $lingua;
+
         if ($config['DiscordWebHookNews'] != "") {
             $getNoticia = $db->prepare("SELECT phb_hk_news.title, phb_hk_news.image, users.username FROM phb_hk_news,users WHERE phb_hk_news.id = :id AND users.id = phb_hk_news.author;");
             $getNoticia->bindParam(':id', $idnoticia);
@@ -39,11 +42,11 @@ class PHBLogger
             $noticia = $getNoticia->fetch();
             $titulo = $noticia["title"];
             $dataPacket = array(
-                'content' => "@everyone, Uma nova notícia foi postada! clique [aqui](" . str_replace("%id%", $idnoticia, $config['HotelNewsUrl']) . ") para ver.",
+                'content' => str_replace("%link%", $lingua['discord-webhook-news-content'], str_replace("%id%", $idnoticia, $config['HotelNewsUrl'])),
                 'username' => $config['NomeHotel'],
                 'embeds' => array(
                     array(
-                        'title' => "Postada por " . $noticia['username'],
+                        'title' => $lingua['discord-webhook-postadapor'] . " " . $noticia['username'],
                         'url' => str_replace("%id%", $idnoticia, $config['HotelNewsUrl']),
                         'timestamp' => date(DateTime::ISO8601),
                         'description' => '',
@@ -64,6 +67,8 @@ class PHBLogger
         global $db;
         global $config;
         global $_SESSION;
+        global $lingua;
+        
         $id = $_SESSION['id_painel'];
 
         if ($config['DiscordWebHookHKLog'] != "") {
@@ -86,17 +91,17 @@ class PHBLogger
                         ),
                         'fields' => array(
                             array(
-                                'name' => 'Usuário',
+                                'name' => $lingua['discord-webhook-usuario'],
                                 'value' => $user['username'],
                                 'inline' => true
                             ),
                             array(
-                                'name' => 'Rank',
+                                'name' => $lingua['discord-webhook-rank'],
                                 'value' => $user['rank'],
                                 'inline' => true
                             ),
                             array(
-                                'name' => 'Data',
+                                'name' => $lingua['discord-webhook-data'],
                                 'value' => date('d/m/y H:i'),
                                 'inline' => true
                             )
@@ -114,7 +119,8 @@ class PHBLogger
         $stmt->execute();
     }
 
-    public static function AddVipLog($mensagem, $usuario){
+    public static function AddVipLog($mensagem, $usuario)
+    {
         global $_SESSION;
         global $db;
         $data = time();
@@ -125,5 +131,4 @@ class PHBLogger
         $stmt->bindParam(':tim', $data);
         $stmt->execute();
     }
-
 }

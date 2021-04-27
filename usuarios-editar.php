@@ -276,7 +276,7 @@ $userSettings = $pegaUsersSettings->fetch();
 													echo '<div class="alert alert-solid-danger" role="alert">
 												<button aria-label="Close" class="close" data-dismiss="alert" type="button">
 												<span aria-hidden="true">&times;</span></button>
-												<strong>Erro!</strong> ' . $lingua['usuarios-editar-erro-simesmo'] . '</div>';
+												<strong>'.$lingua['generico-erro'].'</strong> ' . $lingua['usuarios-editar-erro-simesmo'] . '</div>';
 												} else {
 
 													$editarUsuario = $db->prepare("UPDATE `users` SET `motto`= :motto, `mail`= :mail, `game_level`= :game_level, `game_total_level`= :game_total_level, `prefixo`= :prefixo, `promo_level`= :promo_level, staff_oculto = :staff_oculto WHERE `username`= :username");

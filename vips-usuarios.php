@@ -16,13 +16,13 @@ if (!PHBPermissoes::Check("vips_usuarios")) {
 <head>
 	<meta charset="utf-8">
 	<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
-	<title><?= $config['NomeHotel']; ?> - Usuários VIP's</title>
+	<title><?= $config['NomeHotel']; ?> - <?= $lingua['vips-usuarios-titulo']; ?></title>
 	<meta name="author" content="PHB">
 	<meta name="keywords" content="<?= $config['WebsiteKeywords']; ?> ">
 	<!-- Favicon -->
 	<link rel="icon" href="<?= $config['Favicon']; ?>" type="image/x-icon" />
 	<!-- Title -->
-	<title><?= $config['NomeHotel']; ?> - Usuários VIP's</title>
+	<title><?= $config['NomeHotel']; ?> - <?= $lingua['vips-usuarios-titulo']; ?></title>
 	<!-- Bootstrap css-->
 	<link href="/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 	<!-- Icons css-->
@@ -66,8 +66,8 @@ if (!PHBPermissoes::Check("vips_usuarios")) {
 							<div class="card custom-card overflow-hidden">
 								<div class="card-body">
 									<div>
-										<h6 class="main-content-label mb-1">Usuários Vip's</h6>
-										<p class="text-muted card-sub-title">Veja aqui todos os usuários vip's do hotel.</p>
+										<h6 class="main-content-label mb-1"><?= $lingua['vips-usuarios-texto1']; ?></h6>
+										<p class="text-muted card-sub-title"><?= $lingua['vips-usuarios-texto2']; ?></p>
 									</div>
 									<div class="table-responsive">
 										<?php
@@ -77,24 +77,24 @@ if (!PHBPermissoes::Check("vips_usuarios")) {
 												echo '<div class="alert alert-solid-success" role="alert">
 												<button aria-label="Close" class="close" data-dismiss="alert" type="button">
 												<span aria-hidden="true">&times;</span></button>
-												<strong>Sucesso!</strong> O VIP foi removido.</div>';
+												<strong>' . $lingua['generico-sucesso'] . '</strong> ' . $lingua['vips-usuarios-removido'] . '</div>';
 											} else {
 												echo '<div class="alert alert-solid-danger" role="alert">
 												<button aria-label="Close" class="close" data-dismiss="alert" type="button">
 												<span aria-hidden="true">&times;</span></button>
-												<strong>Erro!</strong> ' . $resultado . '</div>';
+												<strong>' . $lingua['generico-erro'] . '</strong> ' . $resultado . '</div>';
 											}
 										}
 										?>
 										<table class="table" id="example1">
 											<thead>
 												<tr>
-													<th>Usuário</th>
-													<th>Rank</th>
-													<th>Adição</th>
-													<th>Expiração</th>
-													<th>Observação</th>
-													<th>Remoção Automática</th>
+													<th><?= $lingua['vips-usuarios-usuario'];?></th>
+													<th><?= $lingua['vips-usuarios-rank'];?></th>
+													<th><?= $lingua['vips-usuarios-adicao'];?></th>
+													<th><?= $lingua['vips-usuarios-expiracao'];?></th>
+													<th><?= $lingua['vips-usuarios-observacoes'];?></th>
+													<th><?= $lingua['vips-usuarios-remocaoautomatica'];?></th>
 													<?php if (PHBPermissoes::Check("vips_usuarios_editar")) { ?><th></th><?php } ?>
 													<?php if (PHBPermissoes::Check("vips_usuarios_remover")) { ?><th></th><?php } ?>
 												</tr>

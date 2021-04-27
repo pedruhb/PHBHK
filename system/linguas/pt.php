@@ -12,6 +12,15 @@ $lingua['generico-nao'] = "Não";
 $lingua['generico-segundos'] = "segundos";
 $lingua['generico-excluir-confirmacao'] = "Tem certeza que deseja excluir? A ação não pode ser desfeita.";
 
+/// PHBVIP::removerVip
+$lingua['removervip-errorank'] = "Erro ao alterar rank.";
+$lingua['removervip-erroemblema'] = "Erro ao remover emblema.";
+$lingua['removervip-errotabela'] = "Erro ao remover da tabela de vips.";
+$lingua['removervip-log'] = "Removeu o VIP do usuário";
+$lingua['removervip-logvip-automatico'] = "O VIP do usuário %usuario% foi removido automaticamente pelo sistema.";
+$lingua['removervip-logvip'] = "O VIP do usuário %usuario% foi removido manualmente pelo %staff%.";
+
+
 /* HEADER */
 /// Search
 $lingua['search-nome'] = "Nome de usuário";
@@ -582,3 +591,45 @@ $lingua['usuarios-items-quarto'] = "Quarto";
 $lingua['usuarios-items-quantidade'] = "Quantidade";
 $lingua['usuarios-items-ltd'] = "Lote %lote% de %total%.";
 $lingua['usuarios-items-naoltd'] = "Não é LTD.";
+
+// vips-adicionar.php
+$lingua['vips-adicionar-titulo'] = "Adicionando Usuário VIP";
+$lingua['vips-adicionar-texto1'] = "Adicionando Usuário VIP";
+$lingua['vips-adicionar-texto2'] = "Preencha os campos para dar cargo vip à um usuário.";
+$lingua['vips-adicionar-log'] = "Deu VIP ao usuário %usuario% - Rank: %rank% - Válido até o dia %vencimento%.";
+$lingua['vips-adicionar-logEmblema'] = "Deu VIP ao usuário %usuario% - Rank: %rank% - Emblema: %emblema% - Válido até o dia %vencimento%.";
+$lingua['vips-adicionar-sucesso'] = "Usuário adicionado aos VIP's.";
+$lingua['vips-adicionar-erro'] = "Não foi possível adicionar o VIP ao usuário, verifique se o mesmo já não é vip.";
+$lingua['vips-adicionar-erro2'] = "Não foi encontrado nenhum usuário com esse nome.";
+$lingua['vips-adicionar-usuario'] = "Usuário";
+$lingua['vips-adicionar-usuario-placeholder'] = "Nome do usuário que irá receber o VIP.";
+$lingua['vips-adicionar-expiracao'] = "Expiração VIP";
+$lingua['vips-adicionar-expiracao-placeholder'] = "Clique aqui para selecionar a data.";
+$lingua['vips-adicionar-rank'] = "Rank";
+$lingua['vips-adicionar-desativar-automaticamente'] = "Desativar automaticamente quando expirar";
+$lingua['vips-adicionar-emblema'] = "Emblema";
+$lingua['vips-adicionar-emblema-placeholder'] = "Emblema dado.";
+$lingua['vips-adicionar-observacoes'] = "Observações";
+$lingua['vips-adicionar-observacoes-placeholder'] = "Visível apenas para staffs no painel.";
+$lingua['vips-adicionar-addvip'] = "Adicionar VIP";
+
+// vips-logs.php
+$lingua['vips-logs-titulo'] = "Histórico de VIP's";
+$lingua['vips-logs-texto1'] = "Histórico de VIP's";
+$lingua['vips-logs-texto2'] = "Veja aqui as o histórico de VIP's.";
+$lingua['vips-logs-usuario'] = "Usuário";
+$lingua['vips-logs-staff'] = "Staff";
+$lingua['vips-logs-log'] = "Log";
+$lingua['vips-logs-data'] = "Data";
+
+// vips-usuarios.php 
+$lingua['vips-usuarios-titulo'] = "Usuários VIP's";
+$lingua['vips-usuarios-texto1'] = "Usuários VIP's";
+$lingua['vips-usuarios-texto2'] = "Veja aqui todos os usuários vip's do hotel.";
+$lingua['vips-usuarios-removido'] = "O VIP foi removido.";
+$lingua['vips-usuarios-usuario'] = "Usuário";
+$lingua['vips-usuarios-rank'] = "Rank";
+$lingua['vips-usuarios-adicao'] = "Adição";
+$lingua['vips-usuarios-expiracao'] = "Expiração";
+$lingua['vips-usuarios-observacoes'] = "Observações";
+$lingua['vips-usuarios-remocaoautomatica'] = "Remoção Automática";

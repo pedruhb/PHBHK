@@ -19,6 +19,7 @@ $lingua['removervip-errotabela'] = "Erro ao remover da tabela de vips.";
 $lingua['removervip-log'] = "Removeu o VIP do usuário";
 $lingua['removervip-logvip-automatico'] = "O VIP do usuário %usuario% foi removido automaticamente pelo sistema.";
 $lingua['removervip-logvip'] = "O VIP do usuário %usuario% foi removido manualmente pelo %staff%.";
+$lingua['removervip-nao'] = "Não há nenhum vip com esse ID.";
 
 
 /* HEADER */
@@ -633,3 +634,22 @@ $lingua['vips-usuarios-adicao'] = "Adição";
 $lingua['vips-usuarios-expiracao'] = "Expiração";
 $lingua['vips-usuarios-observacoes'] = "Observações";
 $lingua['vips-usuarios-remocaoautomatica'] = "Remoção Automática";
+
+// vips-usuarios-editar.php 
+$lingua['vips-usuarios-editar-titulo'] = "Editar VIP";
+$lingua['vips-usuarios-editar-texto1'] = "Editando usuário VIP.";
+$lingua['vips-usuarios-editar-texto2'] = "Preencha os campos para dar editar o vip do usuário.";
+$lingua['vips-usuarios-editar-log'] = "Editou o VIP do usuário";
+$lingua['vips-usuarios-editar-viplog'] = "O usuário %usuario% teve seu VIP editado por %staff%.";
+$lingua['vips-usuarios-editar-sucesso'] = "O VIP foi editado com sucesso.";
+$lingua['vips-usuarios-usuario'] = "Usuário";
+$lingua['vips-usuarios-usuario-placeholder'] = "Nome do usuário que irá receber o VIP.";
+$lingua['vips-usuarios-expiracao'] = "Expiração VIP";
+$lingua['vips-usuarios-expiracao-placeholder'] = "Clique aqui para selecionar a data.";
+$lingua['vips-usuarios-rank'] = "Rank";
+$lingua['vips-usuarios-desativar'] = "Desativar automaticamente quando expirar";
+$lingua['vips-usuarios-emblema'] = "Emblema";
+$lingua['vips-usuarios-emblema-placeholder'] = "Emblema dado.";
+$lingua['vips-usuarios-observacoes'] = "Observações";
+$lingua['vips-usuarios-observacoes-placeholder'] = "Visível apenas para staffs no painel.";
+$lingua['vips-usuarios-attvip'] = "Atualizar VIP";

@@ -571,3 +571,13 @@ $lingua['usuarios-ltds-itemname'] = "Item name";
 $lingua['usuarios-ltds-publicname'] = "Public name";
 $lingua['usuarios-ltds-lote'] = "Lote";
 $lingua['usuarios-ltds-quartoatual'] = "Quarto Atual";
+
+// usuarios-items.php
+$lingua['usuarios-items-titulo'] = "Items do usuário";
+$lingua['usuarios-items-texto1'] = "Items do usuário";
+$lingua['usuarios-items-texto2'] = "Veja aqui os todos os items do usuário.";
+$lingua['usuarios-items-classname'] = "Class name";
+$lingua['usuarios-items-itemname'] = "Item name";
+$lingua['usuarios-items-quarto'] = "Quarto";
+$lingua['usuarios-items-quantidade'] = "Quantidade";
+$lingua['usuarios-items-lote'] = "Lote";

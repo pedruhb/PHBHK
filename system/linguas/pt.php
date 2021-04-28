@@ -934,3 +934,23 @@ $lingua['raros-adicionar-emblema'] = "Emblema";
 $lingua['raros-adicionar-emblema-placeholder'] = "Código do Emblema";
 $lingua['raros-adicionar-atualizar'] = "Atualizar catálogo automaticamente";   
 $lingua['raros-adicionar-add'] = "Adicionar Raro";   
+
+// gerenciamento-configuracoespainel.php
+$lingua['gerenciamento-configuracoespainel-titulo'] = "Configurações do Painel";
+$lingua['gerenciamento-configuracoespainel-texto1'] = "Configurações do Painel";
+$lingua['gerenciamento-configuracoespainel-texto2'] = "Altere as configurações do painel abaixo.";
+$lingua['gerenciamento-configuracoespainel-salvar'] = "Salvar alterações";
+$lingua['gerenciamento-configuracoespainel-sucesso'] = "As alterações foram salvas com sucesso.";
+$lingua['gerenciamento-configuracoespainel-log'] = "Alterou as configurações do painel.";
+
+// gerenciamento-configuracoesemulador.php
+$lingua['gerenciamento-configuracoesemulador-titulo'] = "Configurações do Emulador";
+$lingua['gerenciamento-configuracoesemulador-texto1'] = "Configurações do Emulador";
+$lingua['gerenciamento-configuracoesemulador-texto2'] = "Altere as configurações do emulador abaixo.";
+$lingua['gerenciamento-configuracoesemulador-salvar'] = "Salvar alterações";
+$lingua['gerenciamento-configuracoesemulador-sucesso'] = "As alterações foram salvas com sucesso.";
+$lingua['gerenciamento-configuracoesemulador-log'] = "Alterou as configurações do emuladors.";
+
+// Menu
+$lingua['menu-gerenciamento-config-painel'] = "Configurações do Painel";
+$lingua['menu-gerenciamento-config-emulador'] = "Configurações do Emulador";

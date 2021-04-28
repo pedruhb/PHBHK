@@ -224,6 +224,16 @@
 										<a class="nav-sub-link" href="/gerenciamento-addmobis"><?= $lingua['menu-gerenciamento-adicionar-mobis']; ?></a>
 									</li>
 								<?php } ?>
+								<?php if (PHBPermissoes::Check("gerenciamento_configuracoespainel")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/gerenciamento-configuracoespainel"><?= $lingua['menu-gerenciamento-config-painel']; ?></a>
+									</li>
+								<?php } ?>
+								<?php if (PHBPermissoes::Check("gerenciamento_configuracoesemulador")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/gerenciamento-configuracoesemulador"><?= $lingua['menu-gerenciamento-config-emulador']; ?></a>
+									</li>
+								<?php } ?>
 							</ul>
 						</li>
 					<?php } ?>

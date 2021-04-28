@@ -949,7 +949,7 @@ $lingua['gerenciamento-configuracoesemulador-texto1'] = "Configurações do Emul
 $lingua['gerenciamento-configuracoesemulador-texto2'] = "Altere as configurações do emulador abaixo.";
 $lingua['gerenciamento-configuracoesemulador-salvar'] = "Salvar alterações";
 $lingua['gerenciamento-configuracoesemulador-sucesso'] = "As alterações foram salvas com sucesso.";
-$lingua['gerenciamento-configuracoesemulador-log'] = "Alterou as configurações do emuladors.";
+$lingua['gerenciamento-configuracoesemulador-log'] = "Alterou as configurações do emulador.";
 
 // Menu
 $lingua['menu-gerenciamento-config-painel'] = "Configurações do Painel";

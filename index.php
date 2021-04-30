@@ -15,7 +15,7 @@ function LoginError($mensagem)
     echo '<div class="alert alert-solid-danger mg-b-0" role="alert">
     <button aria-label="Close" class="close" data-dismiss="alert" type="button">
     <span aria-hidden="true">&times;</span></button>
-    <strong>' . $lingua['generico-erro'] . '</strong> ' . $mensagem . '
+    <strong>'.$lingua['generico-erro'].'</strong> ' . $mensagem . '
     </div>
     <br>';
 }
@@ -34,36 +34,54 @@ if (isset($_POST['login'])) {
     } else {
         $continua = true;
     }
-
     if ($continua) {
-
-        if (empty($_POST['usuario']))
+        if (empty($_POST['email']) && $config['TipoLogin'] == "email")
+            $mensagem_erro = $lingua['index-erro-email'];
+        else if (empty($_POST['usuario']) && $config['TipoLogin'] == "usuario")
             $mensagem_erro = $lingua['index-erro-usuario'];
         else if (empty($_POST['senha']))
             $mensagem_erro = $lingua['index-erro-senha'];
         else {
 
-            $stmt = $dbp->prepare("SELECT * FROM servidores WHERE usuario = :usuario AND senha = :senha");
-            $stmt->bindValue(':usuario', $_POST['usuario']);
-            $stmt->bindValue(':senha', $_POST['senha']);
-            $stmt->execute();
+            $senha = $_POST['senha'];
+
+            if ($config['TipoLogin'] == "email") {
+                $stmt = $db->prepare("SELECT * FROM users WHERE mail = :mail");
+                $stmt->bindValue(':mail', $_POST['email']);
+                $stmt->execute();
+            } else {
+                $stmt = $db->prepare("SELECT * FROM users WHERE username = :username");
+                $stmt->bindValue(':username', $_POST['usuario']);
+                $stmt->execute();
+            }
 
             if ($stmt->RowCount() == 1) {
 
                 $userdb = $stmt->fetch();
 
-                if ($userdb['bloqueado'] == "sim") {
-                    $mensagem_erro = $lingua['index-erro-bloqueado'];
-                } else if(!PHBVestaCP::checkLogin($_POST['usuario'], $_POST['senha'])) {
-                    $mensagem_erro = "Não foi possível se comunicar com o servidor da hospedagem";
-                } else {
-                    $_SESSION['id_painel'] = $userdb['id'];
-                    PHBLogger::AddLog($lingua['index-login-log']);
-                    $_SESSION['count_login_error'] = 0;
-                    $_SESSION['last_login_error'] = 0;
-                    header("Location: /principal");
-                }
+                $checkPermission = $db->prepare("SELECT login FROM phb_hk_permissoes WHERE id = :rankid");
+                $checkPermission->bindValue(':rankid', $userdb['rank']);
+                $checkPermission->execute();
+                $permission = $checkPermission->fetch();
 
+                $passwordDb = $userdb['password'];
+                if (PHBTools::check_pass($senha, $passwordDb)) {
+                    if ($checkPermission->rowCount() != 1) {
+                        $mensagem_erro = $lingua['index-erro-rank'];
+                    } else if ($permission['login'] == '0') {
+                        $mensagem_erro = $lingua['index-erro-rank'];
+                    } else {
+                        $_SESSION['id_painel'] = $userdb['id'];
+                        PHBLogger::AddLog($lingua['index-login-log']);
+                        $_SESSION['count_login_error'] = 0;
+                        $_SESSION['last_login_error'] = 0;
+                        header("Location: /principal");
+                    }
+                } else {
+                    $_SESSION['last_login_error'] = time();
+                    $_SESSION['count_login_error'] = $_SESSION['count_login_error'] + 1;
+                    $mensagem_erro = $lingua['index-erro-dados'] . " (" . $_SESSION['count_login_error'] . ")";
+                }
             } else {
                 $_SESSION['last_login_error'] = time();
                 $_SESSION['count_login_error'] = $_SESSION['count_login_error'] + 1;
@@ -72,7 +90,6 @@ if (isset($_POST['login'])) {
         }
     }
 }
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -123,15 +140,7 @@ if (isset($_POST['login'])) {
             <div class="col-md-12">
                 <div class="card">
                     <div class="row row-sm">
-                        <div class="col-lg-6 col-xl-5 d-none d-lg-block text-center bg-primary details">
-                            <div class="mt-5 pt-4 p-2 pos-absolute">
-                                <div class="clearfix"></div>
-                                <img src="https://i.imgur.com/Nsj0OlX.png" class="ht-100 mb-0" alt="user">
-                                <h5 class="mt-4 text-white"><?= $lingua['index-texto-galaxypanel']; ?></h5>
-                                <span class="tx-white-6 tx-13 mb-5 mt-xl-0"><?= $lingua['index-texto-galaxypanel-info']; ?></span>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-xl-7 col-xs-12 col-sm-12 login_form ">
+                        <div class="col-lg-12 col-xl-12 col-xs-12 col-sm-12 login_form">
                             <div class="container-fluid">
                                 <div class="row row-sm">
                                     <div class="card-body mt-2 mb-2">
@@ -142,10 +151,18 @@ if (isset($_POST['login'])) {
                                             <?php if (isset($mensagem_erro)) {
                                                 LoginError($mensagem_erro);
                                             } ?>
-                                            <div class="form-group text-left">
-                                                <label><?= $lingua['index-usuario']; ?></label>
-                                                <input class="form-control" placeholder="<?= $lingua['index-usuario-placeholder']; ?>" name="usuario" type="text">
-                                            </div>
+                                            <?php
+                                            if ($config['TipoLogin'] == "email") { ?>
+                                                <div class="form-group text-left">
+                                                    <label><?= $lingua['index-email']; ?></label>
+                                                    <input class="form-control" placeholder="<?= $lingua['index-email-placeholder']; ?>" name="email" type="mail">
+                                                </div>
+                                            <?php } else { ?>
+                                                <div class="form-group text-left">
+                                                    <label><?= $lingua['index-usuario']; ?></label>
+                                                    <input class="form-control" placeholder="<?= $lingua['index-usuario-placeholder']; ?>" name="usuario" type="text">
+                                                </div>
+                                            <?php } ?>
                                             <div class="form-group text-left">
                                                 <label><?= $lingua['index-senha']; ?></label>
                                                 <input class="form-control" placeholder="<?= $lingua['index-senha-placeholder']; ?>" name="senha" type="password">

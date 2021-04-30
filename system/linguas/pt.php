@@ -26,9 +26,9 @@ $lingua['footer-criado'] = "Criado por";
 $lingua['footer-direitos'] = "Todos os direitos reservados.";
 
 // Discord WebHook
-$lingua['discord-webhook-error'] = "Houve um erro ao enviar o WebHook, código do erro:";
+$lingua['discord-webhook-error'] = "Houve um erro ao enviar o WebHook, código do erro:"; 
 $lingua['discord-webhook-news-content'] = "@everyone, Uma nova notícia foi postada! clique [aqui](%url%) para ver.";
-$lingua['discord-webhook-postadapor'] = "Postada por";
+$lingua['discord-webhook-postadapor'] = "Postada por"; 
 $lingua['discord-webhook-usuario'] = "Usuário";
 $lingua['discord-webhook-rank'] = "Rank";
 $lingua['discord-webhook-data'] = "Data";
@@ -909,31 +909,31 @@ $lingua['raros-adicionados-estoque'] = "Estoque";
 $lingua['raros-adicionados-vendidos'] = "Vendidos";
 
 // raros-adicionar.php 
-$lingua['raros-adicionar-titulo'] = "Adicionar Raro";
-$lingua['raros-adicionar-texto1'] = "Adicionar Raro";
-$lingua['raros-adicionar-texto2'] = "Preencha os campos para adicionar um raro ao catálogo.";
-$lingua['raros-adicionar-erro1'] = "Não há nenhum item com esse id.";
-$lingua['raros-adicionar-erro2'] = "Não há nenhuma página com esse id.";
-$lingua['raros-adicionar-erro3'] = "Erro ao adicionar o raro.";
-$lingua['raros-adicionar-erro4'] = "Preencha todos os dados.";
-$lingua['raros-adicionar-sucesso'] = "Raro adicionado com sucesso.";
-$lingua['raros-adicionar-log'] = "Adicionou um raro ao hotel.";
-$lingua['raros-adicionar-nome'] = "Nome";
-$lingua['raros-adicionar-nome-placeholder'] = "Nome que aparecerá no catálogo";
-$lingua['raros-adicionar-moedas'] = "Moedas";
-$lingua['raros-adicionar-moedas-placeholder'] = "Quantidade de moedas";
+$lingua['raros-adicionar-titulo'] = "Adicionar Raro";   
+$lingua['raros-adicionar-texto1'] = "Adicionar Raro";   
+$lingua['raros-adicionar-texto2'] = "Preencha os campos para adicionar um raro ao catálogo.";   
+$lingua['raros-adicionar-erro1'] = "Não há nenhum item com esse id.";   
+$lingua['raros-adicionar-erro2'] = "Não há nenhuma página com esse id.";   
+$lingua['raros-adicionar-erro3'] = "Erro ao adicionar o raro.";   
+$lingua['raros-adicionar-erro4'] = "Preencha todos os dados.";   
+$lingua['raros-adicionar-sucesso'] = "Raro adicionado com sucesso.";   
+$lingua['raros-adicionar-log'] = "Adicionou um raro ao hotel.";   
+$lingua['raros-adicionar-nome'] = "Nome";   
+$lingua['raros-adicionar-nome-placeholder'] = "Nome que aparecerá no catálogo";   
+$lingua['raros-adicionar-moedas'] = "Moedas"; 
+$lingua['raros-adicionar-moedas-placeholder'] = "Quantidade de moedas"; 
 $lingua['raros-adicionar-pontos'] = "Pontos";
 $lingua['raros-adicionar-pontos-placeholder'] = "Quantidade de pontos";
-$lingua['raros-adicionar-tipoponto'] = "Tipo Ponto";
-$lingua['raros-adicionar-furnitureid'] = "Furniture ID";
-$lingua['raros-adicionar-furnitureid-placeholder'] = "Base Item ID";
-$lingua['raros-adicionar-pagina'] = "Página";
-$lingua['raros-adicionar-estoque'] = "Estoque";
-$lingua['raros-adicionar-estoque-placeholder'] = "Quantidade de raros disponíveis";
+$lingua['raros-adicionar-tipoponto'] = "Tipo Ponto"; 
+$lingua['raros-adicionar-furnitureid'] = "Furniture ID"; 
+$lingua['raros-adicionar-furnitureid-placeholder'] = "Base Item ID"; 
+$lingua['raros-adicionar-pagina'] = "Página"; 
+$lingua['raros-adicionar-estoque'] = "Estoque"; 
+$lingua['raros-adicionar-estoque-placeholder'] = "Quantidade de raros disponíveis"; 
 $lingua['raros-adicionar-emblema'] = "Emblema";
 $lingua['raros-adicionar-emblema-placeholder'] = "Código do Emblema";
-$lingua['raros-adicionar-atualizar'] = "Atualizar catálogo automaticamente";
-$lingua['raros-adicionar-add'] = "Adicionar Raro";
+$lingua['raros-adicionar-atualizar'] = "Atualizar catálogo automaticamente";   
+$lingua['raros-adicionar-add'] = "Adicionar Raro";   
 
 // gerenciamento-configuracoespainel.php
 $lingua['gerenciamento-configuracoespainel-titulo'] = "Configurações do Painel";
@@ -960,31 +960,3 @@ $lingua['menu-gerenciamento-config-emulador'] = "Configurações do Emulador";
 $lingua['index-texto-galaxypanel'] = "GalaxyPanel v2";
 $lingua['index-texto-galaxypanel-info'] = "Faça o login para gerenciar o seu servidor ou clique aqui para conferir nossos planos.";
 $lingua['index-erro-bloqueado'] = "A sua conta está bloqueada!";
-
-/// Reinstalação
-$lingua['menu-reinstalacao'] = "Reinstalação";
-$lingua['menu-reinstalar-cms'] = "Reinstalar CMS";
-$lingua['menu-reinstalar-db'] = "Reinstalar DB";
-$lingua['menu-reinstalar-emulador'] = "Reinstalar EMU";
-$lingua['menu-reinstalar-player-radio'] = "Reinstalar Player";
-
-/// Backup's
-$lingua['menu-gerenciamento-backups'] = "Gerenciar Backup's";
-
-// logs-painel.php
-$lingua['logs-painel-titulo'] = "Histórico do Painel";
-$lingua['logs-painel-texto1'] = "Histórico do Painel";
-$lingua['logs-painel-texto2'] = "Veja aqui as últimas interações no painel.";
-$lingua['logs-painel-ip'] = "IP";
-$lingua['logs-painel-acao'] = "Ação";
-$lingua['logs-painel-data'] = "Data";
-
-/// reinstalar-db.php
-$lingua['gerenciamento-reinstalar-db-titulo'] = "Reinstalar Banco de Dados";
-$lingua['gerenciamento-reinstalar-db-texto1'] = "Reinstalar Banco de Dados";
-$lingua['gerenciamento-reinstalar-db-texto2'] = "Reinstale o banco de dados do seu hotel.";
-$lingua['gerenciamento-reinstalar-db-reinstalar'] = "Reinstalar Banco de Dados";
-$lingua['gerenciamento-reinstalar-db-erro-emu'] = "Desligue seu emulador antes de reinstalar o banco de dados.";
-$lingua['gerenciamento-reinstalar-db-sucesso']  = "Seu banco de dados foi reinstalado com sucesso.";
-$lingua['gerenciamento-reinstalar-log']  = "Reinstalou o banco de dados.";
-$lingua['gerenciamento-reinstalar-db-erro'] = "Houve um erro ao reinstalar o banco de dados.";

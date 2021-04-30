@@ -89,12 +89,12 @@
 					</div>
 					<div class="dropdown main-profile-menu">
 						<a class="d-flex" href="#">
-							<img alt="avatar" style="/* height: 115px; */margin-top: 1px;" src="https://i.imgur.com/a2gSpMA.gif">
+							<span class="main-img-user"><img alt="avatar" style="height: 115px;margin-top: -20px;" src="<?= $config['AvatarImageURL']; ?>?figure=<?= $myUser['look']; ?>&action=std&gesture=std&direction=2&head_direction=2&size=&headonly=1&img_format=png"></span>
 						</a>
 						<div class="dropdown-menu">
 							<div class="header-navheading">
-								<h6 class="main-notification-title"><?= $myServer['hotel_nome']; ?></h6>
-								<p class="main-notification-text">Plano <?= $myServer['plano']; ?></p>
+								<h6 class="main-notification-title"><?= $myUser['username']; ?></h6>
+								<p class="main-notification-text"><?= $myUser['rank_name']; ?></p>
 							</div>
 							<a class="dropdown-item" href="/sair">
 								<i class="fe fe-power"></i> <?= $lingua['sign-out']; ?>

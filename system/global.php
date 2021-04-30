@@ -1,5 +1,8 @@
 <?php
 
+if(!function_exists("ssh2_connect")) die("Missing php ssh2 function.");
+if(!function_exists("socket_create")) die("Missing php sockets function.");
+
 session_start();
 
 define('PHB_HK', 1);
@@ -23,16 +26,17 @@ while($dbConfig = $getConfigs->fetch()){
 /// Obtem dados do usuário na variável myServer
 if(isset($_SESSION['id_painel'])){
 
-    $getServer = $dbp->prepare("SELECT servidores.*, planos.espaco, planos.ip_server, planos.vesta_user, planos.vesta_pass, planos.nameserver_1, planos.nameserver_2 FROM servidores,planos WHERE planos.id = servidores.plano AND servidores.id = :id;");
+    $getServer = $dbp->prepare("SELECT servidores.*, planos.espaco FROM servidores,planos WHERE planos.id = servidores.plano AND servidores.id = :id;");
     $getServer->bindValue(":id", $_SESSION['id_painel']);
     $getServer->execute();
     $myServer = $getServer->fetch();
 
     $config['NomeHotel'] = $myServer['hotel_nome'];
+    $config['LinkHotel'] = $myServer['hotel_url'];
 
     /// Inicia conexão MYSQL com o banco de dados do Hotel.
     try {
-        $db = new PDO('mysql:host='.$myServer['ip_server'].':3306;dbname='.$myServer['usuario'].'_h;charset=utf8', $myServer['usuario'], $myServer['senha']);
+        $db = new PDO('mysql:host='.$config['VestaServerIP'].':3306;dbname='.$myServer['usuario'].'_h;charset=utf8', $myServer['usuario'].'_h', $myServer['senha']);
     } catch (PDOException $e){
         die("Erro ao obter uma conexão com o servidor MySQL de seu hotel<br> ".$e);
     }

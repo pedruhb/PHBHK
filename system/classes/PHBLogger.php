@@ -75,5 +75,4 @@ class PHBLogger
         $stmt->execute();
     }
 
-
 }

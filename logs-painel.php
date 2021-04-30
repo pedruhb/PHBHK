@@ -4,7 +4,7 @@ if (!isset($_SESSION['id_painel'])) {
 	header("Location: /index");
 	die();
 }
-if (!PHBPermissoes::Check("logs_hk")) {
+if (!PHBPermissoes::Check("logs_painel")) {
 	header("Location: /index");
 	die();
 }
@@ -16,13 +16,13 @@ if (!PHBPermissoes::Check("logs_hk")) {
 <head>
 	<meta charset="utf-8">
 	<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
-	<title><?= $config['NomeHotel']; ?> - <?= $lingua['logs-hk-titulo'];?></title>
+	<title><?= $config['NomeHotel']; ?> - <?= $lingua['logs-painel-titulo']; ?></title>
 	<meta name="author" content="PHB">
 	<meta name="keywords" content="<?= $config['WebsiteKeywords']; ?> ">
 	<!-- Favicon -->
 	<link rel="icon" href="<?= $config['Favicon']; ?>" type="image/x-icon" />
 	<!-- Title -->
-	<title><?= $config['NomeHotel']; ?> - <?= $lingua['logs-hk-titulo'];?></title>
+	<title><?= $config['NomeHotel']; ?> - <?= $lingua['logs-painel-titulo']; ?></title>
 	<!-- Bootstrap css-->
 	<link href="/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 	<!-- Icons css-->
@@ -66,27 +66,28 @@ if (!PHBPermissoes::Check("logs_hk")) {
 							<div class="card custom-card overflow-hidden">
 								<div class="card-body">
 									<div>
-										<h6 class="main-content-label mb-1"><?= $lingua['logs-hk-texto1'];?></h6>
-										<p class="text-muted card-sub-title"><?= $lingua['logs-hk-texto2'];?></p>
+										<h6 class="main-content-label mb-1"><?= $lingua['logs-painel-texto1']; ?></h6>
+										<p class="text-muted card-sub-title"><?= $lingua['logs-painel-texto2']; ?></p>
 									</div>
 									<div class="table-responsive">
 										<table class="table" id="example1">
 											<thead>
 												<tr>
-													<th class="wd-25p"><?= $lingua['logs-hk-usuario'];?></th>
-													<th class="wd-15p"><?= $lingua['logs-hk-acao'];?></th>
-													<th class="wd-20p"><?= $lingua['logs-hk-data'];?></th>
+													<th class="wd-15p"><?= $lingua['logs-painel-acao']; ?></th>
+													<th class="wd-15p"><?= $lingua['logs-painel-ip']; ?></th>
+													<th class="wd-20p"><?= $lingua['logs-painel-data']; ?></th>
 												</tr>
 											</thead>
 											<tbody>
 												<?php
-												$obtemLogs = $db->prepare("SELECT phb_hk_logs.log, phb_hk_logs.data, users.username FROM phb_hk_logs, users WHERE users.id = phb_hk_logs.usuario ORDER BY phb_hk_logs.id DESC LIMIT 2500");
+												$obtemLogs = $dbp->prepare("SELECT * FROM logs WHERE servidor = :id");
+												$obtemLogs->bindValue(":id", $_SESSION['id_painel']);
 												$obtemLogs->execute();
 												while ($log = $obtemLogs->fetch()) {
 												?>
 													<tr>
-														<td class="text-primary"><?= $log['username']; ?></td>
 														<td class="text-primary"><?= $log['log']; ?></td>
+														<td class="text-primary"><?= $log['ip']; ?></td>
 														<td class="text-primary"><?= date("d/m/y H:i", $log['data']); ?></td>
 													</tr>
 												<?php } ?>

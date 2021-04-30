@@ -27,7 +27,7 @@ class PHBDatabase
         PHBDatabase::addPermissao("logs_staffs", 1);
         PHBDatabase::addPermissao("logs_trocas", 1);
         PHBDatabase::addPermissao("logs_raros", 1);
-        PHBDatabase::addPermissao("logs_hk", 1);
+        PHBDatabase::addPermissao("logs_painel", 1);
         PHBDatabase::addPermissao("logs_marketplace", 1);
         PHBDatabase::addPermissao("logs_escolhermobis", 1);
         PHBDatabase::addPermissao("logs_trocadenome", 1);
@@ -54,6 +54,8 @@ class PHBDatabase
         PHBDatabase::addPermissao("gerenciamento_permissoespainel_editar", 1);
         PHBDatabase::addPermissao("gerenciamento_configuracoespainel", 1);
         PHBDatabase::addPermissao("gerenciamento_configuracoesemulador", 1);
+        PHBDatabase::addPermissao("gerenciamento_emuladorplugins", 0);
+        PHBDatabase::addPermissao("gerenciamento_backups", 0);
 
         /// Emblema
         PHBDatabase::addPermissao("emblema_hospedar", 1);
@@ -106,6 +108,11 @@ class PHBDatabase
         PHBDatabase::addPermissao("vips_logs", 1);
         PHBDatabase::addPermissao("vips_usuarios_remover", 1);
 
+        /// Reinstalação
+        PHBDatabase::addPermissao("reinstalacao_cms", 1);
+        PHBDatabase::addPermissao("reinstalacao_db", 1);
+        PHBDatabase::addPermissao("reinstalacao_player", 1);
+        PHBDatabase::addPermissao("reinstalacao_emu", 1);
     }
 
     private static function addPermissao($nome, $padrao)
@@ -120,5 +127,37 @@ class PHBDatabase
         global $dbp;
         $insere = $dbp->prepare($sql);
         @$insere->execute();
+    }
+
+    public static function importarSql(int $servidor, string $caminho_sql)
+    {
+        global $dbp;
+        global $config;
+
+        $getServer = $dbp->prepare("SELECT servidores.*, planos.espaco FROM servidores,planos WHERE planos.id = servidores.plano AND servidores.id = :id;");
+        $getServer->bindValue(":id", $servidor);
+        $getServer->execute();
+        $myServer = $getServer->fetch();
+
+        /// Inicia conexão MYSQL com o banco de dados do Hotel.
+        try {
+            $db = new PDO('mysql:host=' . $config['VestaServerIP'] . ':3306;dbname=' . $myServer['usuario'] . '_h;charset=utf8', $myServer['usuario'] . '_h', $myServer['senha']);
+        } catch (PDOException $e) {
+            echo $e;
+            return false;
+        }
+
+        if (!file_exists($caminho_sql)) {
+            return false;
+        } else {
+            try {
+                $importa = $db->prepare(file_get_contents($caminho_sql));
+                $importa->execute();
+            } catch (PDOException $e) {
+                echo $e;
+                return false;
+            }
+            return true;
+        }
     }
 }

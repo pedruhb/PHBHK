@@ -954,3 +954,9 @@ $lingua['gerenciamento-configuracoesemulador-log'] = "Alterou as configurações
 // Menu
 $lingua['menu-gerenciamento-config-painel'] = "Configurações do Painel";
 $lingua['menu-gerenciamento-config-emulador'] = "Configurações do Emulador";
+
+
+/// GalaxyPanel Edits
+$lingua['index-texto-galaxypanel'] = "GalaxyPanel v2";
+$lingua['index-texto-galaxypanel-info'] = "Faça o login para gerenciar o seu servidor ou clique aqui para conferir nossos planos.";
+$lingua['index-erro-bloqueado'] = "A sua conta está bloqueada!";

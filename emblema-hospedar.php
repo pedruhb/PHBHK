@@ -69,7 +69,7 @@ if (!PHBPermissoes::Check("emblema_hospedar")) {
 									<?php
 									if (isset($_POST['hospedar-emblema']) && PHBPermissoes::Check("emblema_hospedar")) {
 										if (isset($_POST['codigo']) && isset($_POST['nome']) && isset($_POST['descricao']) && isset($_FILES['arquivo'])) {
-											$codigo = $_POST['codigo'];
+											$codigo = strtoupper($myServer['usuario']."_".$_POST['codigo']);
 											$nome = $_POST['nome'];
 											$descricao = $_POST['descricao'];
 											$arquivo = $_FILES['arquivo'];
@@ -100,7 +100,7 @@ if (!PHBPermissoes::Check("emblema_hospedar")) {
 														echo '<div class="alert alert-solid-success" role="alert">
 														<button aria-label="Close" class="close" data-dismiss="alert" type="button">
 														<span aria-hidden="true">&times;</span></button>
-														<strong>'.$lingua['generico-sucesso'].'</strong> '.$lingua['emblemas-hospedar-sucesso'].'</div>';
+														<strong>'.$lingua['generico-sucesso'].'</strong> '.$lingua['emblemas-hospedar-sucesso'].' ('.$codigo.')</div>';
 													} else {
 														echo '<div class="alert alert-solid-danger" role="alert">
 														<button aria-label="Close" class="close" data-dismiss="alert" type="button">

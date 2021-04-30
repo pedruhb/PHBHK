@@ -32,6 +32,35 @@
 							</ul>
 						</li>
 					<?php } ?>
+
+					<?php if (PHBPermissoes::Categoria("reinstalacao")) { ?>
+						<li class="nav-item">
+							<a class="nav-link with-sub" href="#"><span class="shape1"></span><span class="shape2"></span><i class="fa fa-refresh sidemenu-icon"></i><span class="sidemenu-label"><?= $lingua['menu-reinstalacao']; ?></span><i class="angle fe fe-chevron-right"></i></a>
+							<ul class="nav-sub">
+								<?php if (PHBPermissoes::Check("reinstalacao_cms")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/reinstalar-cms"><?= $lingua['menu-reinstalar-cms']; ?></a>
+									</li>
+								<?php } ?>
+								<?php if (PHBPermissoes::Check("reinstalacao_db")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/reinstalar-db"><?= $lingua['menu-reinstalar-db']; ?></a>
+									</li>
+								<?php } ?>
+								<?php if (PHBPermissoes::Check("reinstalacao_emu")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/reinstalar-emu"><?= $lingua['menu-reinstalar-emulador']; ?></a>
+									</li>
+								<?php } ?>
+								<?php if (PHBPermissoes::Check("reinstalacao_player")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/reinstalar-player"><?= $lingua['menu-reinstalar-player-radio']; ?></a>
+									</li>
+								<?php } ?>
+							</ul>
+						</li>
+					<?php } ?>
+
 					<?php if (PHBPermissoes::Categoria("logs")) { ?>
 						<li class="nav-item">
 							<a class="nav-link with-sub" href="#"><span class="shape1"></span><span class="shape2"></span><i class="fas fa-clipboard-list sidemenu-icon"></i><span class="sidemenu-label"><?= $lingua['menu-logs']; ?></span><i class="angle fe fe-chevron-right"></i></a>
@@ -61,9 +90,9 @@
 										<a class="nav-sub-link" href="/logs-raros"><?= $lingua['menu-logs-comprasderaros']; ?></a>
 									</li>
 								<?php } ?>
-								<?php if (PHBPermissoes::Check("logs_hk")) { ?>
+								<?php if (PHBPermissoes::Check("logs_painel")) { ?>
 									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/logs-hk"><?= $lingua['menu-logs-paineldecontrole']; ?></a>
+										<a class="nav-sub-link" href="/logs-painel"><?= $lingua['menu-logs-paineldecontrole']; ?></a>
 									</li>
 								<?php } ?>
 								<?php if (PHBPermissoes::Check("logs_marketplace")) { ?>
@@ -174,6 +203,41 @@
 						<li class="nav-item">
 							<a class="nav-link with-sub" href="#"><span class="shape1"></span><span class="shape2"></span><i class="fas fa-cogs sidemenu-icon"></i><span class="sidemenu-label"><?= $lingua['menu-gerenciamento']; ?></span><i class="angle fe fe-chevron-right"></i></a>
 							<ul class="nav-sub">
+								<li class="nav-sub-item">
+									<a class="nav-sub-link with-sub" href="#"><span class="sidemenu-label">Emulador</span><i class="angle fe fe-chevron-right"></i></a>
+									<ul class="nav-sub">
+										<?php if (PHBPermissoes::Check("gerenciamento_emulador")) { ?>
+											<li class="nav-sub-item">
+												<a class="nav-sub-link" href="/gerenciamento-emulador"><?= $lingua['menu-gerenciamento-gerenciar-emulador']; ?></a>
+											</li>
+										<?php } ?>
+										<?php if (PHBPermissoes::Check("gerenciamento_permissoes")) { ?>
+											<li class="nav-sub-item">
+												<a class="nav-sub-link" href="/gerenciamento-permissoes"><?= $lingua['menu-gerenciamento-gerenciar-permissoes']; ?></a>
+											</li>
+										<?php } ?>
+										<?php if (PHBPermissoes::Check("gerenciamento_configuracoesemulador")) { ?>
+											<li class="nav-sub-item">
+												<a class="nav-sub-link" href="/gerenciamento-configuracoesemulador"><?= $lingua['menu-gerenciamento-config-emulador']; ?></a>
+											</li>
+										<?php } ?>
+										<?php if (PHBPermissoes::Check("gerenciamento_emuladorplugins")) { ?>
+											<li class="nav-sub-item">
+												<a class="nav-sub-link" href="/gerenciamento-configuracoesemulador"><?= $lingua['menu-gerenciamento-config-emulador']; ?></a>
+											</li>
+										<?php } ?>
+										<?php if (PHBPermissoes::Check("gerenciamento_textos")) { ?>
+											<li class="nav-sub-item">
+												<a class="nav-sub-link" href="/gerenciamento-textos"><?= $lingua['menu-gerenciamento-gerenciar-textos']; ?></a>
+											</li>
+										<?php } ?>
+									</ul>
+								</li>
+								<?php if (PHBPermissoes::Check("gerenciamento_backups")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/gerenciamento-backups"><?= $lingua['menu-gerenciamento-backups']; ?></a>
+									</li>
+								<?php } ?>
 								<?php if (PHBPermissoes::Check("gerenciamento_hospedarimagem")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/gerenciamento-hospedarimagem"><?= $lingua['menu-gerenciamento-hospedar-imagem']; ?></a>
@@ -184,11 +248,7 @@
 										<a class="nav-sub-link" href="/gerenciamento-arquivos"><?= $lingua['menu-gerenciamento-gerenciar-arquivos']; ?></a>
 									</li>
 								<?php } ?>
-								<?php if (PHBPermissoes::Check("gerenciamento_emulador")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/gerenciamento-emulador"><?= $lingua['menu-gerenciamento-gerenciar-emulador']; ?></a>
-									</li>
-								<?php } ?>
+
 								<?php if (PHBPermissoes::Check("gerenciamento_bancodedados")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/gerenciamento-bancodedados"><?= $lingua['menu-gerenciamento-gerenciar-bancodedados']; ?></a>
@@ -199,16 +259,6 @@
 										<a class="nav-sub-link" href="/gerenciamento-permissoes"><?= $lingua['menu-gerenciamento-gerenciar-permissoes']; ?></a>
 									</li>
 								<?php } ?>
-								<?php if (PHBPermissoes::Check("gerenciamento_permissoespainel")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/gerenciamento-permissoespainel"><?= $lingua['menu-gerenciamento-gerenciar-permissoes-painel']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("gerenciamento_textos")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/gerenciamento-textos"><?= $lingua['menu-gerenciamento-gerenciar-textos']; ?></a>
-									</li>
-								<?php } ?>
 								<?php if (PHBPermissoes::Check("gerenciamento_catalogo_paginas")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/gerenciamento-catalogo-paginas"><?= $lingua['menu-gerenciamento-gerenciar-catalogo']; ?></a>
@@ -217,21 +267,6 @@
 								<?php if (PHBPermissoes::Check("gerenciamento_enviaralertastaff")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/gerenciamento-enviaralertastaff"><?= $lingua['menu-gerenciamento-alerta-staff']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("gerenciamento_addmobis")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/gerenciamento-addmobis"><?= $lingua['menu-gerenciamento-adicionar-mobis']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("gerenciamento_configuracoespainel")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/gerenciamento-configuracoespainel"><?= $lingua['menu-gerenciamento-config-painel']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("gerenciamento_configuracoesemulador")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/gerenciamento-configuracoesemulador"><?= $lingua['menu-gerenciamento-config-emulador']; ?></a>
 									</li>
 								<?php } ?>
 							</ul>

@@ -64,71 +64,15 @@ class PHBLogger
 
     public static function AddLog($mensagem)
     {
-        global $db;
-        global $config;
+        global $dbp;
         global $_SESSION;
-        global $lingua;
-        
-        $id = $_SESSION['id_painel'];
-
-        if ($config['DiscordWebHookHKLog'] != "") {
-            $stmt = $db->prepare("SELECT username, rank FROM users WHERE id = :id");
-            $stmt->bindParam(':id', $id);
-            $stmt->execute();
-            $user = $stmt->fetch();
-            $dataPacket = array(
-                'content' => "",
-                'username' => $config['NomeHotel'],
-                'embeds' => array(
-                    array(
-                        'title' => "",
-                        'url' => $config['LinkHotel'],
-                        'timestamp' => date(DateTime::ISO8601),
-                        'description' => '',
-                        'color' => '5653183',
-                        'author' => array(
-                            'name' => $mensagem
-                        ),
-                        'fields' => array(
-                            array(
-                                'name' => $lingua['discord-webhook-usuario'],
-                                'value' => $user['username'],
-                                'inline' => true
-                            ),
-                            array(
-                                'name' => $lingua['discord-webhook-rank'],
-                                'value' => $user['rank'],
-                                'inline' => true
-                            ),
-                            array(
-                                'name' => $lingua['discord-webhook-data'],
-                                'value' => date('d/m/y H:i'),
-                                'inline' => true
-                            )
-                        )
-                    )
-                )
-            );
-            PHBLogger::processDiscord($dataPacket, $config['DiscordWebHookHKLog']);
-        }
-        $data = time();
-        $stmt = $db->prepare("INSERT INTO `phb_hk_logs` (`usuario`, `log`, `data`) VALUES (:usuario, :log, :data);");
-        $stmt->bindParam(':usuario', $id);
+    
+        $stmt = $dbp->prepare("INSERT INTO `logs` (`servidor`, `ip`, `log`, `data`) VALUES (:servidor, :ip, :log, :datatime);");
+        $stmt->bindValue(':servidor', $_SESSION['id_painel']);
+        $stmt->bindValue(':ip', PHBTools::obtemIp());
         $stmt->bindParam(':log', $mensagem);
-        $stmt->bindParam(':data', $data);
+        $stmt->bindValue(':datatime', time());
         $stmt->execute();
     }
 
-    public static function AddVipLog($mensagem, $usuario)
-    {
-        global $_SESSION;
-        global $db;
-        $data = time();
-        $stmt = $db->prepare("INSERT INTO `phb_hk_vips_logs` (`staff_id`, `user_id`, `log`, `time`) VALUES (:staff, :user, :logs, :tim);");
-        $stmt->bindParam(':staff', $_SESSION['id_painel']);
-        $stmt->bindParam(':user', $usuario);
-        $stmt->bindParam(':logs', $mensagem);
-        $stmt->bindParam(':tim', $data);
-        $stmt->execute();
-    }
 }

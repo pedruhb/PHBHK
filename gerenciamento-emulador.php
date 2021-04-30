@@ -129,8 +129,8 @@ if (!PHBPermissoes::Check("gerenciamento_emulador")) {
 										<span aria-hidden="true">&times;</span></button>
 										<strong>' . $lingua['generico-erro'] . '</strong> ' . $lingua['gerenciamento-emulador-reiniciar-erro'] . '</div>';
 										}
-									} else if (isset($_POST['ligar']) && PHBPermissoes::Check("gerenciamento_emulador")) {
-										chdir($_SERVER['DOCUMENT_ROOT'] . '/system/emuladores/'.$myServer['usuario'].'/');
+									} else if (isset($_POST['ligar']) && PHBPermissoes::Check("gerenciamento_emulador") && $config['ArcturusExePath'] != "") {
+										chdir($config['ArcturusExePath']);
 										if (popen("Arcturus.exe", "r")) {
 											PHBLogger::AddLog($lingua['gerenciamento-emulador-ligar-log']);
 											echo '<div class="alert alert-solid-success" role="alert">
@@ -148,7 +148,7 @@ if (!PHBPermissoes::Check("gerenciamento_emulador")) {
 									<center>
 										<form method="post">
 											<div class="btn btn-list">
-												<button name="ligar" class="btn ripple btn-success"><?= $lingua['gerenciamento-emulador-ligar']; ?></button>
+												<?php if ($config['ArcturusExePath'] != "") { ?><button name="ligar" class="btn ripple btn-success"><?= $lingua['gerenciamento-emulador-ligar']; ?></button><?php } ?>
 												<button name="desligar" class="btn ripple btn-danger"><?= $lingua['gerenciamento-emulador-desligar']; ?></button>
 												<button name="reiniciar" class="btn ripple btn-info"><?= $lingua['gerenciamento-emulador-reiniciar']; ?></button>
 											</div>

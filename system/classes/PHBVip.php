@@ -21,6 +21,7 @@ class PHBVIP
 
     public static function removerVip($user_id, $automatico = false)
     {
+        global $_SESSION;
         global $db;
         global $lingua;
 
@@ -55,12 +56,12 @@ class PHBVIP
 
             if (!$automatico) {
                 PHBLogger::AddLog($lingua['removervip-log'] . " " . $vip['username'] . " (" . $vip['user_id'] . ")");
+                PHBLogger::AddVipLog(str_replace("%usuario%",  $vip['username'] . " (" . $vip['user_id'] . ")", str_replace("%staff%", PHBTools::GetUsernameById($_SESSION['id_painel']), $lingua['removervip-logvip'])), $vip['user_id']);
             } else {
-                PHBLogger::AddLog(str_replace("%usuario%",  $vip['username'] . " (" . $vip['user_id'] . ")", $lingua['removervip-logvip-automatico']));
+                PHBLogger::AddVipLog(str_replace("%usuario%",  $vip['username'] . " (" . $vip['user_id'] . ")", $lingua['removervip-logvip-automatico']), $vip['user_id']);
             }
 
             return "ok";
-
         } else {
             return $lingua['removervip-nao'];
         }

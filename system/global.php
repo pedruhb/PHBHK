@@ -8,42 +8,29 @@ require_once $_SERVER['DOCUMENT_ROOT'].'/system/config.php';
 
 /// Cria uma conexão com o banco de dados
 try {
-	$dbp = new PDO('mysql:host='.$database['host'].':'.$database['porta'].';dbname='.$database['db'].';charset=utf8', $database['usuario'], $database['senha']);
+	$db = new PDO('mysql:host='.$database['host'].':'.$database['porta'].';dbname='.$database['db'].';charset=utf8', $database['usuario'], $database['senha']);
 } catch (PDOException $e){
-    die("Erro ao obter uma conexão com o servidor MySQL<br> ".$e);
+    die("Erro ao obter uma conexão com o servidor MySQL<br>".$e);
 }
 
 /// Obtém configurações extras do banco de dados na variável config
-$getConfigs = $dbp->prepare("SELECT * FROM configuracoes");
+$getConfigs = $db->prepare("SELECT * FROM phb_hk_settings");
 $getConfigs->execute();
 while($dbConfig = $getConfigs->fetch()){
     $config[$dbConfig['chave']] = $dbConfig['valor'];
 }
 
-/// Obtem dados do usuário na variável myServer
+/// Obtem dados do usuário na variável myUser
 if(isset($_SESSION['id_painel'])){
-
-    $getServer = $dbp->prepare("SELECT servidores.*, planos.espaco, planos.ip_server, planos.vesta_user, planos.vesta_pass, planos.nameserver_1, planos.nameserver_2 FROM servidores,planos WHERE planos.id = servidores.plano AND servidores.id = :id;");
-    $getServer->bindValue(":id", $_SESSION['id_painel']);
-    $getServer->execute();
-    $myServer = $getServer->fetch();
-
-    $config['NomeHotel'] = $myServer['hotel_nome'];
-
-    /// Inicia conexão MYSQL com o banco de dados do Hotel.
-    try {
-        $db = new PDO('mysql:host='.$myServer['ip_server'].':3306;dbname='.$myServer['usuario'].'_h;charset=utf8', $myServer['usuario'], $myServer['senha']);
-    } catch (PDOException $e){
-        die("Erro ao obter uma conexão com o servidor MySQL de seu hotel<br> ".$e);
-    }
-    
+    $getUser = $db->prepare("SELECT users.*, permissions.rank_name FROM users,permissions WHERE users.id = :id AND permissions.id = users.rank");
+    $getUser->bindValue(":id", $_SESSION['id_painel']);
+    $getUser->execute();
+    $myUser = $getUser->fetch();
 }
 
 /// Carrega arquivo de linguagem
-$lang = substr($_SERVER['HTTP_ACCEPT_LANGUAGE'], 0, 2);
-$acceptLang = ['pt', 'es'];
-$lang = in_array($lang, $acceptLang) ? $lang : 'pt';
-require_once $_SERVER['DOCUMENT_ROOT'].'/system/linguas/'.$lang.'.php';
+if($config['IdiomaHK'] == null || $config['IdiomaHK'] == "") $config['IdiomaHK'] = "pt";
+require_once $_SERVER['DOCUMENT_ROOT'].'/system/linguas/'.$config['IdiomaHK'].'.php';
 
 /// Carrega todas as classes
 foreach (glob($_SERVER['DOCUMENT_ROOT']."/system/classes/*.php") as $arquivo) {
@@ -51,4 +38,7 @@ foreach (glob($_SERVER['DOCUMENT_ROOT']."/system/classes/*.php") as $arquivo) {
 }
 
 /// Database
-PHBDatabase::CheckDB();
+PHBDatabase::checkDB();
+
+/// Verificação de VIP's vencidos
+PHBVIP::VerificarVipsVencidos();

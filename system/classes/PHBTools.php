@@ -132,15 +132,4 @@ class PHBTools
             unlink($target);
         }
     }
-
-    public static function obtemIp()
-    {
-        if (isset($_SERVER["HTTP_CF_CONNECTING_IP"])) {
-            $_SERVER['REMOTE_ADDR'] = $_SERVER["HTTP_CF_CONNECTING_IP"];
-            return $_SERVER['REMOTE_ADDR'];
-        } else {
-            return $_SERVER['REMOTE_ADDR'];
-        }
-    }
-    
 }

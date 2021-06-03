@@ -81,7 +81,7 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 		$insereItem->bindParam(":width", $mobi->xdim);
 		$insereItem->bindParam(":length", $mobi->ydim);
 		$insereItem->bindValue(":stack_height", "1");
-		$insereItem->bindParam(":allow_sit", $mobi->cansiton);
+		$insereItem->bindValue(":allow_sit", str_replace(".", "", $mobi->cansiton));
 		$insereItem->bindValue(":interaction_type", "default");
 		$insereItem->execute();
 		$itemBaseId = $db->lastInsertId();
@@ -101,7 +101,7 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 		$insereCatalog->execute();
 		$itemCatalog = $db->lastInsertId();
 
-		$sql_escreve .= "INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_sit`, `interaction_type`) VALUES ('" . $itemBaseId . "', '" . $itemBaseId . "', '" . $mobi->name . "', '" . $mobi['classname'] . "', 's', '" . $mobi->xdim . "', '" . $mobi->ydim . "', '1', '.$mobi->cansiton.', 'default');" . "\n";
+		$sql_escreve .= "INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_sit`, `interaction_type`) VALUES ('" . $itemBaseId . "', '" . $itemBaseId . "', '" . $mobi->name . "', '" . $mobi['classname'] . "', 's', '" . $mobi->xdim . "', '" . $mobi->ydim . "', '1', '".$mobi->cansiton."', 'default');" . "\n";
 		$sql_escreve .= "INSERT INTO `catalog_items` (`id`, `item_ids`, `page_id`, `catalog_name`, `offer_id`) VALUES ('" . $itemCatalog . "', '" . $itemBaseId . "', '" . $itemPageId . "', '" . $mobi->name . "', '" . $itemBaseId . "');" . "\n";;
 
 		/// Gera arquivo XML
@@ -175,7 +175,7 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 		$insereItem->bindParam(":width", $mobi->xdim);
 		$insereItem->bindParam(":length", $mobi->ydim);
 		$insereItem->bindValue(":stack_height", "1");
-		$insereItem->bindParam(":allow_sit", $mobi->cansiton);
+		$insereItem->bindValue(":allow_sit", str_replace(".", "", $mobi->cansiton));
 		$insereItem->bindValue(":interaction_type", "default");
 		$insereItem->execute();
 		$itemBaseId = $db->lastInsertId();
@@ -195,7 +195,7 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 		$insereCatalog->execute();
 		$itemCatalog = $db->lastInsertId();
 
-		$sql_escreve .= "INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_sit`, `interaction_type`) VALUES ('" . $itemBaseId . "', '" . $itemBaseId . "', '" . $mobi->name . "', '" . $mobi['classname'] . "', 'i', '" . $mobi->xdim . "', '" . $mobi->ydim . "', '1', '.$mobi->cansiton.', 'default');" . "\n";
+		$sql_escreve .= "INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_sit`, `interaction_type`) VALUES ('" . $itemBaseId . "', '" . $itemBaseId . "', '" . $mobi->name . "', '" . $mobi['classname'] . "', 'i', '" . $mobi->xdim . "', '" . $mobi->ydim . "', '1', '".$mobi->cansiton."', 'default');" . "\n";
 		$sql_escreve .= "INSERT INTO `catalog_items` (`id`, `item_ids`, `page_id`, `catalog_name`, `offer_id`) VALUES ('" . $itemCatalog . "', '" . $itemBaseId . "', '" . $itemPageId . "', '" . $mobi->name . "', '" . $itemBaseId . "');" . "\n";;
 
 		/// Gera arquivo XML

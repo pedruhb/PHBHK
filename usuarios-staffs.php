@@ -90,7 +90,7 @@ if (!PHBPermissoes::Check("usuarios_staffs")) {
 													<tr>
 														<td class="text-primary"><img style="width: 97px;height: 59px;padding-top: 0;margin-top: -19px;object-fit: none;object-position: top;" src="<?= $config['AvatarImageURL']; ?>?figure=<?= $log['look']; ?>&action=std&gesture=std&direction=2&head_direction=2&size=&headonly=1&img_format=png"></td>
 														<td class="text-primary"><?= $log['username']; ?></td>
-														<td class="text-primary"><?= $log['mail']; ?></td>
+														<td class="text-primary"><?= strip_tags($log['mail']); ?></td>
 														<td class="text-primary"><?= $log['rank']; ?></td>
 														<td class="text-primary"><?= $log['ip_current']; ?></td>
 														<td class="text-primary"><?= date("d/m/y H:i", $log['account_created']); ?></td>

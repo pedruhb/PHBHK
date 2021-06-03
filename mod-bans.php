@@ -128,7 +128,7 @@ if (!PHBPermissoes::Check("mod_bans")) {
 														<td><span class="badge badge-pill badge-primary-light"><?= $tipo; ?></span></td>
 														<td class="text-primary"><?= date("d/m/y H:i:s", $bans['timestamp']); ?></td>
 														<td class="text-primary"><?= date("d/m/y H:i:s", $bans['ban_expire']); ?></td>
-														<td class="text-primary"><?= $bans['ban_reason']; ?></td>
+														<td class="text-primary"><?= strip_tags($bans['ban_reason']); ?></td>
 														<td class="text-primary"><?= $bans['staff']; ?></td>
 														<td class="text-primary"><?= $valor; ?></td>
 														<?php if (PHBPermissoes::Check("mod_bans_apagar")) { ?><td class="text-primary">

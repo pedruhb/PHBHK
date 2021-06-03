@@ -113,8 +113,8 @@ if (!isset($_GET['user_id'])) {
 												?>
 													<tr>
 														<td class="text-primary">#<?= $quartos['id']; ?></td>
-														<td class="text-primary"><?= $quartos['name']; ?></td>
-														<td class="text-primary"><?= $quartos['description']; ?></td>
+														<td class="text-primary"><?= strip_tags($quartos['name']); ?></td>
+														<td class="text-primary"><?= strip_tags($quartos['description']); ?></td>
 														<td class="text-primary"><span class="badge badge-pill badge-primary-light"><?= $estado; ?></span></td>
 														<td class="text-primary"><span class="badge badge-pill badge-success-light"><?= $quartos['score']; ?></span></td>
 														<td class="text-primary"><a target="_blank" href="<?= str_replace("%id%", $quartos['id'], $config['HotelRoomURL']); ?>"><?= $lingua['usuarios-quartos-iraoquarto']; ?></a></td>

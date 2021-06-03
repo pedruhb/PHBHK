@@ -355,13 +355,13 @@ $userSettings = $pegaUsersSettings->fetch();
 												<div class="col-md-6">
 													<div class="form-group">
 														<p class="mg-b-10"><?= $lingua['usuarios-editar-missao']; ?></p>
-														<input type="text" class="form-control" name="motto" value="<?= $user['motto']; ?>">
+														<input type="text" class="form-control" name="motto" value="<?= strip_tags($user['motto']); ?>">
 													</div>
 												</div>
 												<div class="col-md-4">
 													<div class="form-group">
 														<p class="mg-b-10"><?= $lingua['usuarios-editar-email']; ?></p>
-														<input type="text" class="form-control" name="mail" value="<?= $user['mail']; ?>">
+														<input type="text" class="form-control" name="mail" value="<?= strip_tags($user['mail']); ?>">
 													</div>
 												</div>
 												<div class="col-md-4">

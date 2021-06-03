@@ -89,8 +89,8 @@ if (!PHBPermissoes::Check("mod_contasip") || !isset($_GET['ip'])) {
 												?>
 													<tr>
 														<td class="text-primary"><img style="padding-top: 0px;margin-bottom: -40px;width: 85px;height: 90px;object-fit: cover;object-position: center;" src="<?= $config['AvatarImageURL']; ?>?figure=<?= $log['look']; ?>&action=std&gesture=std&direction=2&head_direction=2&size=&headonly=1&img_format=png"></td>
-														<td class="text-primary"><?= $log['username']; ?></td>
-														<td class="text-primary"><?= $log['mail']; ?></td>
+														<td class="text-primary"><?= strip_tags($log['username']); ?></td>
+														<td class="text-primary"><?= strip_tags($log['mail']); ?></td>
 														<td class="text-primary"><?= $log['ip_register']; ?></td>
 														<td class="text-primary"><?= $log['ip_current']; ?></td>
 													</tr>

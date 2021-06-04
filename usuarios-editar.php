@@ -265,7 +265,7 @@ $userSettings = $pegaUsersSettings->fetch();
 										<?php
 										if (isset($_POST['editar-usuario']) && PHBPermissoes::Check("usuarios_editar")) {
 
-											if (isset($_POST['motto']) && isset($_POST['mail']) && isset($_POST['prefixo']) && isset($_POST['game_level']) && isset($_POST['game_total_level']) && isset($_POST['promo_level']) && isset($_POST['respects_received']) && isset($_POST['achievement_score']) && isset($_POST['staff_oculto']) &&  $_POST['mail'] != "" && $_POST['game_level'] != "" && $_POST['game_total_level'] != "" && $_POST['promo_level'] != "" && $_POST['respects_received'] != "" && $_POST['achievement_score'] != "" && $_POST['staff_oculto'] != "") {
+											if (isset($_POST['motto']) && isset($_POST['mail']) && isset($_POST['prefixo']) && isset($_POST['game_level']) && isset($_POST['game_total_level']) && isset($_POST['promo_level']) && isset($_POST['respects_received']) && isset($_POST['achievement_score']) &&  $_POST['mail'] != "" && $_POST['game_level'] != "" && $_POST['game_total_level'] != "" && $_POST['promo_level'] != "" && $_POST['respects_received'] != "" && $_POST['achievement_score'] != "") {
 
 												$getUserId = $db->prepare("SELECT id FROM users WHERE `username`= :username");
 												$getUserId->bindValue(':username', $_GET['username']);
@@ -279,7 +279,7 @@ $userSettings = $pegaUsersSettings->fetch();
 												<strong>'.$lingua['generico-erro'].'</strong> ' . $lingua['usuarios-editar-erro-simesmo'] . '</div>';
 												} else {
 
-													$editarUsuario = $db->prepare("UPDATE `users` SET `motto`= :motto, `mail`= :mail, `game_level`= :game_level, `game_total_level`= :game_total_level, `prefixo`= :prefixo, `promo_level`= :promo_level, staff_oculto = :staff_oculto WHERE `username`= :username");
+													$editarUsuario = $db->prepare("UPDATE `users` SET `motto`= :motto, `mail`= :mail, `game_level`= :game_level, `game_total_level`= :game_total_level, `prefixo`= :prefixo, `promo_level`= :promo_level WHERE `username`= :username");
 													$editarUsuario->bindValue(':motto', $_POST['motto']);
 													$editarUsuario->bindValue(':mail', $_POST['mail']);
 													$editarUsuario->bindValue(':game_level', $_POST['game_level']);
@@ -287,7 +287,6 @@ $userSettings = $pegaUsersSettings->fetch();
 													$editarUsuario->bindValue(':prefixo', $_POST['prefixo']);
 													$editarUsuario->bindValue(':promo_level', $_POST['promo_level']);
 													$editarUsuario->bindValue(':username', $_GET['username']);
-													$editarUsuario->bindValue(':staff_oculto', $_POST['staff_oculto']);
 													$editarUsuario->execute();
 													PHBSocket::SendMessage(json_encode(['key' => 'setmotto', 'data' => ['user_id' => $userId, 'motto' => $_POST['motto']]]));
 
@@ -415,17 +414,6 @@ $userSettings = $pegaUsersSettings->fetch();
 														<input type="number" class="form-control" name="achievement_score" value="<?= $userSettings['achievement_score']; ?>">
 													</div>
 												</div>
-												<div class="col-md-2">
-													<div class="form-group">
-														<p class="mg-b-10"><?= $lingua['usuarios-editar-staff-oculto']; ?></p>
-														<select class="form-control" name="staff_oculto">
-															<option value="0" <?php if ($user['staff_oculto'] == "0") echo "selected"; ?>>Não</option>
-															<option value="1" <?php if ($user['staff_oculto'] == "1") echo "selected"; ?>>Sim</option>
-														</select>
-													</div>
-												</div>
-
-
 											</div>
 											<button type="submit" class="btn ripple btn-primary" name="editar-usuario" style="float: right;margin-top: 15px;"><?= $lingua['usuarios-editar-salvar']; ?></button>
 										</form>

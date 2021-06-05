@@ -87,10 +87,10 @@ if (!PHBPermissoes::Check("logs_staffs")) {
 												while ($log = $obtemLogs->fetch()) {
 												?>
 													<tr>
-														<td class="text-primary"><?= $log['username']; ?></td>
-														<td class="text-primary"><a target="_blank" href="<?= str_replace("%id%", $log['room_id'], $config['HotelRoomURL']); ?>"><?= $log['name']; ?></a></td>
-														<td class="text-primary"><?= $log['command']; ?></td>
-														<td class="text-primary"><?= $log['params']; ?></td>
+														<td class="text-primary"><?= strip_tags($log['username']); ?></td>
+														<td class="text-primary"><a target="_blank" href="<?= str_replace("%id%", $log['room_id'], $config['HotelRoomURL']); ?>"><?= strip_tags($log['name']); ?></a></td>
+														<td class="text-primary"><?= strip_tags($log['command']); ?></td>
+														<td class="text-primary"><?= strip_tags($log['params']); ?></td>
 														<td class="text-primary"><?= date("d/m/y H:i", $log['timestamp']); ?></td>
 													</tr>
 												<?php } ?>

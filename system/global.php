@@ -1,5 +1,6 @@
 <?php
 
+session_set_cookie_params('604800', '/', (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off')? true : false, true);
 session_start();
 
 define('PHB_HK', 1);

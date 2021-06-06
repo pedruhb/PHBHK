@@ -149,7 +149,10 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 		} else if ($_POST['hotel'] == "iron") {
 			PHBTools::copy("https://cdn.ironhotel.biz/static_global/furniture/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
 			PHBTools::copy("https://cdn.ironhotel.biz/static_global/furniture/icons/" . $mobi['classname'] . "_icon.png", $path_icones . $mobi['classname'] . "_icon.png", stream_context_create($arrRequestHeaders));
-		} else {
+		} else if ($_POST['hotel'] == "age") {
+			PHBTools::copy("https://agehotel.info/game/dcr/hof_furni/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
+			PHBTools::copy("https://agehotel.info/game/dcr/hof_furni/images/" . $mobi['classname'] . "_icon.png", $path_icones . $mobi['classname'] . "_icon.png", stream_context_create($arrRequestHeaders));
+		}  else {
 			PHBTools::copy("https://images.habbogroup.com/dcr/hof_furni/" . $mobi->revision . "/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf");
 			PHBTools::copy("https://images.habbogroup.com/dcr/hof_furni/" . $mobi->revision . "/" . $icone . "_icon.png", $path_icones . $icone . "_icon.png");
 		}
@@ -234,6 +237,9 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 		} else if ($_POST['hotel'] == "iron") {
 			PHBTools::copy("https://cdn.ironhotel.biz/static_global/furniture/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
 			PHBTools::copy("https://cdn.ironhotel.biz/static_global/furniture/icons/" . $mobi['classname'] . "_icon.png", $path_icones . $mobi['classname'] . "_icon.png", stream_context_create($arrRequestHeaders));
+		} else if ($_POST['hotel'] == "age") {
+			PHBTools::copy("https://agehotel.info/game/dcr/hof_furni/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
+			PHBTools::copy("https://agehotel.info/game/dcr/hof_furni/images/" . $mobi['classname'] . "_icon.png", $path_icones . $mobi['classname'] . "_icon.png", stream_context_create($arrRequestHeaders));
 		} else {
 			PHBTools::copy("https://images.habbogroup.com/dcr/hof_furni/" . $mobi->revision . "/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf");
 			PHBTools::copy("https://images.habbogroup.com/dcr/hof_furni/" . $mobi->revision . "/" . $icone . "_icon.png", $path_icones . $icone . "_icon.png");
@@ -367,6 +373,7 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 														<option value="habbocity">habbocity.me</option>
 														<option value="space">spacehotel.co</option>
 														<option value="iron">ironhotel.biz</option>
+														<option value="age">agehotel.info</option>
 													</select>
 												</div>
 											</div>

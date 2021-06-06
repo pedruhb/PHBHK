@@ -47,6 +47,9 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 	@mkdir($path_pasta);
 	@mkdir($path_icones);
 
+	if(empty($_POST['catalog_icon']) || $_POST['catalog_icon'] < 1)
+		$_POST['catalog_icon'] = 0;
+
 	$inserePaginaCatalogo = $db->prepare("INSERT INTO `catalog_pages` (`parent_id`, `caption`, `icon_image`) VALUES (:parent, :caption, :icon);");
 	$inserePaginaCatalogo->bindParam(":parent", $page_parent_id);
 	$inserePaginaCatalogo->bindParam(":caption", $pagina);

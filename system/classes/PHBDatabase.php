@@ -39,6 +39,7 @@ class PHBDatabase
         PHBDatabase::addPermissao("logs_escolhermobis", 0);
         PHBDatabase::addPermissao("logs_trocadenome", 0);
         PHBDatabase::addPermissao("logs_eventos", 0);
+        PHBDatabase::addPermissao("logs_redeem", 1);
 
         /// Gerenciamento
         PHBDatabase::addPermissao("gerenciamento_catalogo_paginas", 0);

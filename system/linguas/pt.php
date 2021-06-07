@@ -954,3 +954,16 @@ $lingua['gerenciamento-configuracoesemulador-log'] = "Alterou as configurações
 // Menu
 $lingua['menu-gerenciamento-config-painel'] = "Configurações do Painel";
 $lingua['menu-gerenciamento-config-emulador'] = "Configurações do Emulador";
+
+/// logs-redeem.php
+$lingua['logs-redeem-titulo'] = "Log's de Geráveis";
+$lingua['logs-redeem-texto1'] = "Log's de Geráveis";
+$lingua['logs-redeem-texto2'] = "Veja aqui os últimos mobis gerados do hotel.";
+$lingua['logs-redeem-usuario'] = "Usuário";
+$lingua['logs-redeem-itemid'] = "Item ID";
+$lingua['logs-redeem-baseitem'] = "Base Item";
+$lingua['logs-redeem-tipo'] = "Tipo";
+$lingua['logs-redeem-valor'] = "Valor";
+$lingua['logs-redeem-data'] = "Data";
+
+$lingua['menu-logs-redeem'] = "Log's de Geráveis";

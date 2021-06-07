@@ -101,6 +101,11 @@
 										<a class="nav-sub-link" href="/logs-login"><?= $lingua['menu-logs-login']; ?></a>
 									</li>
 								<?php } ?>
+								<?php if (PHBPermissoes::Check("logs_redeem")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/logs-redeem"><?= $lingua['menu-logs-redeem']; ?></a>
+									</li>
+								<?php } ?>
 							</ul>
 						</li>
 					<?php } ?>

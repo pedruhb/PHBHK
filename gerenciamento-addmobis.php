@@ -62,7 +62,7 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 	/// Faz backup da furnidata
 	$nameXmlFile = $zip_path . "furnidata_backup_" . time() . ".xml";
 
-	PHBTools::copy($config['SwfFurnidataUrl'], $nameXmlFile); /// baixa furnidata.xml
+	PHBTools::copy($config['SwfFurnidataUrl'], $nameXmlFile, stream_context_create($arrRequestHeaders)); /// baixa furnidata.xml
 
 	if ($_POST['download'] == '0') {
 		PHBTools::downloadFileFromUrl($config['SwfFurnidataUrl'], $nameXmlFile); /// baixa a furnidata sozinha se não tiver o zip.
@@ -76,6 +76,18 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 
 		$i++;
 
+		if($mobi->xdim == null || $mobi->xdim < 1)
+			$mobi->xdim = 1;
+		
+		if($mobi->ydim == null || $mobi->ydim < 1)
+			$mobi->ydim = 1;
+		
+		if($mobi->cansiton == null || $mobi->cansiton < 1)
+			$mobi->cansiton = 0;
+		
+		if($mobi->name == null || $mobi->name < 1)
+			$mobi->name = $mobi['classname'];
+		
 		/// Insere items_base
 		$insereItem = $db->prepare("INSERT INTO `items_base` (`sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_sit`, `interaction_type`) VALUES (:sprite_id, :public_name, :item_name, 's', :width, :length, :stack_height, :allow_sit, :interaction_type);");
 		$insereItem->bindValue(":sprite_id", "0");
@@ -145,7 +157,7 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 
 		if ($_POST['hotel'] == "habbocity") {
 			PHBTools::copy("https://swf.habbocity.me/dcr/hof_furni/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
-			PHBTools::copy("https://images.habbogroup.com/dcr/hof_furni/" . $mobi->revision . "/" . $icone . "_icon.png", $path_icones . $icone . "_icon.png");
+			PHBTools::copy("https://swf.habbocity.me/dcr/hof_furni/icons2/" . $icone . "_icon.png", $path_icones . $icone . "_icon.png", stream_context_create($arrRequestHeaders));
 		} else if ($_POST['hotel'] == "space") {
 			PHBTools::copy("https://images.spacehotel.co/hof_furni/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
 			PHBTools::copy("https://images.spacehotel.co/hof_furni/icon/view.php?name=" . $mobi['classname'] . "_icon.png", $path_icones . $mobi['classname'] . "_icon.png", stream_context_create($arrRequestHeaders));
@@ -156,8 +168,8 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 			PHBTools::copy("https://agehotel.info/game/dcr/hof_furni/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
 			PHBTools::copy("https://agehotel.info/game/dcr/hof_furni/images/" . $mobi['classname'] . "_icon.png", $path_icones . $mobi['classname'] . "_icon.png", stream_context_create($arrRequestHeaders));
 		}  else {
-			PHBTools::copy("https://images.habbogroup.com/dcr/hof_furni/" . $mobi->revision . "/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf");
-			PHBTools::copy("https://images.habbogroup.com/dcr/hof_furni/" . $mobi->revision . "/" . $icone . "_icon.png", $path_icones . $icone . "_icon.png");
+			PHBTools::copy("https://images.habbogroup.com/dcr/hof_furni/" . $mobi->revision . "/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
+			PHBTools::copy("https://images.habbogroup.com/dcr/hof_furni/" . $mobi->revision . "/" . $icone . "_icon.png", $path_icones . $icone . "_icon.png", stream_context_create($arrRequestHeaders));
 		}
 
 		/// Move arquivo baixado para a SWF
@@ -173,6 +185,18 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 
 		$i++;
 
+		if($mobi->xdim == null || $mobi->xdim < 1)
+			$mobi->xdim = 1;
+		
+		if($mobi->ydim == null || $mobi->ydim < 1)
+			$mobi->ydim = 1;
+		
+		if($mobi->cansiton == null || $mobi->cansiton < 1)
+			$mobi->cansiton = 0;
+		
+		if($mobi->name == null || $mobi->name < 1)
+			$mobi->name = $mobi['classname'];
+		
 		/// Insere items_base
 		$insereItem = $db->prepare("INSERT INTO `items_base` (`sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_sit`, `interaction_type`) VALUES (:sprite_id, :public_name, :item_name, 'i', :width, :length, :stack_height, :allow_sit, :interaction_type);");
 		$insereItem->bindValue(":sprite_id", "0");
@@ -233,7 +257,7 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 
 		if ($_POST['hotel'] == "habbocity") {
 			PHBTools::copy("https://swf.habbocity.me/dcr/hof_furni/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
-			PHBTools::copy("https://images.habbogroup.com/dcr/hof_furni/" . $mobi->revision . "/" . $icone . "_icon.png", $path_icones . $icone . "_icon.png");
+			PHBTools::copy("https://swf.habbocity.me/dcr/hof_furni/icons2/" . $icone . "_icon.png", $path_icones . $icone . "_icon.png", stream_context_create($arrRequestHeaders));
 		} else if ($_POST['hotel'] == "space") {
 			PHBTools::copy("https://images.spacehotel.co/hof_furni/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
 			PHBTools::copy("https://images.spacehotel.co/hof_furni/icon/view.php?name=" . $mobi['classname'] . "_icon.png", $path_icones . $mobi['classname'] . "_icon.png", stream_context_create($arrRequestHeaders));
@@ -244,8 +268,8 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 			PHBTools::copy("https://agehotel.info/game/dcr/hof_furni/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
 			PHBTools::copy("https://agehotel.info/game/dcr/hof_furni/images/" . $mobi['classname'] . "_icon.png", $path_icones . $mobi['classname'] . "_icon.png", stream_context_create($arrRequestHeaders));
 		} else {
-			PHBTools::copy("https://images.habbogroup.com/dcr/hof_furni/" . $mobi->revision . "/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf");
-			PHBTools::copy("https://images.habbogroup.com/dcr/hof_furni/" . $mobi->revision . "/" . $icone . "_icon.png", $path_icones . $icone . "_icon.png");
+			PHBTools::copy("https://images.habbogroup.com/dcr/hof_furni/" . $mobi->revision . "/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
+			PHBTools::copy("https://images.habbogroup.com/dcr/hof_furni/" . $mobi->revision . "/" . $icone . "_icon.png", $path_icones . $icone . "_icon.png", stream_context_create($arrRequestHeaders));
 		}
 
 		/// Move arquivo baixado para a SWF

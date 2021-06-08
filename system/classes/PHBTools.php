@@ -89,9 +89,9 @@ class PHBTools
         }
     }
 
-    public static function copy($source, $dest)
+    public static function copy($source, $dest, $context)
     {
-        copy($source, $dest);
+        copy($source, $dest, $context);
     }
 
     public static function downloadFileFromUrl($url, $filename)

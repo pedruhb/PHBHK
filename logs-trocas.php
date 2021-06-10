@@ -105,7 +105,15 @@ if (!PHBPermissoes::Check("logs_trocas")) {
 															$itemname = $getItemName->fetch();
 															echo $itemname['item_name'] . " (" . $items1['item_id'] . ")<br>";
 														} else {
-															echo $lingua['logs-trocas-naoexiste'] . " " . $items1['item_id'] . "<br>";
+															$getReedemItemName = $db->prepare("SELECT items_base.item_name, items_base.id FROM phbplugin_redeem_logs,items_base WHERE phbplugin_redeem_logs.item_id = 155666 AND phbplugin_redeem_logs.base_item_id = items_base.id;");
+															$getReedemItemName->bindValue(":id", $items1['item_id']);
+															$getReedemItemName->execute();
+															if($getReedemItemName->rowCount() == 0)
+																echo $lingua['logs-trocas-naoexiste'] . " " . $items1['item_id'] . "<br>";
+															else {
+																$redeemItem = $getReedemItemName->fetch();
+																echo $redeemItem['item_name'] . " (Gerado / Item: " . $items1['item_id'] . " / Base Item: " . $redeemItem['id'] . ")<br>";
+															}
 														}
 													}
 													echo '</td><td>' . $log["usuario2"] . '</td><td>';
@@ -125,7 +133,17 @@ if (!PHBPermissoes::Check("logs_trocas")) {
 															$itemname = $getItemName->fetch();
 															echo $itemname['item_name'] . " (" . $items1['item_id'] . ")<br>";
 														} else {
-															echo $lingua['logs-trocas-naoexiste'] . " " . $items1['item_id'] . "<br>";
+
+															$getReedemItemName = $db->prepare("SELECT items_base.item_name, items_base.id FROM phbplugin_redeem_logs,items_base WHERE phbplugin_redeem_logs.item_id = 155666 AND phbplugin_redeem_logs.base_item_id = items_base.id;");
+															$getReedemItemName->bindValue(":id", $items1['item_id']);
+															$getReedemItemName->execute();
+															if($getReedemItemName->rowCount() == 0)
+																echo $lingua['logs-trocas-naoexiste'] . " " . $items1['item_id'] . "<br>";
+															else {
+																$redeemItem = $getReedemItemName->fetch();
+																echo $redeemItem['item_name'] . " (Gerado / Item: " . $items1['item_id'] . " / Base Item: " . $redeemItem['id'] . ")<br>";
+															}
+
 														}
 													}
 													echo '<td>' . date('d/m/y h:i:s', $log["timestamp"]) . '</td></td>';

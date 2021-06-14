@@ -1,18 +1,26 @@
-RewriteRule ^noticia-editar/(.*)$    noticia-editar.php?id_noticia=$1
-RewriteRule ^emblema-editar/(.*)$    emblema-editar.php?codigo=$1
-RewriteRule ^mod-contasip/(.*)$    mod-contasip.php?ip=$1
-RewriteRule ^usuarios-editar/(.*)$    usuarios-editar?username=$1
-RewriteRule ^usuarios-emblemas/(.*)$    usuarios-emblemas?user_id=$1
-RewriteRule ^usuarios-quartos/(.*)$    usuarios-quartos?user_id=$1
-RewriteRule ^usuarios-inventario/(.*)$    usuarios-inventario?user_id=$1
-RewriteRule ^usuarios-ltds/(.*)$    usuarios-ltds?user_id=$1
-RewriteRule ^usuarios-grupos/(.*)$    usuarios-grupos?user_id=$1
-RewriteRule ^usuarios-items/(.*)$    usuarios-items?user_id=$1
-RewriteRule ^gerenciamento-editarpermissao/(.*)$    gerenciamento-editarpermissao?id=$1
-RewriteRule ^gerenciamento-editarpermissaopainel/(.*)$    gerenciamento-editarpermissaopainel?id=$1
-RewriteRule ^gerenciamento-catalogo-items/(.*)$    gerenciamento-catalogo-items?id=$1
-RewriteRule ^gerenciamento-catalogo-editaritem/(.*)$    gerenciamento-catalogo-editaritem?id=$1
-RewriteRule ^gerenciamento-catalogo-editarpagina/(.*)$    gerenciamento-catalogo-editarpagina?id=$1
-RewriteRule ^gerenciamento-editartexto/(.*)$    gerenciamento-editartexto?chave=$1
-RewriteRule ^vips-usuarios-editar/(.*)$    vips-usuarios-editar?id=$1
-RewriteRule ^([^\.]+)$    $1.php
+### PHBHK By PHB ###
+RewriteEngine On
+
+### Remove .php do URL
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php
+
+### Regras de GET
+RewriteRule ^noticia-editar/(.*)(|/)$ noticia-editar.php?id_noticia=$1
+RewriteRule ^gerenciamento-editarpermissaopainel/(.*)(|/)$ gerenciamento-editarpermissaopainel.php?id=$1
+RewriteRule ^emblema-editar/(.*)(|/)$ emblema-editar.php?codigo=$1
+RewriteRule ^mod-contasip/(.*)(|/)$ mod-contasip.php?ip=$1
+RewriteRule ^usuarios-editar/(.*)(|/)$ usuarios-editar.php?username=$1
+RewriteRule ^usuarios-emblemas/(.*)(|/)$ usuarios-emblemas.php?user_id=$1
+RewriteRule ^usuarios-quartos/(.*)(|/)$ usuarios-quartos.php?user_id=$1
+RewriteRule ^usuarios-inventario/(.*)(|/)$ usuarios-inventario.php?user_id=$1
+RewriteRule ^usuarios-ltds/(.*)(|/)$ usuarios-ltds.php?user_id=$1
+RewriteRule ^usuarios-grupos/(.*)(|/)$ usuarios-grupos.php?user_id=$1
+RewriteRule ^usuarios-items/(.*)(|/)$ usuarios-items.php?user_id=$1
+RewriteRule ^gerenciamento-editarpermissao/(.*)(|/)$ gerenciamento-editarpermissao.php?id=$1
+RewriteRule ^gerenciamento-catalogo-items/(.*)(|/)$ gerenciamento-catalogo-items.php?id=$1
+RewriteRule ^gerenciamento-catalogo-editaritem/(.*)(|/)$ gerenciamento-catalogo-editaritem.php?id=$1
+RewriteRule ^gerenciamento-catalogo-editarpagina/(.*)(|/)$ gerenciamento-catalogo-editarpagina.php?id=$1
+RewriteRule ^gerenciamento-editartexto/(.*)(|/)$ gerenciamento-editartexto.php?chave=$1
+RewriteRule ^vips-usuarios-editar/(.*)(|/)$ vips-usuarios-editar.php?id=$1

@@ -88,18 +88,17 @@ if (!isset($_GET['id'])) {
 												$sql .= "`" . $field . "`='" . $value . "'";
 												$count++;
 											}
- 
+											$sql .= " WHERE id = '" . $id . "'";
+
 											try {
 												$update = $db->prepare($sql);
 												$update->execute();
-											} catch (PDOException $e) {
+											} catch (PDOException $ee) {
 												echo '<div class="alert alert-solid-danger" role="alert">
 												<button aria-label="Close" class="close" data-dismiss="alert" type="button">
 												<span aria-hidden="true">&times;</span></button>
 												<strong>' . $lingua['generico-erro'] . '</strong> ' . $lingua['gerenciamento-editarpermissaopainel-errosql'] . ' (' . $e . ').</div>';
 											}
-											
-                                            //echo $sql;
 											PHBLogger::AddLog($lingua['gerenciamento-editarpermissaopainel-log'] . ' ' . $id . '.');
 											echo '<div class="alert alert-solid-success" role="alert">
 												<button aria-label="Close" class="close" data-dismiss="alert" type="button">
@@ -149,9 +148,7 @@ if (!isset($_GET['id'])) {
 												} else if ($rank['DATA_TYPE'] == "varchar") {
 													echo '<input class="form-control" type="text" value="' . pegaValor($rank['COLUMN_NAME']) . '" id="example-text-input" name="' . $rank['COLUMN_NAME'] . '">';
 												} else if ($rank['DATA_TYPE'] == "int") {
-													echo '<input class="form-control" type="number" value="' . pegaValor($rank['COLUMN_NAME']) . '" id="example-text-input" name="' . $rank['COLUMN_NAME'] . '"';
-													if($rank['COLUMN_NAME'] == "id") echo " disabled ";
-													echo "><input type='hidden' name='id' value='" . pegaValor($rank['COLUMN_NAME']) . "'>";
+													echo '<input class="form-control" type="number" value="' . pegaValor($rank['COLUMN_NAME']) . '" id="example-text-input" name="' . $rank['COLUMN_NAME'] . '">';
 												}
 												echo '</div></div>';
 											}

@@ -1,11 +1,6 @@
 ### PHBHK By PHB ###
 RewriteEngine On
 
-### Remove .php do URL
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME}\.php -f
-RewriteRule ^(.*)$ $1.php
-
 ### Regras de GET
 RewriteRule ^noticia-editar/(.*)(|/)$ noticia-editar.php?id_noticia=$1
 RewriteRule ^gerenciamento-editarpermissaopainel/(.*)(|/)$ gerenciamento-editarpermissaopainel.php?id=$1
@@ -24,3 +19,7 @@ RewriteRule ^gerenciamento-catalogo-editaritem/(.*)(|/)$ gerenciamento-catalogo-
 RewriteRule ^gerenciamento-catalogo-editarpagina/(.*)(|/)$ gerenciamento-catalogo-editarpagina.php?id=$1
 RewriteRule ^gerenciamento-editartexto/(.*)(|/)$ gerenciamento-editartexto.php?chave=$1
 RewriteRule ^vips-usuarios-editar/(.*)(|/)$ vips-usuarios-editar.php?id=$1
+
+### Remove .php do URL
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]

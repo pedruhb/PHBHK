@@ -162,14 +162,14 @@ class PHBDatabase
     private static function addPermissao($nome, $padrao)
     {
         global $db;
-        $insere = $db->prepare("ALTER TABLE `phb_hk_permissoes` ADD COLUMN " . $nome . " ENUM('0','1') NULL DEFAULT '" . $padrao . "'");;
+        $insere = $db->prepare("ALTER TABLE `phb_hk_permissoes` ADD COLUMN IF NOT EXISTS " . $nome . " ENUM('0','1') NULL DEFAULT '" . $padrao . "'");;
         @$insere->execute();
     }
 
     private static function addConfig($chave, $valor, $descricao)
     {
         global $db;
-        $insere = $db->prepare("INSERT INTO `phb_hk_settings` (`chave`, `valor`, `descricao`) VALUES (:chave, :valor, :descricao);");;
+        $insere = $db->prepare("INSERT IGNORE INTO `phb_hk_settings` (`chave`, `valor`, `descricao`) VALUES (:chave, :valor, :descricao);");;
         $insere->bindParam(":chave", $chave);
         $insere->bindParam(":valor", $valor);
         $insere->bindParam(":descricao", $descricao);

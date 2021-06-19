@@ -83,7 +83,7 @@ if (!PHBPermissoes::Check("logs_trocas")) {
 											</thead>
 											<tbody>
 												<?php
-												$getLogs = $db->prepare("SELECT room_trade_log.id, room_trade_log.timestamp, room_trade_log.user_one_id, u1.username AS usuario1, room_trade_log.user_two_id, u2.username AS usuario2 FROM room_trade_log, users u1, users u2 WHERE u1.id = room_trade_log.user_one_id AND u2.id = room_trade_log.user_two_id ORDER BY room_trade_log.id DESC LIMIT 100");
+												$getLogs = $db->prepare("SELECT room_trade_log.id, room_trade_log.timestamp, room_trade_log.user_one_id, u1.username AS usuario1, room_trade_log.user_two_id, u2.username AS usuario2 FROM room_trade_log, users u1, users u2 WHERE u1.id = room_trade_log.user_one_id AND u2.id = room_trade_log.user_two_id ORDER BY room_trade_log.id DESC LIMIT 1000");
 												$getLogs->execute();
 												while ($log = $getLogs->fetch()) {
 													echo '<tr>
@@ -119,35 +119,36 @@ if (!PHBPermissoes::Check("logs_trocas")) {
 															}
 														}
 													}
+
 													echo '</td><td>' . $log["usuario2"] . '</td><td>';
-													$getItems1 = $db->prepare("SELECT * FROM room_trade_log_items WHERE id = :id and user_id = :user");
-													$getItems1->bindValue(":id", $log["id"]);
-													$getItems1->bindValue(":user", $log["user_two_id"]);
-													$getItems1->execute();
-													while ($items1 = $getItems1->fetch()) {
-														$getitemdetail1 = $db->prepare("SELECT item_id, limited_data FROM items WHERE id = :id");
-														$getitemdetail1->bindValue(":id", $items1['item_id']);
-														$getitemdetail1->execute();
-														if ($getitemdetail1->rowCount() >= 1) {
-															$itemdetail1 = $getitemdetail1->fetch();
-															$getItemName = $db->prepare("SELECT item_name, id FROM items_base WHERE id = :id");
-															$getItemName->bindValue(":id", $itemdetail1['item_id']);
-															$getItemName->execute();
-															$itemname = $getItemName->fetch();
-															if ($itemdetail1['limited_data'] != "0:0")
-																echo $itemname['item_name'] . " (Lote: " . explode(":", $itemdetail1['limited_data'])[1] . " de " . explode(":", $itemdetail1['limited_data'])[0] . " / Item: " . $items1['item_id'] . " / Base Item: ".$itemname['id'].")<br>";
+													$getItems2 = $db->prepare("SELECT * FROM room_trade_log_items WHERE id = :id and user_id = :user");
+													$getItems2->bindValue(":id", $log["id"]);
+													$getItems2->bindValue(":user", $log["user_two_id"]);
+													$getItems2->execute();
+													while ($items2 = $getItems2->fetch()) {
+														$getitemdetail2 = $db->prepare("SELECT item_id, limited_data FROM items WHERE id = :id");
+														$getitemdetail2->bindValue(":id", $items2['item_id']);
+														$getitemdetail2->execute();
+														if ($getitemdetail2->rowCount() >= 1) {
+															$itemdetail2 = $getitemdetail2->fetch();
+															$getItemName2 = $db->prepare("SELECT item_name, id FROM items_base WHERE id = :id");
+															$getItemName2->bindValue(":id", $itemdetail2['item_id']);
+															$getItemName2->execute();
+															$itemname2 = $getItemName2->fetch();
+															if ($itemdetail2['limited_data'] != "0:0")
+																echo $itemname2['item_name'] . " (Lote: " . explode(":", $itemdetail2['limited_data'])[1] . " de " . explode(":", $itemdetail2['limited_data'])[0] . " / Item: " . $items2['item_id'] . " / Base Item: ".$itemname2['id'].")<br>";
 															else
-																echo $itemname['item_name'] . " (" . $items1['item_id'] . ")<br>";
+																echo $itemname2['item_name'] . " (" . $items2['item_id'] . ")<br>";
 														} else {
 
-															$getReedemItemName = $db->prepare("SELECT items_base.item_name, items_base.id FROM phbplugin_redeem_logs,items_base WHERE phbplugin_redeem_logs.item_id = 155666 AND phbplugin_redeem_logs.base_item_id = items_base.id;");
-															$getReedemItemName->bindValue(":id", $items1['item_id']);
-															$getReedemItemName->execute();
-															if ($getReedemItemName->rowCount() == 0)
-																echo $lingua['logs-trocas-naoexiste'] . " " . $items1['item_id'] . "<br>";
+															$getReedemItemName2 = $db->prepare("SELECT items_base.item_name, items_base.id FROM phbplugin_redeem_logs,items_base WHERE phbplugin_redeem_logs.item_id = :id AND phbplugin_redeem_logs.base_item_id = items_base.id;");
+															$getReedemItemName2->bindValue(":id", $items2['item_id']);
+															$getReedemItemName2->execute();
+															if ($getReedemItemName2->rowCount() == 0)
+																echo $lingua['logs-trocas-naoexiste'] . " " . $items2['item_id'] . "<br>";
 															else {
-																$redeemItem = $getReedemItemName->fetch();
-																echo $redeemItem['item_name'] . " (Gerado / Item: " . $items1['item_id'] . " / Base Item: " . $redeemItem['id'] . ")<br>";
+																$redeemItem2 = $getReedemItemName2->fetch();
+																echo $redeemItem2['item_name'] . " (Gerado / Item: " . $items2['item_id'] . " / Base Item: " . $redeemItem2['id'] . ")<br>";
 															}
 														}
 													}

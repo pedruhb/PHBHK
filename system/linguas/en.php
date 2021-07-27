@@ -956,3 +956,17 @@ $lingua['gerenciamento-configuracoesemulador-log'] = "Changed the emulator setti
 // Menu
 $lingua['menu-gerenciamento-config-painel'] = "Dashboard Settings";
 $lingua['menu-gerenciamento-config-emulador'] = "Emulator Settings";
+
+
+/// logs-redeem.php
+$lingua['logs-redeem-titulo'] = "Redeem Log's";
+$lingua['logs-redeem-texto1'] = "Redeem Log's";
+$lingua['logs-redeem-texto2'] = "View here the redeem furnis";
+$lingua['logs-redeem-usuario'] = "User";
+$lingua['logs-redeem-itemid'] = "Item ID";
+$lingua['logs-redeem-baseitem'] = "Base Item";
+$lingua['logs-redeem-tipo'] = "Type";
+$lingua['logs-redeem-valor'] = "Amount";
+$lingua['logs-redeem-data'] = "Date";
+
+$lingua['menu-logs-redeem'] = "Redeem Log's";

@@ -847,7 +847,7 @@ $lingua['gerenciamento-emulador-desligar-erro'] = "It was not possible to shut d
 $lingua['gerenciamento-emulador-ligar-erro'] = "The emulator could not be turned on.";
 $lingua['gerenciamento-emulador-reiniciar-erro'] = "The emulator could not be restarted.";
 $lingua['gerenciamento-emulador-reiniciar'] = "Restart";
-$lingua['gerenciamento-emulador-desligar'] = "Switch ff";
+$lingua['gerenciamento-emulador-desligar'] = "Switch off";
 $lingua['gerenciamento-emulador-ligar'] = "Turn on";
 
 // gerenciamento-enviaralertastaff.php

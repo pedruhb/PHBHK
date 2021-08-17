@@ -129,13 +129,16 @@ if (!isset($_SESSION['id_painel'])) {
 															$porcentagem .= "%</b>";
 														} else {
 															$porcentagem = $lingua['principal-pico-usuarios-aumento'] . " <b class=\"text-success\">";
+															if($maxOnlinesOntem>0)
 															$time = @floor((($maxOnlinesHoje * 100) / $maxOnlinesOntem) - 100);
+															else $time = 0;
 															if ($time > 0)
 																$porcentagem .= $time;
 															else
 																$porcentagem .= '0';
 															$porcentagem .= "%</b>";
 														}
+														
 														?>
 														<h4 class="font-weight-bold"><?= $maxOnlinesHoje; ?></h4>
 														<small><?= $porcentagem; ?> - <?= $lingua['generico-ontem']; ?>: <?= $maxOnlinesOntem; ?></small>
@@ -190,7 +193,9 @@ if (!isset($_SESSION['id_painel'])) {
 															$porcentagem .= "%</b>";
 														} else {
 															$porcentagem = $lingua['principal-eventos-aumento'] . " <b class=\"text-success\">";
+															if($maxOnlinesOntem>0)
 															$time = @floor((($maxEventosHoje * 100) / $maxEventosOntem) - 100);
+															else $time = 0;
 															if ($time > 0)
 																$porcentagem .= $time;
 															else

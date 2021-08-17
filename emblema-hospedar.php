@@ -69,7 +69,7 @@ if (!PHBPermissoes::Check("emblema_hospedar")) {
 									<?php
 									if (isset($_POST['hospedar-emblema']) && PHBPermissoes::Check("emblema_hospedar")) {
 										if (isset($_POST['codigo']) && isset($_POST['nome']) && isset($_POST['descricao']) && isset($_FILES['arquivo'])) {
-											$codigo = $_POST['codigo'];
+											$codigo = strtoupper(trim($_POST['codigo']));
 											$nome = $_POST['nome'];
 											$descricao = $_POST['descricao'];
 											$arquivo = $_FILES['arquivo'];

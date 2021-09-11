@@ -115,48 +115,48 @@ class PHBDatabase
         PHBDatabase::addPermissao("vips_usuarios_remover", 0);
 
 
-       /* Insere dados de configurações */
-       PHBDatabase::addConfig("AcessarContaUsuarioUrl", "https://grafx.me/conta-usuario/%id%", "Link que você acessa para iniciar uma sessão com a conta do usuário, variável %id%.");
-       PHBDatabase::addConfig("ArcturusExePath", "C:\inetpub\wwwroot\Arcturus", "Local onde o Arcturus.exe está localizado, usado para ligar o emulador, deixe em branco para desativar.");
-       PHBDatabase::addConfig("ArcturusIP", "127.0.0.1", "IP do emulador");
-       PHBDatabase::addConfig("ArcturusRCONPort", "3001", "Porta rcon do emulador");
-       PHBDatabase::addConfig("AvatarImageURL", "https://avatar.grafx.me/habbo-imaging/avatarimage", "Link de imagens de avatar..");
-       PHBDatabase::addConfig("CaminhoUploadEmblema", "C:\inetpub\wwwroot\swf\\teste\\", "Caminho onde o emblema hospedado será movido. ATENÇÃO: COM SLASH (/) NO FINAL.");
-       PHBDatabase::addConfig("CaminhoUploadImagem", "C:\Users\pedro\Documents\GitHub\\teste\\", "Caminho onde a imagem hospedada será movida. ATENÇÃO: COM SLASH (/) NO FINAL.");
-       PHBDatabase::addConfig("CatalogPageLayouts", "'default_3x3','club_buy','club_gift','frontpage','spaces','recycler','recycler_info','recycler_prizes','trophies','plasto','marketplace','marketplace_own_items','spaces_new','soundmachine','guilds','guild_furni','info_duckets','info_rentables','info_pets','roomads','single_bundle','sold_ltd_items','badge_display','bots','pets','pets2','pets3','productpage1','room_bundle','recent_purchases','default_3x3_color_grouping','guild_forum','vip_buy','info_loyalty','loyalty_vip_buy','collectibles','petcustomization','frontpage_featured'", "Lista de layouts do catálogo separado por vírgula.");
-       PHBDatabase::addConfig("ClasseComandoEventAlert", "EventAlertSocketCommand", "Classe do comando de event alert, usado para calcular a quantidade no painel.");
-       PHBDatabase::addConfig("DiscordWebHookHKLog", "", "Link do Discord Webhook do canal de logs do painel, deixe em branco para desativado.");
-       PHBDatabase::addConfig("DiscordWebHookNews", "", "Link do Discord Webhook do canal de notificação de novas notícias, deixe em branco para desativado.");
-       PHBDatabase::addConfig("Favicon", "https://painel.grafx.me/assets/images/favicon.png", "Link para o favicon do painel.");
-       PHBDatabase::addConfig("FTP_IP", "localhost", "IP do servidor FTP.");
-       PHBDatabase::addConfig("FTP_PASS", "123", "Senha do servidor FTP.");
-       PHBDatabase::addConfig("FTP_USER", "phb", "Usuário do servidor FTP.");
-       PHBDatabase::addConfig("GroupBadgeURL", "https://swf.grafx.me/habbo-imaging/badge/%imagerdata%", "Link para emblema do grupo, variável %imagerdata%.");
-       PHBDatabase::addConfig("HotelNewsUrl", "https://habbo.com.br/news/%id%", "Link da página de notícias do seu hotel, variável: %id%.");
-       PHBDatabase::addConfig("HotelRoomURL", "https://habbo.com.br/room/%id%", "Link de redirecionamento para quarto, variável: %id%.");
-       PHBDatabase::addConfig("LinkEmblema", "https://swf.grafx.me/c_images/album1584/%codigo%.gif", "Link de onde o painel puxará os emblemas, variável %codigo%.");
-       PHBDatabase::addConfig("LinkHotel", "https://habbo.com.br", "Link do seu hotel, com https://, exemplo: https://habbo.com.br.");
-       PHBDatabase::addConfig("LinkImagemHospedada", "https://localhost/images/%nome%", "URL da imagem que o painel hospeda.");
-       PHBDatabase::addConfig("MetodoTransferenciaArquivos", "muf", "Método que o painel irá usar para mover os arquivos de emblemas, mobis e imagens. ftp ou muf (move_uploaded_files).");
-       PHBDatabase::addConfig("NomeCurrency.-1", "Créditos", "Nome da Moeda.");
-       PHBDatabase::addConfig("NomeCurrency.0", "Duckets", "Nome da Moeda.");
-       PHBDatabase::addConfig("NomeCurrency.103", "GOTW", "Nome da Moeda.");
-       PHBDatabase::addConfig("NomeCurrency.5", "Diamantes", "Nome da Moeda.");
-       PHBDatabase::addConfig("NomeHotel", "Habbo", "Nome do seu hotel, exemplo: Habbo.");
-       PHBDatabase::addConfig("PasswordHash", "phphash", "Método de hash da senha para o login do painel, md5 ou phphash.");
-       PHBDatabase::addConfig("PathIconesCatalogo", "https://swf.habbografx.me/c_images/catalogue/icon_%id%.png", "Link para icone do catalogo, variável %id%.");
-       PHBDatabase::addConfig("PathIconesMobis", "https://swf.habbografx.me/dcr/hof_furni/%classname%_icon.png", "Link para o caminho dos ícones das mobílias, variável %classname%.");
-       PHBDatabase::addConfig("RanksVIP", "1,2,3,4", "Ranks que poderão ser dados ao adicionar um usuário vip, separados por vírgula.");
-       PHBDatabase::addConfig("SeasonalID", "103", "ID do seasonal usado em seu hotel.");
-       PHBDatabase::addConfig("SwfFurnidataUrl", "https://swf.grafx.me/gamedata/furnidata_grafx.xml", "Link da furnidata.xml de seu hotel, ela é usada na função add mobis.");
-       PHBDatabase::addConfig("SWFGamedataFurnidataPath", "C:\inetpub\wwwroot\\teste\gamedata\\furnidata.xml", "Caminho da furnidata.xml, ela é usada na função add mobis.");
-       PHBDatabase::addConfig("SWFMobisIconPath", "C:\inetpub\wwwroot\\teste\hof_furni\icons\\", "Local onde o painel colocará ícone de mobis baixados. COM SLASH /");     
-       PHBDatabase::addConfig("SWFMobisPath", "C:\inetpub\wwwroot\\teste\hof_furni\\", "Local onde o painel colocará mobis baixados.  COM SLASH /");
-       PHBDatabase::addConfig("TemaHK", "dark", "Tema do painel, escolha entre light e dark.");
-       PHBDatabase::addConfig("WebsiteKeywords", "habbo painel, habbo admin panel, phb hk, phb plugin", "Keywords para o head da página.");
-       PHBDatabase::addConfig("IdiomaHK", "pt", "Nome do arquivo de linguagem sem .php");
-       PHBDatabase::addConfig("TipoLogin", "email", "Login por email ou usuario.");
-  
+        /* Insere dados de configurações */
+        PHBDatabase::addConfig("AcessarContaUsuarioUrl", "https://grafx.me/conta-usuario/%id%", "Link que você acessa para iniciar uma sessão com a conta do usuário, variável %id%.");
+        PHBDatabase::addConfig("ArcturusExePath", "C:\inetpub\wwwroot\Arcturus", "Local onde o Arcturus.exe está localizado, usado para ligar o emulador, deixe em branco para desativar.");
+        PHBDatabase::addConfig("ArcturusIP", "127.0.0.1", "IP do emulador");
+        PHBDatabase::addConfig("ArcturusRCONPort", "3001", "Porta rcon do emulador");
+        PHBDatabase::addConfig("AvatarImageURL", "https://avatar.grafx.me/habbo-imaging/avatarimage", "Link de imagens de avatar..");
+        PHBDatabase::addConfig("CaminhoUploadEmblema", "C:\inetpub\wwwroot\swf\\teste\\", "Caminho onde o emblema hospedado será movido. ATENÇÃO: COM SLASH (/) NO FINAL.");
+        PHBDatabase::addConfig("CaminhoUploadImagem", "C:\Users\pedro\Documents\GitHub\\teste\\", "Caminho onde a imagem hospedada será movida. ATENÇÃO: COM SLASH (/) NO FINAL.");
+        PHBDatabase::addConfig("CatalogPageLayouts", "'default_3x3','club_buy','club_gift','frontpage','spaces','recycler','recycler_info','recycler_prizes','trophies','plasto','marketplace','marketplace_own_items','spaces_new','soundmachine','guilds','guild_furni','info_duckets','info_rentables','info_pets','roomads','single_bundle','sold_ltd_items','badge_display','bots','pets','pets2','pets3','productpage1','room_bundle','recent_purchases','default_3x3_color_grouping','guild_forum','vip_buy','info_loyalty','loyalty_vip_buy','collectibles','petcustomization','frontpage_featured'", "Lista de layouts do catálogo separado por vírgula.");
+        PHBDatabase::addConfig("ClasseComandoEventAlert", "EventAlertSocketCommand", "Classe do comando de event alert, usado para calcular a quantidade no painel.");
+        PHBDatabase::addConfig("DiscordWebHookHKLog", "", "Link do Discord Webhook do canal de logs do painel, deixe em branco para desativado.");
+        PHBDatabase::addConfig("DiscordWebHookNews", "", "Link do Discord Webhook do canal de notificação de novas notícias, deixe em branco para desativado.");
+        PHBDatabase::addConfig("Favicon", "https://painel.grafx.me/assets/images/favicon.png", "Link para o favicon do painel.");
+        PHBDatabase::addConfig("FTP_IP", "localhost", "IP do servidor FTP.");
+        PHBDatabase::addConfig("FTP_PASS", "123", "Senha do servidor FTP.");
+        PHBDatabase::addConfig("FTP_USER", "phb", "Usuário do servidor FTP.");
+        PHBDatabase::addConfig("GroupBadgeURL", "https://swf.grafx.me/habbo-imaging/badge/%imagerdata%", "Link para emblema do grupo, variável %imagerdata%.");
+        PHBDatabase::addConfig("HotelNewsUrl", "https://habbo.com.br/news/%id%", "Link da página de notícias do seu hotel, variável: %id%.");
+        PHBDatabase::addConfig("HotelRoomURL", "https://habbo.com.br/room/%id%", "Link de redirecionamento para quarto, variável: %id%.");
+        PHBDatabase::addConfig("LinkEmblema", "https://swf.grafx.me/c_images/album1584/%codigo%.gif", "Link de onde o painel puxará os emblemas, variável %codigo%.");
+        PHBDatabase::addConfig("LinkHotel", "https://habbo.com.br", "Link do seu hotel, com https://, exemplo: https://habbo.com.br.");
+        PHBDatabase::addConfig("LinkImagemHospedada", "https://localhost/images/%nome%", "URL da imagem que o painel hospeda.");
+        PHBDatabase::addConfig("MetodoTransferenciaArquivos", "muf", "Método que o painel irá usar para mover os arquivos de emblemas, mobis e imagens. ftp ou muf (move_uploaded_files).");
+        PHBDatabase::addConfig("NomeCurrency.-1", "Créditos", "Nome da Moeda.");
+        PHBDatabase::addConfig("NomeCurrency.0", "Duckets", "Nome da Moeda.");
+        PHBDatabase::addConfig("NomeCurrency.103", "GOTW", "Nome da Moeda.");
+        PHBDatabase::addConfig("NomeCurrency.5", "Diamantes", "Nome da Moeda.");
+        PHBDatabase::addConfig("NomeHotel", "Habbo", "Nome do seu hotel, exemplo: Habbo.");
+        PHBDatabase::addConfig("PasswordHash", "phphash", "Método de hash da senha para o login do painel, md5 ou phphash.");
+        PHBDatabase::addConfig("PathIconesCatalogo", "https://swf.habbografx.me/c_images/catalogue/icon_%id%.png", "Link para icone do catalogo, variável %id%.");
+        PHBDatabase::addConfig("PathIconesMobis", "https://swf.habbografx.me/dcr/hof_furni/%classname%_icon.png", "Link para o caminho dos ícones das mobílias, variável %classname%.");
+        PHBDatabase::addConfig("RanksVIP", "1,2,3,4", "Ranks que poderão ser dados ao adicionar um usuário vip, separados por vírgula.");
+        PHBDatabase::addConfig("SeasonalID", "103", "ID do seasonal usado em seu hotel.");
+        PHBDatabase::addConfig("SwfFurnidataUrl", "https://swf.grafx.me/gamedata/furnidata_grafx.xml", "Link da furnidata.xml de seu hotel, ela é usada na função add mobis.");
+        PHBDatabase::addConfig("SWFGamedataFurnidataPath", "C:\inetpub\wwwroot\\teste\gamedata\\furnidata.xml", "Caminho da furnidata.xml, ela é usada na função add mobis.");
+        PHBDatabase::addConfig("SWFMobisIconPath", "C:\inetpub\wwwroot\\teste\hof_furni\icons\\", "Local onde o painel colocará ícone de mobis baixados. COM SLASH /");
+        PHBDatabase::addConfig("SWFMobisPath", "C:\inetpub\wwwroot\\teste\hof_furni\\", "Local onde o painel colocará mobis baixados.  COM SLASH /");
+        PHBDatabase::addConfig("TemaHK", "dark", "Tema do painel, escolha entre light e dark.");
+        PHBDatabase::addConfig("WebsiteKeywords", "habbo painel, habbo admin panel, phb hk, phb plugin", "Keywords para o head da página.");
+        PHBDatabase::addConfig("IdiomaHK", "pt", "Nome do arquivo de linguagem sem .php");
+        PHBDatabase::addConfig("TipoLogin", "email", "Login por email ou usuario.");
+        PHBDatabase::addConfig("FileManagerRootPath", "C:\inetpub\wwwroot\\", "The root folder to edit files in fileManager, set blank to desactive.");
     }
 
     private static function addPermissao($nome, $padrao)

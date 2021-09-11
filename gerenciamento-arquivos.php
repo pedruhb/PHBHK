@@ -10,6 +10,7 @@ if (!PHBPermissoes::Check("gerenciamento_arquivos")) {
 }
 
 $_SESSION['gerenciamento_arquivos'] = PHBPermissoes::Check("gerenciamento_arquivos");
+$_SESSION['filemanager_path'] = $config['FileManagerRootPath'];
 
 ?>
 <!DOCTYPE html>

@@ -110,13 +110,13 @@ function access($attr, $path, $data, $volume, $isDir, $relpath)
 
 // Documentation for connector options:
 // https://github.com/Studio-42/elFinder/wiki/Connector-configuration-options
-session_start();
+
 $opts = array(
 	// 'debug' => true,
 	'roots' => array(
 		array(
 			'driver'        => 'LocalFileSystem',
-			'path'          => "C:\inetpub\wwwroot\/",
+			'path'          => $_SESSION['filemanager_path'],
 			'timeout'       => 10,
 			'owner'         => true,
 			'tmbPath'       => '',

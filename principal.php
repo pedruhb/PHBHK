@@ -375,7 +375,7 @@ if (!isset($_SESSION['id_painel'])) {
 	<script src="/assets/js/circle-progress.min.js"></script>
 	<script src="/assets/js/chart-circle.js"></script>
 	<!-- Internal Dashboard js-->
-	<script src="/assets/js/index.js"></script>
+	<script src="/assets/js/index-<?= $config['IdiomaHK'];?>.js"></script>
 </body>
 
 </html>

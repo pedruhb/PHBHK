@@ -1,40 +1,40 @@
- $(function(){
-   
+$(function () {
+
 
 
 	fetch("/system/api/phbplugin_peak_json.php")
-    .then(function(response){
-        return response.json();
-    })
-    .then(function(data){
-		var jsonfile = data;
-		var labels = jsonfile.phbplugin_peak.map(function(e) {
-	var date = new Date(e.timestamp * 1000);
-   return date;
-});
-var onlines = jsonfile.phbplugin_peak.map(function(e) {
-   return e.onlines;
-});;
-var quartos = jsonfile.phbplugin_peak.map(function(e) {
-   return e.quartos;
-});;
+		.then(function (response) {
+			return response.json();
+		})
+		.then(function (data) {
+			var jsonfile = data;
+			var labels = jsonfile.phbplugin_peak.map(function (e) {
+				var date = new Date(e.timestamp * 1000);
+				return date;
+			});
+			var onlines = jsonfile.phbplugin_peak.map(function (e) {
+				return e.onlines;
+			});;
+			var quartos = jsonfile.phbplugin_peak.map(function (e) {
+				return e.quartos;
+			});;
 
-   /*LIne-Chart */
-   var ctx = document.getElementById("chartLine").getContext('2d');
-   var myChart = new Chart(ctx, {
+			/*LIne-Chart */
+			var ctx = document.getElementById("chartLine").getContext('2d');
+			var myChart = new Chart(ctx, {
 
-	   data: {
-		   labels: labels,
-		   datasets: [{
-			   label: 'Usuários Onlines',
-			   data: onlines,
-			   borderWidth: 3,
-			   backgroundColor: 'transparent',
-			   borderColor: '#6259ca',
-			   pointBackgroundColor: '#ffffff',
-			   pointRadius: 0,
-			   type: 'line',
-		   }/*,
+				data: {
+					labels: labels,
+					datasets: [{
+						label: 'Online Users',
+						data: onlines,
+						borderWidth: 3,
+						backgroundColor: 'transparent',
+						borderColor: '#6259ca',
+						pointBackgroundColor: '#ffffff',
+						pointRadius: 0,
+						type: 'line',
+					}/*,
 		   {
 			   
 			   label: 'Quartos Carregados',
@@ -48,123 +48,123 @@ var quartos = jsonfile.phbplugin_peak.map(function(e) {
 			   borderDash: [7,3],
 
 		   }*/]
-	   },
-	   options: {
-		   responsive: true,
-		   maintainAspectRatio: false,
-		   tooltips: {
-			   enabled: true,
-		   },
-		   tooltips: {
-			   mode: 'index',
-			   intersect: false,
-		   },
-		   hover: {
-			   mode: 'nearest',
-			   intersect: true
-		   },
-		   scales: {
-			   xAxes: [{
-				   ticks: {
-					   fontColor: "#c8ccdb",
-				   },
-				   barPercentage: 0.7,
-				   display: false,
-				   gridLines: {
-					   color:'rgba(119, 119, 142, 0.2)',
-					   zeroLineColor: 'rgba(119, 119, 142, 0.2)',
-				   }
-			   }],
-			   yAxes: [{
-				   ticks: {
-					   fontColor: "#77778e",
-				   },
-				   display: true,
-				   gridLines: {
-					   color:'rgba(119, 119, 142, 0.2)',
-					   zeroLineColor: 'rgba(119, 119, 142, 0.2)',
-				   },
-				   scaleLabel: {
-					   display: true,
-					   labelString: 'Thousands',
-					   fontColor: 'transparent'
-				   }
-			   }]
-		   },
-		   legend: {
-			   display: true,
-			   width:30,
-			   height:30,
-			   borderRadius:50,
-			   labels: {
-				   fontColor: "#77778e"
-			   },
-		   },
-	   }
-   });
-	
-    });
+				},
+				options: {
+					responsive: true,
+					maintainAspectRatio: false,
+					tooltips: {
+						enabled: true,
+					},
+					tooltips: {
+						mode: 'index',
+						intersect: false,
+					},
+					hover: {
+						mode: 'nearest',
+						intersect: true
+					},
+					scales: {
+						xAxes: [{
+							ticks: {
+								fontColor: "#c8ccdb",
+							},
+							barPercentage: 0.7,
+							display: false,
+							gridLines: {
+								color: 'rgba(119, 119, 142, 0.2)',
+								zeroLineColor: 'rgba(119, 119, 142, 0.2)',
+							}
+						}],
+						yAxes: [{
+							ticks: {
+								fontColor: "#77778e",
+							},
+							display: true,
+							gridLines: {
+								color: 'rgba(119, 119, 142, 0.2)',
+								zeroLineColor: 'rgba(119, 119, 142, 0.2)',
+							},
+							scaleLabel: {
+								display: true,
+								labelString: 'Thousands',
+								fontColor: 'transparent'
+							}
+						}]
+					},
+					legend: {
+						display: true,
+						width: 30,
+						height: 30,
+						borderRadius: 50,
+						labels: {
+							fontColor: "#77778e"
+						},
+					},
+				}
+			});
+
+		});
 
 
 
 	/* Peity charts */
- 
+
 	$('.peity-donut').peity('donut');
 
 	/*--- Apex (#spark1) ---*/
 	var spark1 = {
-    chart: {
-		id: 'spark1',
-		group: 'sparks',
-		type: 'line',
-		height: 38,
-		sparkline: {
-		  enabled: true
-		},
-		dropShadow: {
-		  enabled: true,
-		  top: 1,
-		  left: 1,
-		  blur: 1,
-		  opacity: 0.1,
-		}
-	  },
-	  series: [{
-		data: [25, 66, 41, 59, 25, 44, 12, 36, 9, 21]
-	  }],
-	  stroke: {
-		curve: 'smooth'
-	  },
-	  markers: {
-		size: 0
-	  },
-	  grid: {
-		padding: {
-		  top: 10,
-		  bottom: 10,
-		  left: 50
-		}
-	  },
-	  colors: ['#0a9ae1'],
-	   stroke: {
-		  width: 2
-		},
-	  tooltip: {
-		x: {
-		  show: false,
-		  width: 1,
-		},
-		y: {
-		  title: {
-			formatter: function formatter(val) {
-			  return '';
+		chart: {
+			id: 'spark1',
+			group: 'sparks',
+			type: 'line',
+			height: 38,
+			sparkline: {
+				enabled: true
+			},
+			dropShadow: {
+				enabled: true,
+				top: 1,
+				left: 1,
+				blur: 1,
+				opacity: 0.1,
 			}
-		  }
+		},
+		series: [{
+			data: [25, 66, 41, 59, 25, 44, 12, 36, 9, 21]
+		}],
+		stroke: {
+			curve: 'smooth'
+		},
+		markers: {
+			size: 0
+		},
+		grid: {
+			padding: {
+				top: 10,
+				bottom: 10,
+				left: 50
+			}
+		},
+		colors: ['#0a9ae1'],
+		stroke: {
+			width: 2
+		},
+		tooltip: {
+			x: {
+				show: false,
+				width: 1,
+			},
+			y: {
+				title: {
+					formatter: function formatter(val) {
+						return '';
+					}
+				}
+			}
 		}
-	  }
 	}
 	/*--- Apex (#spark1) closed ---*/
-	
+
 });
 
 
@@ -173,7 +173,7 @@ var quartos = jsonfile.phbplugin_peak.map(function(e) {
 
 /*Bar-Chart */
 
-Chart.elements.Rectangle.prototype.draw = function() {
+Chart.elements.Rectangle.prototype.draw = function () {
 	var ctx = this._chart.ctx;
 	var vm = this._view;
 	var left, right, top, bottom, signX, signY, borderSkipped, radius;
@@ -187,7 +187,7 @@ Chart.elements.Rectangle.prototype.draw = function() {
 		top = vm.y;
 		bottom = vm.base;
 		signX = 1;
-		signY = bottom > top? 1: -1;
+		signY = bottom > top ? 1 : -1;
 		borderSkipped = vm.borderSkipped || 'bottom';
 	} else {
 		// horizontal bar
@@ -195,7 +195,7 @@ Chart.elements.Rectangle.prototype.draw = function() {
 		right = vm.x;
 		top = vm.y - vm.height / 1;
 		bottom = vm.y + vm.height / 1;
-		signX = right > left? 1: -1;
+		signX = right > left ? 1 : -1;
 		signY = 1;
 		borderSkipped = vm.borderSkipped || 'left';
 	}
@@ -231,8 +231,8 @@ Chart.elements.Rectangle.prototype.draw = function() {
 
 	for (var i = 1; i < 2; i++) {
 		corner = cornerAt(i);
-		nextCornerId = i+1;
-		if(nextCornerId == 2){
+		nextCornerId = i + 1;
+		if (nextCornerId == 2) {
 			nextCornerId = 0
 		}
 
@@ -246,10 +246,10 @@ Chart.elements.Rectangle.prototype.draw = function() {
 		var radius = cornerRadius;
 
 		// Fix radius being too large
-		if(radius > height/2){
-			radius = height/2;
-		}if(radius > width/2){
-			radius = width/2;
+		if (radius > height / 2) {
+			radius = height / 2;
+		} if (radius > width / 2) {
+			radius = width / 2;
 		}
 
 		ctx.moveTo(x + radius, y);
@@ -275,54 +275,54 @@ var ctx = document.getElementById('bar-chart').getContext('2d');
 var myChart = new Chart(ctx, {
 	type: 'bar',
 	data: {
-	   labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
-	   datasets: [{
+		labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+		datasets: [{
 			label: 'Total Project',
 			backgroundColor: "#6259ca",
 			borderColor: "#6259ca ",
-			data: [89, 59, 76, 56, 58,73, 59, 87, 45, 54,59, 76, 56,],
+			data: [89, 59, 76, 56, 58, 73, 59, 87, 45, 54, 59, 76, 56,],
 		}, {
 			label: 'On Going',
-			 backgroundColor: "rgba(204, 204, 204,0.2)",
+			backgroundColor: "rgba(204, 204, 204,0.2)",
 			borderColor: "rgba(204, 204, 204,0.2)",
-			data: [66, 59, 76, 56, 58,65, 59, 85, 23, 32,59, 76, 56,],
+			data: [66, 59, 76, 56, 58, 65, 59, 85, 23, 32, 59, 76, 56,],
 		}
 		],
 	},
 	options: {
 		tooltips: {
-		  displayColors: true,
+			displayColors: true,
 		},
-		barValueSpacing : 3,        // doesn't work; find another way
-		barDatasetSpacing : 3,
+		barValueSpacing: 3,        // doesn't work; find another way
+		barDatasetSpacing: 3,
 		scales: {
-		  xAxes: [{
+			xAxes: [{
 				barThickness: 3,
 				categoryPercentage: 4,
 				barPercentage: 4,
 				stacked: true,
-				 display: false,
+				display: false,
 				gridLines: {
 					display: false,
 				}
 			}],
-		  yAxes: [{
+			yAxes: [{
 				stacked: true,
 				ticks: {
 					beginAtZero: false,
 				},
 				display: false,
-				  gridLines: {
-                    display: false,
-                },
-					type: 'linear',
+				gridLines: {
 					display: false,
-				}]
-			},
-			responsive: true,
-			maintainAspectRatio: false,
-			legend: { position: 'bottom',display: false, },
-		}
+				},
+				type: 'linear',
+				display: false,
+			}]
+		},
+		responsive: true,
+		maintainAspectRatio: false,
+		legend: { position: 'bottom', display: false, },
+	}
 });
 
 

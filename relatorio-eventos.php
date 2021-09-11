@@ -141,7 +141,7 @@ if (!PHBPermissoes::Check("relatorio_eventos")) {
 	<script src="/assets/plugins/raphael/raphael.min.js"></script>
 	<script src="/assets/plugins/morris.js/morris.min.js"></script>
 	<!-- Internal Data Table js -->
-	<script src="/assets/plugins/datatable/jquery.dataTables.min.js"></script>
+	<script src="/assets/plugins/datatable/jquery.dataTables.min-<?= $config['IdiomaHK'];?>.js"></script>
 	<script src="/assets/plugins/datatable/dataTables.bootstrap4.min.js"></script>
 	<script src="/assets/plugins/datatable/dataTables.responsive.min.js"></script>
 	<script src="/assets/plugins/datatable/fileexport/dataTables.buttons.min.js"></script>
@@ -152,7 +152,7 @@ if (!PHBPermissoes::Check("relatorio_eventos")) {
 	<script src="/assets/plugins/datatable/fileexport/buttons.html5.min.js"></script>
 	<script src="/assets/plugins/datatable/fileexport/buttons.print.min.js"></script>
 	<script src="/assets/plugins/datatable/fileexport/buttons.colVis.min.js"></script>
-	<script src="/assets/js/table-data.js"></script>
+	<script src="/assets/js/table-data-<?= $config['IdiomaHK'];?>.js"></script>
 </body>
 
 </html>

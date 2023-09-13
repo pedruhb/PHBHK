@@ -108,7 +108,7 @@ if (!PHBPermissoes::Check("logs_trocas")) {
 															else
 																echo $itemname['item_name'] . " (" . $items1['item_id'] . ")<br>";
 														} else {
-															$getReedemItemName = $db->prepare("SELECT items_base.item_name, items_base.id FROM phbplugin_redeem_logs,items_base WHERE phbplugin_redeem_logs.item_id = 155666 AND phbplugin_redeem_logs.base_item_id = items_base.id;");
+															$getReedemItemName = $db->prepare("SELECT items_base.item_name, items_base.id FROM phbplugin_redeem_logs,items_base WHERE phbplugin_redeem_logs.item_id = :id AND phbplugin_redeem_logs.base_item_id = items_base.id;");
 															$getReedemItemName->bindValue(":id", $items1['item_id']);
 															$getReedemItemName->execute();
 															if ($getReedemItemName->rowCount() == 0)

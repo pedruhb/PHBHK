@@ -12,7 +12,7 @@ try {
 }
 
 /// Obtém json dos dados
-$getJson = $db->prepare("SELECT JSON_OBJECT('phbplugin_peak', JSON_ARRAYAGG(JSON_OBJECT('timestamp', timestamp, 'onlines', onlines) ORDER BY timestamp DESC LIMIT 500)) AS json from graficos_phbplugin;");
+$getJson = $db->prepare("SELECT JSON_OBJECT('phbplugin_peak', JSON_ARRAYAGG(JSON_OBJECT('timestamp', timestamp, 'onlines', ons) ORDER BY timestamp DESC LIMIT 500)) AS json from phb_online_peak;");
 if($getJson->execute()){
     die($getJson->fetch()['json']);
 } else {

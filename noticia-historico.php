@@ -98,7 +98,7 @@ if (!PHBPermissoes::Check("noticia_historico")) {
 											</thead>
 											<tbody>
 												<?php
-												$noticias = $db->prepare("SELECT website_articles.*, users.username FROM website_articles, users WHERE users.id = website_articles.user_id ORDER BY website_articles.id DESC");
+												$noticias = $db->prepare("SELECT website_articles.*, users.username FROM website_articles, users WHERE users.id = website_articles.user_id AND deleted_at IS null ORDER BY website_articles.id DESC");
 												$noticias->execute();
 												while ($noticia = $noticias->fetch()) {
 												?>

@@ -16,13 +16,19 @@ if (!PHBPermissoes::Check("noticia_escrever")) {
 <head>
 	<meta charset="utf-8">
 	<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
-	<title><?= $config['NomeHotel']; ?> - <?= $lingua['noticia-escrever-titulo']; ?></title>
+	<title>
+		<?= $config['NomeHotel']; ?> -
+		<?= $lingua['noticia-escrever-titulo']; ?>
+	</title>
 	<meta name="author" content="PHB">
 	<meta name="keywords" content="<?= $config['WebsiteKeywords']; ?> ">
 	<!-- Favicon -->
 	<link rel="icon" href="<?= $config['Favicon']; ?>" type="image/x-icon" />
 	<!-- Title -->
-	<title><?= $config['NomeHotel']; ?> - <?= $lingua['noticia-escrever-titulo']; ?></title>
+	<title>
+		<?= $config['NomeHotel']; ?> -
+		<?= $lingua['noticia-escrever-titulo']; ?>
+	</title>
 	<!-- Bootstrap css-->
 	<link href="/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 	<!-- Icons css-->
@@ -74,34 +80,35 @@ if (!PHBPermissoes::Check("noticia_escrever")) {
 							<div class="card custom-card">
 								<div class="card-body">
 									<div>
-										<h6 class="main-content-label mb-1"><?= $lingua['noticia-escrever-texto1']; ?></h6>
-										<p class="text-muted card-sub-title"><?= $lingua['noticia-escrever-texto2']; ?></p>
+										<h6 class="main-content-label mb-1">
+											<?= $lingua['noticia-escrever-texto1']; ?>
+										</h6>
+										<p class="text-muted card-sub-title">
+											<?= $lingua['noticia-escrever-texto2']; ?>
+										</p>
 									</div>
 									<?php
 									if (isset($_POST['postar-noticia']) && PHBPermissoes::Check("noticia_escrever")) {
 
-										if (isset($_POST['titulo']) && isset($_POST['subtitulo']) && isset($_POST['link_imagem']) && isset($_POST['conteudo']) && isset($_POST['tipo']) && $_POST['titulo'] != "" && $_POST['subtitulo'] != "" && $_POST['link_imagem'] != "" && $_POST['conteudo'] != "" && $_POST['tipo'] != "") {
+										if (isset($_POST['titulo']) && isset($_POST['subtitulo']) && isset($_POST['link_imagem']) && isset($_POST['conteudo']) && $_POST['titulo'] != "" && $_POST['subtitulo'] != "" && $_POST['link_imagem'] != "" && $_POST['conteudo'] != "") {
 
-											$postarNoticia = $db->prepare("INSERT INTO `phb_hk_news` (`title`, `image`, `shortstory`, `longstory`, `author`, `date`, `tipo`) VALUES (:titulo, :imagem, :subtitulo, :noticia, :autor, :data, :tipo);");
-											$postarNoticia->bindValue(':titulo', $_POST['titulo']);
-											$postarNoticia->bindValue(':subtitulo', $_POST['subtitulo']);
-											$postarNoticia->bindValue(':imagem', $_POST['link_imagem']);
-											$postarNoticia->bindValue(':noticia', $_POST['conteudo']);
-											$postarNoticia->bindValue(':autor', $_SESSION['id_painel']);
-											$postarNoticia->bindValue(':tipo', $_POST['tipo']);
-											$postarNoticia->bindValue(':data', time());
+											$slug = slugify($_POST["titulo"]);
+
+											$postarNoticia = $db->prepare("INSERT INTO website_articles (slug, title, short_story, full_story, user_id, image, created_at) VALUES (:slug, :title, :short_story, :full_story, :user_id, :image, :created_at)");
+											$postarNoticia->bindValue(":slug", $slug);
+											$postarNoticia->bindValue(":title", $_POST["titulo"]);
+											$postarNoticia->bindValue(":short_story", $_POST["subtitulo"]);
+											$postarNoticia->bindValue(":full_story", $_POST["conteudo"]);
+											$postarNoticia->bindValue(":user_id", $_SESSION["id_painel"]);
+											$postarNoticia->bindValue(":image", $_POST["link_imagem"]);
+											$postarNoticia->bindValue(":created_at", date("Y-m-d H:i:s"));
 											$postarNoticia->execute();
 											$idNoticia = $db->lastInsertId();
 
-											if ($_POST['tipo'] == "promocao") {
-												$inicio_timestamp = date_format(date_create_from_format('d/m/Y H:i:s', $_POST['inicio_promocao']), 'U');
-												$fim_timestamp = date_format(date_create_from_format('d/m/Y H:i:s', $_POST['fim_promocao']), 'U');
-												$postarPromocao = $db->prepare("INSERT INTO `phb_hk_promocoes` (`news_id`, `timestamp_inicio`, `timestamp_fim`) VALUES (:new_id, :inicio, :fim);");
-												$postarPromocao->bindValue(':new_id', $idNoticia);
-												$postarPromocao->bindValue(':inicio', $inicio_timestamp);
-												$postarPromocao->bindValue(':fim', $fim_timestamp);
-												$postarPromocao->execute();
-											}
+											$updateSlug = $db->prepare("UPDATE website_articles SET slug = :slug WHERE id = :id");
+											$updateSlug->bindValue(":slug", $idNoticia . "-" . $slug);
+											$updateSlug->bindValue(":id", $idNoticia);
+											$updateSlug->execute();
 
 											PHBLogger::AddLog($lingua['noticia-log'] . "\"" . $_POST['titulo'] . "\" (" . $idNoticia . ").");
 											PHBLogger::NotificarNoticia($idNoticia);
@@ -123,51 +130,65 @@ if (!PHBPermissoes::Check("noticia_escrever")) {
 
 											<div class="col-md-6">
 												<div class="form-group">
-													<p class="mg-b-10"><?= $lingua['noticia-titulo']; ?></p>
-													<input type="text" class="form-control" name="titulo" placeholder="<?= $lingua['noticia-titulo-placeholder']; ?>">
+													<p class="mg-b-10">
+														<?= $lingua['noticia-titulo']; ?>
+													</p>
+													<input type="text" class="form-control" name="titulo"
+														placeholder="<?= $lingua['noticia-titulo-placeholder']; ?>">
 												</div>
 											</div>
 											<div class="col-md-6">
 												<div class="form-group">
-													<p class="mg-b-10"><?= $lingua['noticia-subtitulo']; ?></p>
-													<input type="text" class="form-control" name="subtitulo" placeholder="<?= $lingua['noticia-subtitulo-placeholder']; ?>">
+													<p class="mg-b-10">
+														<?= $lingua['noticia-subtitulo']; ?>
+													</p>
+													<input type="text" class="form-control" name="subtitulo"
+														placeholder="<?= $lingua['noticia-subtitulo-placeholder']; ?>">
 												</div>
 											</div>
 											<div class="col-md-6">
 												<div class="form-group">
-													<p class="mg-b-10"><?= $lingua['noticia-link-imagem']; ?></p>
-													<input type="text" class="form-control" name="link_imagem" placeholder="<?= $lingua['noticia-link-imagem-placeholder']; ?>">
-												</div>
-											</div>
-											<div class="col-md-6">
-												<div class="form-group">
-													<p class="mg-b-10"><?= $lingua['noticia-tipo']; ?></p>
-													<select class="form-control" name="tipo" id="tipo">
-														<option value="noticia"><?= $lingua['noticia-tipo-noticia']; ?></option>
-														<option value="promocao"><?= $lingua['noticia-tipo-promocao']; ?></option>
-													</select>
+													<p class="mg-b-10">
+														<?= $lingua['noticia-link-imagem']; ?>
+													</p>
+													<input type="text" class="form-control" name="link_imagem"
+														placeholder="<?= $lingua['noticia-link-imagem-placeholder']; ?>">
 												</div>
 											</div>
 											<div class="col-md-6" id="iniciopromocao" style="display:none">
 												<div class="form-group">
-													<p class="mg-b-10"><?= $lingua['noticia-promocao-inicio']; ?></p>
-													<input type="text" class="form-control" name="inicio_promocao" placeholder="<?= $lingua['noticia-promocao-inicio-placeholder']; ?>" id="datetimepicker">
+													<p class="mg-b-10">
+														<?= $lingua['noticia-promocao-inicio']; ?>
+													</p>
+													<input type="text" class="form-control" name="inicio_promocao"
+														placeholder="<?= $lingua['noticia-promocao-inicio-placeholder']; ?>"
+														id="datetimepicker">
 												</div>
 											</div>
 											<div class="col-md-6" id="fimpromocao" style="display:none">
 												<div class="form-group">
-													<p class="mg-b-10"><?= $lingua['noticia-promocao-fim']; ?></p>
-													<input type="text" class="form-control" name="fim_promocao" placeholder="<?= $lingua['noticia-promocao-fim-placeholder']; ?>" id="datetimepicker2">
+													<p class="mg-b-10">
+														<?= $lingua['noticia-promocao-fim']; ?>
+													</p>
+													<input type="text" class="form-control" name="fim_promocao"
+														placeholder="<?= $lingua['noticia-promocao-fim-placeholder']; ?>"
+														id="datetimepicker2">
 												</div>
 											</div>
 											<div class="col-md-12 ">
 												<div class="form-group mb-0">
-													<p class="mg-b-10"><?= $lingua['noticia-conteudo']; ?></p>
-													<textarea class="form-control" name="conteudo" rows="4" id="ckeditor"></textarea>
+													<p class="mg-b-10">
+														<?= $lingua['noticia-conteudo']; ?>
+													</p>
+													<textarea class="form-control" name="conteudo" rows="4"
+														id="ckeditor"></textarea>
 												</div>
 											</div>
 										</div>
-										<button type="submit" class="btn ripple btn-primary" name="postar-noticia" style="float: right;margin-top: 15px;"><?= $lingua['noticia-postar']; ?></button>
+										<button type="submit" class="btn ripple btn-primary" name="postar-noticia"
+											style="float: right;margin-top: 15px;">
+											<?= $lingua['noticia-postar']; ?>
+										</button>
 									</form>
 								</div>
 							</div>
@@ -181,7 +202,7 @@ if (!PHBPermissoes::Check("noticia_escrever")) {
 		<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/system/includes/footer.php'; ?>
 	</div>
 	<script type="text/javascript">
-		document.getElementById('tipo').addEventListener("change", function() {
+		document.getElementById('tipo').addEventListener("change", function () {
 			var opcao = document.getElementById('tipo');
 			if (opcao.value == "noticia") {
 				document.getElementById('iniciopromocao').style.display = 'none';
@@ -229,7 +250,7 @@ if (!PHBPermissoes::Check("noticia_escrever")) {
 	<script>
 		CKEDITOR.replace('ckeditor');
 		CKEDITOR.config.skin = "<?= $skin_ck; ?>";
-		$(function() {
+		$(function () {
 			$('#datetimepicker').datetimepicker({
 				format: 'dd/mm/yyyy hh:ii:ss',
 				autoclose: true

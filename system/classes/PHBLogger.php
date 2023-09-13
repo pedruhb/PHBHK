@@ -36,18 +36,18 @@ class PHBLogger
         global $lingua;
 
         if ($config['DiscordWebHookNews'] != "") {
-            $getNoticia = $db->prepare("SELECT phb_hk_news.title, phb_hk_news.image, users.username FROM phb_hk_news,users WHERE phb_hk_news.id = :id AND users.id = phb_hk_news.author;");
+            $getNoticia = $db->prepare("SELECT website_articles.title, website_articles.image, website_articles.slug, users.username FROM website_articles, users WHERE users.id = website_articles.user_id AND website_articles.id = :id");
             $getNoticia->bindParam(':id', $idnoticia);
             $getNoticia->execute();
             $noticia = $getNoticia->fetch();
             $titulo = $noticia["title"];
             $dataPacket = array(
-                'content' => str_replace("%link%", $lingua['discord-webhook-news-content'], str_replace("%id%", $idnoticia, $config['HotelNewsUrl'])),
+                'content' => str_replace("%slug%", $lingua['discord-webhook-news-content'], str_replace("%slug%", $noticia["title"], $config['HotelNewsUrl'])),
                 'username' => $config['NomeHotel'],
                 'embeds' => array(
                     array(
                         'title' => $lingua['discord-webhook-postadapor'] . " " . $noticia['username'],
-                        'url' => str_replace("%id%", $idnoticia, $config['HotelNewsUrl']),
+                        'url' => str_replace("%slug%", $noticia["title"], $config['HotelNewsUrl']),
                         'timestamp' => date(DateTime::ISO8601),
                         'description' => '',
                         'color' => '5653183',

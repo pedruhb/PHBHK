@@ -1,6 +1,9 @@
 # PHBHK
 Arcturus Morningstar HouseKeeping
 
+# ALERT
+For new version of arcuturus, download from dev branch.
+
 # Configurações recomendadas
 IIS 10, PHP 7.4 e MariaDB 10.5+
 

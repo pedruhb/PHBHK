@@ -4,9 +4,13 @@ BETA Dev Release
 
 # TODO
 1 - Fix existing functions... (in progress...)
+
 2 - Rename files to english...
+
 3 - Refactor everything to use ajax post instead php post...
+
 4 - Refactor a lot of variables names and dumb code...
+
 5 - Add some new functions
 
 # System Requirements

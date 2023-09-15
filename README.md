@@ -9,8 +9,8 @@ BETA Dev Release
 4 - Refactor a lot of variables names and dumb code...
 5 - Add some new functions
 
-# Configurações recomendadas
-IIS 10, PHP 7.4 e MariaDB 10.5+
+# System Requirements
+IIS 10, PHP 7.4+ and MariaDB 10.5+
 
 # Screenshots
 

@@ -80,15 +80,15 @@ if (!PHBPermissoes::Check("relatorio_onlines")) {
 											<tbody>
 												<?php
 
-												$obtemRelatorio = $db->prepare("SELECT *, DATE_FORMAT(FROM_UNIXTIME(`timestamp`), '%Y-%m-%d') AS data FROM graficos_phbplugin order by data desc;");
+												$obtemRelatorio = $db->prepare("SELECT *, DATE_FORMAT(FROM_UNIXTIME(`timestamp`), '%Y-%m-%d') AS data FROM phb_online_peak order by data desc;");
 												$obtemRelatorio->execute();
 												while ($fetch = $obtemRelatorio->fetch()) {
 
 													if (!isset($RelatorioPHB[$fetch['data']]))
-														$RelatorioPHB[$fetch['data']] = $fetch['onlines'];
+														$RelatorioPHB[$fetch['data']] = $fetch['ons'];
 
-													if ($fetch['onlines'] > $RelatorioPHB[$fetch['data']])
-														$RelatorioPHB[$fetch['data']] = $fetch['onlines'];
+													if ($fetch['ons'] > $RelatorioPHB[$fetch['data']])
+														$RelatorioPHB[$fetch['data']] = $fetch['ons'];
 												}
 
 												foreach ($RelatorioPHB as $field => $value) {

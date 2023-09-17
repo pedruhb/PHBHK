@@ -2,8 +2,19 @@
 Arcturus Morningstar HouseKeeping
 BETA Dev Release
 
-# Configurações recomendadas
-IIS 10, PHP 7.4 e MariaDB 10.5+
+# TODO
+1 - Fix existing functions... (in progress...)
+
+2 - Rename files to english...
+
+3 - Refactor everything to use ajax post instead php post...
+
+4 - Refactor a lot of variables names and dumb code...
+
+5 - Add some new functions
+
+# System Requirements
+IIS 10, PHP 7.4+ and MariaDB 10.5+
 
 # Screenshots
 

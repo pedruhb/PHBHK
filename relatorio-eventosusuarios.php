@@ -16,13 +16,17 @@ if (!PHBPermissoes::Check("relatorio_eventos")) {
 <head>
 	<meta charset="utf-8">
 	<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
-	<title><?= $config['NomeHotel']; ?> - Relatório de eventos</title>
+	<title>
+		<?= $config['NomeHotel']; ?> - Relatório de eventos
+	</title>
 	<meta name="author" content="PHB">
 	<meta name="keywords" content="<?= $config['WebsiteKeywords']; ?> ">
 	<!-- Favicon -->
 	<link rel="icon" href="<?= $config['Favicon']; ?>" type="image/x-icon" />
 	<!-- Title -->
-	<title><?= $config['NomeHotel']; ?> - Relatório de eventos</title>
+	<title>
+		<?= $config['NomeHotel']; ?> - Relatório de eventos
+	</title>
 	<!-- Bootstrap css-->
 	<link href="/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 	<!-- Icons css-->
@@ -66,16 +70,27 @@ if (!PHBPermissoes::Check("relatorio_eventos")) {
 							<div class="card custom-card overflow-hidden">
 								<div class="card-body">
 									<div>
-										<h6 class="main-content-label mb-1"><?= $lingua['relatorio-eventosusuarios-texto1']; ?></h6>
-										<p class="text-muted card-sub-title"><?= $lingua['relatorio-eventosusuarios-texto2']; ?></p>
+										<h6 class="main-content-label mb-1">
+											<?= $lingua['relatorio-eventosusuarios-texto1']; ?>
+										</h6>
+										<p class="text-muted card-sub-title">
+											<?= $lingua['relatorio-eventosusuarios-texto2']; ?>
+										</p>
 									</div>
 									<div class="table-responsive">
-										<table id="exportexample" class="table table-bordered border-t0 key-buttons text-nowrap w-100">
+										<table id="exportexample"
+											class="table table-bordered border-t0 key-buttons text-nowrap w-100">
 											<thead>
 												<tr>
-													<th class="wd-25p"><?= $lingua['relatorio-eventosusuarios-data']; ?></th>
-													<th class="wd-25p"><?= $lingua['relatorio-eventosusuarios-usuario']; ?></th>
-													<th class="wd-25p"><?= $lingua['relatorio-eventosusuarios-eventos']; ?></th>
+													<th class="wd-25p">
+														<?= $lingua['relatorio-eventosusuarios-data']; ?>
+													</th>
+													<th class="wd-25p">
+														<?= $lingua['relatorio-eventosusuarios-usuario']; ?>
+													</th>
+													<th class="wd-25p">
+														<?= $lingua['relatorio-eventosusuarios-eventos']; ?>
+													</th>
 												</tr>
 											</thead>
 											<tbody>
@@ -92,14 +107,22 @@ if (!PHBPermissoes::Check("relatorio_eventos")) {
 														$RelatorioPHB[$fetch['username'] . ";" . $fetch['data']]++;
 												}
 
-												foreach ($RelatorioPHB as $field => $value) {
-												?>
-													<tr>
-														<td class="text-primary"><?= explode(";", $field)[1]; ?></td>
-														<td class="text-primary"><?= explode(";", $field)[0]; ?></td>
-														<td class="text-primary"><?= $value; ?></td>
-													</tr>
-												<?php } ?>
+												if ($obtemRelatorio->rowCount() >= 1) {
+													foreach ($RelatorioPHB as $field => $value) {
+														?>
+														<tr>
+															<td class="text-primary">
+																<?= explode(";", $field)[1]; ?>
+															</td>
+															<td class="text-primary">
+																<?= explode(";", $field)[0]; ?>
+															</td>
+															<td class="text-primary">
+																<?= $value; ?>
+															</td>
+														</tr>
+													<?php }
+												} ?>
 											</tbody>
 										</table>
 									</div>
@@ -143,7 +166,7 @@ if (!PHBPermissoes::Check("relatorio_eventos")) {
 	<script src="/assets/plugins/raphael/raphael.min.js"></script>
 	<script src="/assets/plugins/morris.js/morris.min.js"></script>
 	<!-- Internal Data Table js -->
-	<script src="/assets/plugins/datatable/jquery.dataTables.min-<?= $config['IdiomaHK'];?>.js"></script>
+	<script src="/assets/plugins/datatable/jquery.dataTables.min-<?= $config['IdiomaHK']; ?>.js"></script>
 	<script src="/assets/plugins/datatable/dataTables.bootstrap4.min.js"></script>
 	<script src="/assets/plugins/datatable/dataTables.responsive.min.js"></script>
 	<script src="/assets/plugins/datatable/fileexport/dataTables.buttons.min.js"></script>
@@ -154,7 +177,7 @@ if (!PHBPermissoes::Check("relatorio_eventos")) {
 	<script src="/assets/plugins/datatable/fileexport/buttons.html5.min.js"></script>
 	<script src="/assets/plugins/datatable/fileexport/buttons.print.min.js"></script>
 	<script src="/assets/plugins/datatable/fileexport/buttons.colVis.min.js"></script>
-	<script src="/assets/js/table-data-<?= $config['IdiomaHK'];?>.js"></script>
+	<script src="/assets/js/table-data-<?= $config['IdiomaHK']; ?>.js"></script>
 </body>
 
 </html>

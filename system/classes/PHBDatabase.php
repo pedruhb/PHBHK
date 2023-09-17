@@ -7,112 +7,112 @@ class PHBDatabase
     public static function CheckDB()
     {
 
-        //// Cria tabelas
-        PHBDatabase::criarTabela("CREATE TABLE IF NOT EXISTS `phb_hk_permissoes` (`id` INT(11) NULL DEFAULT NULL, `login` ENUM('0','1') NULL DEFAULT '1' COLLATE 'latin1_swedish_ci') COLLATE='latin1_swedish_ci' ENGINE=InnoDB;"); // Permissões
-        PHBDatabase::criarTabela("CREATE TABLE IF NOT EXISTS `phb_hk_settings` (`chave` VARCHAR(50) NOT NULL DEFAULT 'Habbo' COLLATE 'latin1_swedish_ci',`valor` VARCHAR(1000) NULL DEFAULT 'Habbo' COLLATE 'latin1_swedish_ci',`descricao` VARCHAR(500) NULL DEFAULT 'Habbo' COLLATE 'latin1_swedish_ci',UNIQUE INDEX `chave` (`chave`) USING BTREE)COLLATE='latin1_swedish_ci'ENGINE=InnoDB;"); // Configuraçoes
-        PHBDatabase::criarTabela("CREATE TABLE IF NOT EXISTS `phb_hk_logs` (`id` INT(11) NOT NULL AUTO_INCREMENT,`usuario` INT(11) NULL DEFAULT NULL,`log` VARCHAR(200) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',`data` INT(100) NULL DEFAULT NULL,PRIMARY KEY (`id`) USING BTREE) COLLATE='latin1_swedish_ci' ENGINE=InnoDB ROW_FORMAT=COMPACT AUTO_INCREMENT=1;"); // Logs
-        PHBDatabase::criarTabela("CREATE TABLE IF NOT EXISTS `phb_hk_news` (`id` INT(11) NOT NULL AUTO_INCREMENT,`title` VARCHAR(100) NOT NULL COLLATE 'latin1_swedish_ci',`image` VARCHAR(100) NOT NULL DEFAULT '0' COLLATE 'latin1_swedish_ci',`shortstory` TEXT(65535) NOT NULL COLLATE 'latin1_swedish_ci',`longstory` TEXT(65535) NOT NULL COLLATE 'latin1_swedish_ci',`author` VARCHAR(100) NOT NULL DEFAULT 'Tom' COLLATE 'latin1_swedish_ci',`date` INT(11) NOT NULL DEFAULT '0',`curtidas` VARCHAR(100) NULL DEFAULT '0' COLLATE 'latin1_swedish_ci',`visitas` INT(11) NULL DEFAULT '0',`tipo` ENUM('noticia','promocao') NULL DEFAULT 'noticia' COLLATE 'latin1_swedish_ci',`apagada` ENUM('0','1') NULL DEFAULT '0' COLLATE 'latin1_swedish_ci',PRIMARY KEY (`id`) USING BTREE) COLLATE='latin1_swedish_ci' ENGINE=InnoDB ROW_FORMAT=COMPACT;"); // Noticias
-        PHBDatabase::criarTabela("CREATE TABLE IF NOT EXISTS `phb_hk_emblemas` (`id` INT(11) NOT NULL AUTO_INCREMENT,`user_id` INT(11) NOT NULL,`codigo` VARCHAR(50) NOT NULL COLLATE 'utf8_general_ci',`nome` VARCHAR(50) NOT NULL COLLATE 'utf8_general_ci',`descricao` VARCHAR(120) NULL DEFAULT NULL COLLATE 'utf8_unicode_ci',PRIMARY KEY (`id`) USING BTREE,UNIQUE INDEX `codigo` (`codigo`) USING BTREE) COLLATE='utf8_bin' ENGINE=InnoDB ROW_FORMAT=COMPACT;"); // Emblemas
-        PHBDatabase::criarTabela("CREATE TABLE IF NOT EXISTS `phb_hk_vips` (`id` INT(11) NOT NULL AUTO_INCREMENT,`user_id` INT(11) NULL DEFAULT NULL,`user_rank_antigo` INT(11) NULL DEFAULT NULL,`expira_time` INT(11) NULL DEFAULT NULL,`adicionado_time` INT(11) NULL DEFAULT NULL,`emblema` VARCHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',`observacoes` VARCHAR(500) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',`desativar_automaticamente` ENUM('0','1') NULL DEFAULT '1' COLLATE 'latin1_swedish_ci',PRIMARY KEY (`id`) USING BTREE,UNIQUE INDEX `user_id` (`user_id`) USING BTREE) COLLATE='latin1_swedish_ci' ENGINE=InnoDB AUTO_INCREMENT=1;"); // VIP's
-        PHBDatabase::criarTabela("CREATE TABLE IF NOT EXISTS `phb_hk_vips_logs` (`id` INT(11) NOT NULL AUTO_INCREMENT,`staff_id` INT(11) NULL DEFAULT NULL,`user_id` INT(11) NULL DEFAULT NULL,`log` VARCHAR(1000) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',`time` INT(11) NULL DEFAULT NULL,PRIMARY KEY (`id`) USING BTREE) COLLATE='latin1_swedish_ci'ENGINE=InnoDB AUTO_INCREMENT=15;"); // VIP's Log's
-        PHBDatabase::criarTabela("CREATE TABLE IF NOT EXISTS `phb_hk_promocoes` (`news_id` INT(11) NULL DEFAULT NULL,`timestamp_inicio` INT(11) NULL DEFAULT NULL,`timestamp_fim` INT(11) NULL DEFAULT NULL,UNIQUE INDEX `news_id` (`news_id`) USING BTREE) COLLATE='latin1_swedish_ci' ENGINE=InnoDB;"); /// Promoções
+        //// Create system tables
+        PHBDatabase::createTable("CREATE TABLE IF NOT EXISTS `phb_hk_permissoes` (`id` INT(11) NULL DEFAULT NULL, `login` ENUM('0','1') NULL DEFAULT '1' COLLATE 'latin1_swedish_ci') COLLATE='latin1_swedish_ci' ENGINE=InnoDB;"); // Permissões
+        PHBDatabase::createTable("CREATE TABLE IF NOT EXISTS `phb_hk_settings` (`chave` VARCHAR(50) NOT NULL DEFAULT 'Habbo' COLLATE 'latin1_swedish_ci',`valor` VARCHAR(1000) NULL DEFAULT 'Habbo' COLLATE 'latin1_swedish_ci',`descricao` VARCHAR(500) NULL DEFAULT 'Habbo' COLLATE 'latin1_swedish_ci',UNIQUE INDEX `chave` (`chave`) USING BTREE)COLLATE='latin1_swedish_ci'ENGINE=InnoDB;"); // Configuraçoes
+        PHBDatabase::createTable("CREATE TABLE IF NOT EXISTS `phb_hk_logs` (`id` INT(11) NOT NULL AUTO_INCREMENT,`usuario` INT(11) NULL DEFAULT NULL,`log` VARCHAR(200) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',`data` INT(100) NULL DEFAULT NULL,PRIMARY KEY (`id`) USING BTREE) COLLATE='latin1_swedish_ci' ENGINE=InnoDB ROW_FORMAT=COMPACT AUTO_INCREMENT=1;"); // Logs
+        PHBDatabase::createTable("CREATE TABLE IF NOT EXISTS `phb_hk_news` (`id` INT(11) NOT NULL AUTO_INCREMENT,`title` VARCHAR(100) NOT NULL COLLATE 'latin1_swedish_ci',`image` VARCHAR(100) NOT NULL DEFAULT '0' COLLATE 'latin1_swedish_ci',`shortstory` TEXT(65535) NOT NULL COLLATE 'latin1_swedish_ci',`longstory` TEXT(65535) NOT NULL COLLATE 'latin1_swedish_ci',`author` VARCHAR(100) NOT NULL DEFAULT 'Tom' COLLATE 'latin1_swedish_ci',`date` INT(11) NOT NULL DEFAULT '0',`curtidas` VARCHAR(100) NULL DEFAULT '0' COLLATE 'latin1_swedish_ci',`visitas` INT(11) NULL DEFAULT '0',`tipo` ENUM('noticia','promocao') NULL DEFAULT 'noticia' COLLATE 'latin1_swedish_ci',`apagada` ENUM('0','1') NULL DEFAULT '0' COLLATE 'latin1_swedish_ci',PRIMARY KEY (`id`) USING BTREE) COLLATE='latin1_swedish_ci' ENGINE=InnoDB ROW_FORMAT=COMPACT;"); // Noticias
+        PHBDatabase::createTable("CREATE TABLE IF NOT EXISTS `phb_hk_emblemas` (`id` INT(11) NOT NULL AUTO_INCREMENT,`user_id` INT(11) NOT NULL,`codigo` VARCHAR(50) NOT NULL COLLATE 'utf8_general_ci',`nome` VARCHAR(50) NOT NULL COLLATE 'utf8_general_ci',`descricao` VARCHAR(120) NULL DEFAULT NULL COLLATE 'utf8_unicode_ci',PRIMARY KEY (`id`) USING BTREE,UNIQUE INDEX `codigo` (`codigo`) USING BTREE) COLLATE='utf8_bin' ENGINE=InnoDB ROW_FORMAT=COMPACT;"); // Emblemas
+        PHBDatabase::createTable("CREATE TABLE IF NOT EXISTS `phb_hk_vips` (`id` INT(11) NOT NULL AUTO_INCREMENT,`user_id` INT(11) NULL DEFAULT NULL,`user_rank_antigo` INT(11) NULL DEFAULT NULL,`expira_time` INT(11) NULL DEFAULT NULL,`adicionado_time` INT(11) NULL DEFAULT NULL,`emblema` VARCHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',`observacoes` VARCHAR(500) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',`desativar_automaticamente` ENUM('0','1') NULL DEFAULT '1' COLLATE 'latin1_swedish_ci',PRIMARY KEY (`id`) USING BTREE,UNIQUE INDEX `user_id` (`user_id`) USING BTREE) COLLATE='latin1_swedish_ci' ENGINE=InnoDB AUTO_INCREMENT=1;"); // VIP's
+        PHBDatabase::createTable("CREATE TABLE IF NOT EXISTS `phb_hk_vips_logs` (`id` INT(11) NOT NULL AUTO_INCREMENT,`staff_id` INT(11) NULL DEFAULT NULL,`user_id` INT(11) NULL DEFAULT NULL,`log` VARCHAR(1000) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',`time` INT(11) NULL DEFAULT NULL,PRIMARY KEY (`id`) USING BTREE) COLLATE='latin1_swedish_ci'ENGINE=InnoDB AUTO_INCREMENT=15;"); // VIP's Log's
+        PHBDatabase::createTable("CREATE TABLE IF NOT EXISTS `phb_hk_promocoes` (`news_id` INT(11) NULL DEFAULT NULL,`timestamp_inicio` INT(11) NULL DEFAULT NULL,`timestamp_fim` INT(11) NULL DEFAULT NULL,UNIQUE INDEX `news_id` (`news_id`) USING BTREE) COLLATE='latin1_swedish_ci' ENGINE=InnoDB;"); /// Promoções
 
-        /* Insere dados de permissões */
+        /* Insert data in permissions */
 
         /// Notícias
-        PHBDatabase::addPermissao("noticia_escrever", 0);
-        PHBDatabase::addPermissao("noticia_historico", 0);
-        PHBDatabase::addPermissao("noticia_apagar", 0);
-        PHBDatabase::addPermissao("noticia_editar", 0);
+        PHBDatabase::addPermission("noticia_escrever", 0);
+        PHBDatabase::addPermission("noticia_historico", 0);
+        PHBDatabase::addPermission("noticia_apagar", 0);
+        PHBDatabase::addPermission("noticia_editar", 0);
 
         /// Log's
-        PHBDatabase::addPermissao("logs_conversas", 0);
-        PHBDatabase::addPermissao("logs_console", 0);
-        PHBDatabase::addPermissao("logs_login", 0);
-        PHBDatabase::addPermissao("logs_comprasdequarto", 0);
-        PHBDatabase::addPermissao("logs_pay", 0);
-        PHBDatabase::addPermissao("logs_staffs", 0);
-        PHBDatabase::addPermissao("logs_trocas", 0);
-        PHBDatabase::addPermissao("logs_raros", 0);
-        PHBDatabase::addPermissao("logs_hk", 0);
-        PHBDatabase::addPermissao("logs_marketplace", 0);
-        PHBDatabase::addPermissao("logs_escolhermobis", 0);
-        PHBDatabase::addPermissao("logs_trocadenome", 0);
-        PHBDatabase::addPermissao("logs_eventos", 0);
-        PHBDatabase::addPermissao("logs_redeem", 1);
+        PHBDatabase::addPermission("logs_conversas", 0);
+        PHBDatabase::addPermission("logs_console", 0);
+        PHBDatabase::addPermission("logs_login", 0);
+        PHBDatabase::addPermission("logs_comprasdequarto", 0);
+        PHBDatabase::addPermission("logs_pay", 0);
+        PHBDatabase::addPermission("logs_staffs", 0);
+        PHBDatabase::addPermission("logs_trocas", 0);
+        PHBDatabase::addPermission("logs_raros", 0);
+        PHBDatabase::addPermission("logs_hk", 0);
+        PHBDatabase::addPermission("logs_marketplace", 0);
+        PHBDatabase::addPermission("logs_escolhermobis", 0);
+        PHBDatabase::addPermission("logs_trocadenome", 0);
+        PHBDatabase::addPermission("logs_eventos", 0);
+        PHBDatabase::addPermission("logs_redeem", 1);
 
-        /// Gerenciamento
-        PHBDatabase::addPermissao("gerenciamento_catalogo_paginas", 0);
-        PHBDatabase::addPermissao("gerenciamento_catalogo_items", 0);
-        PHBDatabase::addPermissao("gerenciamento_catalogo_paginas_apagar", 0);
-        PHBDatabase::addPermissao("gerenciamento_hospedarimagem", 0);
-        PHBDatabase::addPermissao("gerenciamento_catalogo_paginas_editar", 0);
-        PHBDatabase::addPermissao("gerenciamento_catalogo_item_editar", 0);
-        PHBDatabase::addPermissao("gerenciamento_catalogo_item_apagar", 0);
-        PHBDatabase::addPermissao("gerenciamento_enviaralertastaff", 0);
-        PHBDatabase::addPermissao("gerenciamento_textos", 0);
-        PHBDatabase::addPermissao("gerenciamento_textos_editar", 0);
-        PHBDatabase::addPermissao("gerenciamento_addmobis", 0);
-        PHBDatabase::addPermissao("gerenciamento_emulador", 0);
-        PHBDatabase::addPermissao("gerenciamento_arquivos", 0);
-        PHBDatabase::addPermissao("gerenciamento_bancodedados", 0);
-        PHBDatabase::addPermissao("gerenciamento_permissoes", 0);
-        PHBDatabase::addPermissao("gerenciamento_permissoes_editar", 0);
-        PHBDatabase::addPermissao("gerenciamento_permissoespainel", 0);
-        PHBDatabase::addPermissao("gerenciamento_permissoespainel_editar", 0);
-        PHBDatabase::addPermissao("gerenciamento_configuracoespainel", 0);
-        PHBDatabase::addPermissao("gerenciamento_configuracoesemulador", 0);
+        /// Management
+        PHBDatabase::addPermission("gerenciamento_catalogo_paginas", 0);
+        PHBDatabase::addPermission("gerenciamento_catalogo_items", 0);
+        PHBDatabase::addPermission("gerenciamento_catalogo_paginas_apagar", 0);
+        PHBDatabase::addPermission("gerenciamento_hospedarimagem", 0);
+        PHBDatabase::addPermission("gerenciamento_catalogo_paginas_editar", 0);
+        PHBDatabase::addPermission("gerenciamento_catalogo_item_editar", 0);
+        PHBDatabase::addPermission("gerenciamento_catalogo_item_apagar", 0);
+        PHBDatabase::addPermission("gerenciamento_enviaralertastaff", 0);
+        PHBDatabase::addPermission("gerenciamento_textos", 0);
+        PHBDatabase::addPermission("gerenciamento_textos_editar", 0);
+        PHBDatabase::addPermission("gerenciamento_addmobis", 0);
+        PHBDatabase::addPermission("gerenciamento_emulador", 0);
+        PHBDatabase::addPermission("gerenciamento_arquivos", 0);
+        PHBDatabase::addPermission("gerenciamento_bancodedados", 0);
+        PHBDatabase::addPermission("gerenciamento_permissoes", 0);
+        PHBDatabase::addPermission("gerenciamento_permissoes_editar", 0);
+        PHBDatabase::addPermission("gerenciamento_permissoespainel", 0);
+        PHBDatabase::addPermission("gerenciamento_permissoespainel_editar", 0);
+        PHBDatabase::addPermission("gerenciamento_configuracoespainel", 0);
+        PHBDatabase::addPermission("gerenciamento_configuracoesemulador", 0);
 
         /// Emblema
-        PHBDatabase::addPermissao("emblema_hospedar", 0);
-        PHBDatabase::addPermissao("emblema_hospedados", 0);
-        PHBDatabase::addPermissao("emblema_editar", 0);
-        PHBDatabase::addPermissao("emblema_apagar", 0);
+        PHBDatabase::addPermission("emblema_hospedar", 0);
+        PHBDatabase::addPermission("emblema_hospedados", 0);
+        PHBDatabase::addPermission("emblema_editar", 0);
+        PHBDatabase::addPermission("emblema_apagar", 0);
 
         /// Filtro
-        PHBDatabase::addPermissao("mod_filtro", 0);
-        PHBDatabase::addPermissao("mod_filtro_adicionar", 0);
-        PHBDatabase::addPermissao("mod_filtro_apagar", 0);
-        PHBDatabase::addPermissao("mod_bans", 0);
-        PHBDatabase::addPermissao("mod_bans_apagar", 0);
-        PHBDatabase::addPermissao("mod_ip", 0);
-        PHBDatabase::addPermissao("mod_contasip", 0);
+        PHBDatabase::addPermission("mod_filtro", 0);
+        PHBDatabase::addPermission("mod_filtro_adicionar", 0);
+        PHBDatabase::addPermission("mod_filtro_apagar", 0);
+        PHBDatabase::addPermission("mod_bans", 0);
+        PHBDatabase::addPermission("mod_bans_apagar", 0);
+        PHBDatabase::addPermission("mod_ip", 0);
+        PHBDatabase::addPermission("mod_contasip", 0);
 
         /// Usuários
-        PHBDatabase::addPermissao("usuarios_buscar", 0);
-        PHBDatabase::addPermissao("usuarios_emblemas", 0);
-        PHBDatabase::addPermissao("usuarios_emblemas_apagar", 0);
-        PHBDatabase::addPermissao("usuarios_quartos", 0);
-        PHBDatabase::addPermissao("usuarios_editar", 0);
-        PHBDatabase::addPermissao("usuarios_informacoes", 0);
-        PHBDatabase::addPermissao("usuarios_editar_rank", 0);
-        PHBDatabase::addPermissao("usuarios_editar_creditos", 0);
-        PHBDatabase::addPermissao("usuarios_online", 0);
-        PHBDatabase::addPermissao("usuarios_staffs", 0);
-        PHBDatabase::addPermissao("usuarios_inventario", 0);
-        PHBDatabase::addPermissao("usuarios_items", 0);
-        PHBDatabase::addPermissao("usuarios_grupos", 0);
-        PHBDatabase::addPermissao("usuarios_ltds", 0);
-        PHBDatabase::addPermissao("usuarios_fakes", 0);
-        PHBDatabase::addPermissao("usuarios_darcreditos", 0);
+        PHBDatabase::addPermission("usuarios_buscar", 0);
+        PHBDatabase::addPermission("usuarios_emblemas", 0);
+        PHBDatabase::addPermission("usuarios_emblemas_apagar", 0);
+        PHBDatabase::addPermission("usuarios_quartos", 0);
+        PHBDatabase::addPermission("usuarios_editar", 0);
+        PHBDatabase::addPermission("usuarios_informacoes", 0);
+        PHBDatabase::addPermission("usuarios_editar_rank", 0);
+        PHBDatabase::addPermission("usuarios_editar_creditos", 0);
+        PHBDatabase::addPermission("usuarios_online", 0);
+        PHBDatabase::addPermission("usuarios_staffs", 0);
+        PHBDatabase::addPermission("usuarios_inventario", 0);
+        PHBDatabase::addPermission("usuarios_items", 0);
+        PHBDatabase::addPermission("usuarios_grupos", 0);
+        PHBDatabase::addPermission("usuarios_ltds", 0);
+        PHBDatabase::addPermission("usuarios_fakes", 0);
+        PHBDatabase::addPermission("usuarios_darcreditos", 0);
 
         /// Raros
-        PHBDatabase::addPermissao("raros_adicionar", 0);
-        PHBDatabase::addPermissao("raros_adicionados", 0);
-        PHBDatabase::addPermissao("raros_adicionados_apagar", 0);
-        PHBDatabase::addPermissao("raros_editar", 0);
-        PHBDatabase::addPermissao("raros_apagar", 0);
+        PHBDatabase::addPermission("raros_adicionar", 0);
+        PHBDatabase::addPermission("raros_adicionados", 0);
+        PHBDatabase::addPermission("raros_adicionados_apagar", 0);
+        PHBDatabase::addPermission("raros_editar", 0);
+        PHBDatabase::addPermission("raros_apagar", 0);
 
         /// Relatórios
-        PHBDatabase::addPermissao("relatorio_onlines", 0);
-        PHBDatabase::addPermissao("relatorio_eventos", 0);
+        PHBDatabase::addPermission("relatorio_onlines", 0);
+        PHBDatabase::addPermission("relatorio_eventos", 0);
 
         /// VIP's
-        PHBDatabase::addPermissao("vips_adicionar", 0);
-        PHBDatabase::addPermissao("vips_usuarios", 0);
-        PHBDatabase::addPermissao("vips_usuarios_editar", 0);
-        PHBDatabase::addPermissao("vips_logs", 0);
-        PHBDatabase::addPermissao("vips_usuarios_remover", 0);
+        PHBDatabase::addPermission("vips_adicionar", 0);
+        PHBDatabase::addPermission("vips_usuarios", 0);
+        PHBDatabase::addPermission("vips_usuarios_editar", 0);
+        PHBDatabase::addPermission("vips_logs", 0);
+        PHBDatabase::addPermission("vips_usuarios_remover", 0);
 
 
         /* Insere dados de configurações */
@@ -159,7 +159,7 @@ class PHBDatabase
         PHBDatabase::addConfig("FileManagerRootPath", "C:\inetpub\wwwroot\\", "The root folder to edit files in fileManager, set blank to desactive.");
     }
 
-    private static function addPermissao($nome, $padrao)
+    private static function addPermission($nome, $padrao)
     {
         global $db;
         $insere = $db->prepare("ALTER TABLE `phb_hk_permissoes` ADD COLUMN IF NOT EXISTS " . $nome . " ENUM('0','1') NULL DEFAULT '" . $padrao . "'");;
@@ -176,7 +176,7 @@ class PHBDatabase
         @$insere->execute();
     }
 
-    private static function criarTabela($sql)
+    private static function createTable($sql)
     {
         global $db;
         $insere = $db->prepare($sql);

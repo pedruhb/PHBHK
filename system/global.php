@@ -14,12 +14,24 @@ try {
     die("Erro ao obter uma conexão com o servidor MySQL<br>".$e);
 }
 
+/// Carrega todas as classes
+foreach (glob($_SERVER['DOCUMENT_ROOT']."/system/classes/*.php") as $arquivo) {
+    require_once $_SERVER['DOCUMENT_ROOT']."/system/classes/".basename($arquivo);
+}
+
+/// Database
+PHBDatabase::checkDB();
+
 /// Obtém configurações extras do banco de dados na variável config
 $getConfigs = $db->prepare("SELECT * FROM phb_hk_settings");
 $getConfigs->execute();
 while($dbConfig = $getConfigs->fetch()){
     $config[$dbConfig['chave']] = $dbConfig['valor'];
 }
+
+/// Carrega arquivo de linguagem
+if($config['IdiomaHK'] == null || $config['IdiomaHK'] == "") $config['IdiomaHK'] = "pt";
+require_once $_SERVER['DOCUMENT_ROOT'].'/system/linguas/'.$config['IdiomaHK'].'.php';
 
 /// Obtem dados do usuário na variável myUser
 if(isset($_SESSION['id_painel'])){
@@ -28,18 +40,6 @@ if(isset($_SESSION['id_painel'])){
     $getUser->execute();
     $myUser = $getUser->fetch();
 }
-
-/// Carrega arquivo de linguagem
-if($config['IdiomaHK'] == null || $config['IdiomaHK'] == "") $config['IdiomaHK'] = "pt";
-require_once $_SERVER['DOCUMENT_ROOT'].'/system/linguas/'.$config['IdiomaHK'].'.php';
-
-/// Carrega todas as classes
-foreach (glob($_SERVER['DOCUMENT_ROOT']."/system/classes/*.php") as $arquivo) {
-    require_once $_SERVER['DOCUMENT_ROOT']."/system/classes/".basename($arquivo);
-}
-
-/// Database
-PHBDatabase::checkDB();
 
 /// Verificação de VIP's vencidos
 PHBVIP::VerificarVipsVencidos();

@@ -62,7 +62,7 @@ if (!isset($_SESSION['id_painel'])) {
 		$maxEventosOntem = 0;
 
 		/// Obtém o máximo de onlines de hoje.
-		$obtemOnlinesHoje = $db->prepare("SELECT onlines FROM graficos_phbplugin WHERE TIMESTAMP >= :menor AND TIMESTAMP <= :maior ORDER BY onlines DESC LIMIT 1");
+		$obtemOnlinesHoje = $db->prepare("SELECT ons FROM phb_online_peak WHERE TIMESTAMP >= :menor AND TIMESTAMP <= :maior ORDER BY ons DESC LIMIT 1");
 		$obtemOnlinesHoje->bindParam(":maior", $maior_timestamp_hoje);
 		$obtemOnlinesHoje->bindParam(":menor", $menor_timestamp_hoje);
 		$obtemOnlinesHoje->execute();
@@ -72,7 +72,7 @@ if (!isset($_SESSION['id_painel'])) {
 			$maxOnlinesHoje = 0;
 
 		/// Obtém o máximo de onlines de ontem.
-		$obtemOnlinesOntem = $db->prepare("SELECT onlines FROM graficos_phbplugin WHERE TIMESTAMP >= :menor AND TIMESTAMP <= :maior ORDER BY onlines DESC LIMIT 1");
+		$obtemOnlinesOntem = $db->prepare("SELECT ons FROM phb_online_peak WHERE TIMESTAMP >= :menor AND TIMESTAMP <= :maior ORDER BY ons DESC LIMIT 1");
 		$obtemOnlinesOntem->bindParam(":maior", $maior_timestamp_ontem);
 		$obtemOnlinesOntem->bindParam(":menor", $menor_timestamp_ontem);
 		$obtemOnlinesOntem->execute();
@@ -86,14 +86,14 @@ if (!isset($_SESSION['id_painel'])) {
 		$obtemEventosOntem = $db->prepare("SELECT phbcommandlogs.timestamp FROM phbcommandlogs,commandlogs WHERE commandlogs.timestamp = phbcommandlogs.timestamp AND commandlogs.user_id = phbcommandlogs.user_id AND commandlogs.command = :command AND commandlogs.succes = 'yes' AND DATE_FORMAT(FROM_UNIXTIME(phbcommandlogs.timestamp), '%Y-%m-%d') = :data");
 		$obtemEventosOntem->bindValue(":data", date("Y-m-d", strtotime('- 1 day')));
 		$obtemEventosOntem->bindParam(":command", $config['ClasseComandoEventAlert']);
-		$obtemEventosOntem->execute();
+		//$obtemEventosOntem->execute();
 		$maxEventosOntem = $obtemEventosOntem->rowCount();
 
 		/// Obtém o máximo de eventos de hoje.
 		$obtemEventosHoje = $db->prepare("SELECT phbcommandlogs.timestamp FROM phbcommandlogs,commandlogs WHERE commandlogs.timestamp = phbcommandlogs.timestamp AND commandlogs.user_id = phbcommandlogs.user_id AND commandlogs.command = :command AND commandlogs.succes = 'yes' AND DATE_FORMAT(FROM_UNIXTIME(phbcommandlogs.timestamp), '%Y-%m-%d') = :data");
 		$obtemEventosHoje->bindValue(":data", date("Y-m-d"));
 		$obtemEventosHoje->bindParam(":command", $config['ClasseComandoEventAlert']);
-		$obtemEventosHoje->execute();
+		//$obtemEventosHoje->execute();
 		$maxEventosHoje = $obtemEventosHoje->rowCount();
 
 		?>

@@ -67,7 +67,7 @@ if (!isset($_SESSION['id_painel'])) {
 		$obtemOnlinesHoje->bindParam(":menor", $menor_timestamp_hoje);
 		$obtemOnlinesHoje->execute();
 		if ($fetch = $obtemOnlinesHoje->fetch())
-			$maxOnlinesHoje = $fetch['onlines'];
+			$maxOnlinesHoje = $fetch['ons'];
 		else
 			$maxOnlinesHoje = 0;
 
@@ -78,7 +78,7 @@ if (!isset($_SESSION['id_painel'])) {
 		$obtemOnlinesOntem->execute();
 
 		if ($fetch = $obtemOnlinesOntem->fetch())
-			$maxOnlinesOntem = $fetch['onlines'];
+			$maxOnlinesOntem = $fetch['ons'];
 		else
 			$maxOnlinesOntem = 0;
 

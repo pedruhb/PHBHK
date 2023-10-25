@@ -88,8 +88,8 @@ if (!PHBPermissoes::Check("emblema_editar") || !isset($_GET['codigo'])) {
 												$VerificaHospedados->execute();
 
 												if ($arquivo['tmp_name'] != null) {
-													unlink($config['CaminhoUploadEmblema'] . $codigo . '.gif');
-													if (!move_uploaded_file($arquivo['tmp_name'], $config['CaminhoUploadEmblema'] . $codigo . '.gif')) {
+													//unlink($config['CaminhoUploadEmblema'] . $codigo . '.gif');
+													if (!PHBTools::mover_arquivo_upado($arquivo['tmp_name'], $config['CaminhoUploadEmblema'] . $codigo . '.gif')) {
 														echo '<div class="alert alert-solid-danger" role="alert">
 														<button aria-label="Close" class="close" data-dismiss="alert" type="button">
 														<span aria-hidden="true">&times;</span></button>

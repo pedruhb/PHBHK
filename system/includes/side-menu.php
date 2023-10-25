@@ -1,4 +1,4 @@
-		<?php if (!defined("PHB_HK")) die("Arquivo bloqueado."); ?>
+<?php if (!defined("PHB_HK")) die("Arquivo bloqueado."); ?>
 		<!-- Sidemenu -->
 		<div class="main-sidebar main-sidebar-sticky side-menu">
 			<div class="sidemenu-logo">
@@ -46,11 +46,6 @@
 										<a class="nav-sub-link" href="/logs-console"><?= $lingua['menu-logs-conversasprivadas']; ?></a>
 									</li>
 								<?php } ?>
-								<?php if (PHBPermissoes::Check("logs_staffs")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/logs-staffs"><?= $lingua['menu-logs-comandosstaffs']; ?></a>
-									</li>
-								<?php } ?>
 								<?php if (PHBPermissoes::Check("logs_trocas")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/logs-trocas"><?= $lingua['menu-logs-trocas']; ?></a>
@@ -66,46 +61,21 @@
 										<a class="nav-sub-link" href="/logs-hk"><?= $lingua['menu-logs-paineldecontrole']; ?></a>
 									</li>
 								<?php } ?>
-								<?php if (PHBPermissoes::Check("logs_marketplace")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/logs-marketplace"><?= $lingua['menu-logs-feiralivre']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("logs_escolhermobis")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/logs-escolher"><?= $lingua['menu-logs-escolhermobis']; ?></a>
-									</li>
-								<?php } ?>
+
+
 								<?php if (PHBPermissoes::Check("logs_trocadenome")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/logs-trocasdenome"><?= $lingua['menu-logs-trocasdenome']; ?></a>
 									</li>
 								<?php } ?>
-								<?php if (PHBPermissoes::Check("logs_comprasdequarto")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/logs-comprasdequarto"><?= $lingua['menu-logs-comprasdequarto']; ?></a>
-									</li>
-								<?php } ?>
+
 								<?php if (PHBPermissoes::Check("logs_pay")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/logs-pay"><?= $lingua['menu-logs-pagamentos']; ?></a>
 									</li>
 								<?php } ?>
-								<?php if (PHBPermissoes::Check("logs_eventos")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/logs-eventos"><?= $lingua['menu-logs-eventosrealizados']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("logs_login")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/logs-login"><?= $lingua['menu-logs-login']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("logs_redeem")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/logs-redeem"><?= $lingua['menu-logs-redeem']; ?></a>
-									</li>
-								<?php } ?>
+				
+
 							</ul>
 						</li>
 					<?php } ?>
@@ -179,26 +149,8 @@
 						<li class="nav-item">
 							<a class="nav-link with-sub" href="#"><span class="shape1"></span><span class="shape2"></span><i class="fas fa-cogs sidemenu-icon"></i><span class="sidemenu-label"><?= $lingua['menu-gerenciamento']; ?></span><i class="angle fe fe-chevron-right"></i></a>
 							<ul class="nav-sub">
-								<?php if (PHBPermissoes::Check("gerenciamento_hospedarimagem")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/gerenciamento-hospedarimagem"><?= $lingua['menu-gerenciamento-hospedar-imagem']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("gerenciamento_arquivos")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/gerenciamento-arquivos"><?= $lingua['menu-gerenciamento-gerenciar-arquivos']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("gerenciamento_emulador")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/gerenciamento-emulador"><?= $lingua['menu-gerenciamento-gerenciar-emulador']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("gerenciamento_bancodedados")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/gerenciamento-bancodedados"><?= $lingua['menu-gerenciamento-gerenciar-bancodedados']; ?></a>
-									</li>
-								<?php } ?>
+							
+						
 								<?php if (PHBPermissoes::Check("gerenciamento_permissoes")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/gerenciamento-permissoes"><?= $lingua['menu-gerenciamento-gerenciar-permissoes']; ?></a>
@@ -219,16 +171,8 @@
 										<a class="nav-sub-link" href="/gerenciamento-catalogo-paginas"><?= $lingua['menu-gerenciamento-gerenciar-catalogo']; ?></a>
 									</li>
 								<?php } ?>
-								<?php if (PHBPermissoes::Check("gerenciamento_enviaralertastaff")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/gerenciamento-enviaralertastaff"><?= $lingua['menu-gerenciamento-alerta-staff']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("gerenciamento_addmobis")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/gerenciamento-addmobis"><?= $lingua['menu-gerenciamento-adicionar-mobis']; ?></a>
-									</li>
-								<?php } ?>
+							
+								
 								<?php if (PHBPermissoes::Check("gerenciamento_configuracoespainel")) { ?>
 									<li class="nav-sub-item">
 										<a class="nav-sub-link" href="/gerenciamento-configuracoespainel"><?= $lingua['menu-gerenciamento-config-painel']; ?></a>
@@ -259,50 +203,8 @@
 							</ul>
 						</li>
 					<?php } ?>
-					<?php if (PHBPermissoes::Categoria("relatorio")) { ?>
-						<li class="nav-item">
-							<a class="nav-link with-sub" href="#"><span class="shape1"></span><span class="shape2"></span><i class="fa fa-line-chart sidemenu-icon"></i><span class="sidemenu-label"><?= $lingua['menu-relatorio']; ?></span><i class="angle fe fe-chevron-right"></i></a>
-							<ul class="nav-sub">
-								<?php if (PHBPermissoes::Check("relatorio_onlines")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/relatorio-onlines"><?= $lingua['menu-relatorio-usuarios-online']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("relatorio_eventos")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/relatorio-eventos"><?= $lingua['menu-relatorio-eventos-realizados']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("relatorio_eventos")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/relatorio-eventosusuarios"><?= $lingua['menu-relatorio-eventos-realizados-usuario']; ?></a>
-									</li>
-								<?php } ?>
-							</ul>
-						</li>
-					<?php } ?>
-					<?php if (PHBPermissoes::Categoria("vips")) { ?>
-						<li class="nav-item">
-							<a class="nav-link with-sub" href="#"><span class="shape1"></span><span class="shape2"></span><i class="fa fa-star sidemenu-icon"></i><span class="sidemenu-label"><?= $lingua['menu-vips']; ?></span><i class="angle fe fe-chevron-right"></i></a>
-							<ul class="nav-sub">
-								<?php if (PHBPermissoes::Check("vips_adicionar")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/vips-adicionar"><?= $lingua['menu-vips-adicionar']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("vips_usuarios")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/vips-usuarios"><?= $lingua['menu-vips-usuarios']; ?></a>
-									</li>
-								<?php } ?>
-								<?php if (PHBPermissoes::Check("vips_logs")) { ?>
-									<li class="nav-sub-item">
-										<a class="nav-sub-link" href="/vips-logs"><?= $lingua['menu-vips-logs']; ?></a>
-									</li>
-								<?php } ?>
-							</ul>
-						</li>
-					<?php } ?>
+					
+					
 				</ul>
 			</div>
 		</div>

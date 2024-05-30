@@ -97,10 +97,10 @@ if (!PHBPermissoes::Check("gerenciamento_permissoes")) {
 														<td class="text-primary"><?= $permissao['respects']; ?></td>
 														<td class="text-primary"><?= $permissao['respectspet']; ?></td>
 														<td class="text-primary"><?= $permissao['room_effect']; ?></td>
-														<td class="text-primary"><?= $permissao['premiar_moedas']; ?></td>
-														<td class="text-primary"><?= $permissao['premiar_duckets']; ?></td>
-														<td class="text-primary"><?= $permissao['premiar_diamantes']; ?></td>
-														<td class="text-primary"><?= $permissao['premiar_gotw']; ?></td>
+														<td class="text-primary"><?= $permissao['cmd_reward_credits']; ?></td>
+														<td class="text-primary"><?= $permissao['cmd_reward_duckets']; ?></td>
+														<td class="text-primary"><?= $permissao['cmd_reward_diamonds']; ?></td>
+														<td class="text-primary"><?= $permissao['cmd_reward_gotw']; ?></td>
 														<?php if (PHBPermissoes::Check("gerenciamento_permissoes_editar")) { ?><td class="text-primary"><a href="/gerenciamento-editarpermissao/<?= $permissao['id']; ?>"><img draggable="false" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVQ4jcWTOw4DIQxEh2jPRG13PhU1vhEV4mbeCuQQVssmRVwivZnxh4CbIiKb31pr4Y4bcK3Vaq1mZpZztpXgT/CxI6aqKKW8Re9ir604i3QpJWwLxBgH6OFHCVJKEBF0mJmvBYjIROQyCTNDVddOfvo557EFX34jxwz7/rzjXB/H5J2969bh/A/GtIXeKzNvf5gh8A0MAGGO+gQGgBNnXrPwXhYvmQAAAABJRU5ErkJggg=="></a></td><?php } ?>
 													</tr>
 												<?php } ?>

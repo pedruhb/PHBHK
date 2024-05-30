@@ -15,7 +15,7 @@ function LoginError($mensagem)
     echo '<div class="alert alert-solid-danger mg-b-0" role="alert">
     <button aria-label="Close" class="close" data-dismiss="alert" type="button">
     <span aria-hidden="true">&times;</span></button>
-    <strong>'.$lingua['generico-erro'].'</strong> ' . $mensagem . '
+    <strong>' . $lingua['generico-erro'] . '</strong> ' . $mensagem . '
     </div>
     <br>';
 }
@@ -28,7 +28,7 @@ if (isset($_POST['login'])) {
             $continua = true;
         } else {
             $faltasegundos = $segundosblock - 600;
-            $mensagem_erro = str_replace("%segundos%",  str_replace("-", "", $faltasegundos), $lingua['index-erro-cooldown']);
+            $mensagem_erro = str_replace("%segundos%", str_replace("-", "", $faltasegundos), $lingua['index-erro-cooldown']);
             $continua = false;
         }
     } else {
@@ -147,7 +147,8 @@ if (isset($_POST['login'])) {
                                         <div class="clearfix"></div>
                                         <form method="post">
                                             <h5 class="text-left mb-2"><?= $lingua['index-texto1']; ?></h5>
-                                            <p class="mb-4 text-muted tx-13 ml-0 text-left"><?= $lingua['index-texto2']; ?></p>
+                                            <p class="mb-4 text-muted tx-13 ml-0 text-left">
+                                                <?= $lingua['index-texto2']; ?></p>
                                             <?php if (isset($mensagem_erro)) {
                                                 LoginError($mensagem_erro);
                                             } ?>
@@ -155,19 +156,28 @@ if (isset($_POST['login'])) {
                                             if ($config['TipoLogin'] == "email") { ?>
                                                 <div class="form-group text-left">
                                                     <label><?= $lingua['index-email']; ?></label>
-                                                    <input class="form-control" placeholder="<?= $lingua['index-email-placeholder']; ?>" name="email" type="mail">
+                                                    <input class="form-control"
+                                                           placeholder="<?= $lingua['index-email-placeholder']; ?>"
+                                                           name="email" type="mail"
+                                                           value="<?= isset($_POST["email"]) ? $_POST["email"] : "" ?>">
                                                 </div>
                                             <?php } else { ?>
                                                 <div class="form-group text-left">
                                                     <label><?= $lingua['index-usuario']; ?></label>
-                                                    <input class="form-control" placeholder="<?= $lingua['index-usuario-placeholder']; ?>" name="usuario" type="text">
+                                                    <input class="form-control"
+                                                           placeholder="<?= $lingua['index-usuario-placeholder']; ?>"
+                                                           name="usuario" type="text"
+                                                           value="<?= isset($_POST["usuario"]) ? $_POST["usuario"] : "" ?>">
                                                 </div>
                                             <?php } ?>
                                             <div class="form-group text-left">
                                                 <label><?= $lingua['index-senha']; ?></label>
-                                                <input class="form-control" placeholder="<?= $lingua['index-senha-placeholder']; ?>" name="senha" type="password">
+                                                <input class="form-control"
+                                                       placeholder="<?= $lingua['index-senha-placeholder']; ?>"
+                                                       name="senha" type="password">
                                             </div>
-                                            <button class="btn ripple btn-main-primary btn-block" name="login"><?= $lingua['index-botao-login']; ?></button>
+                                            <button class="btn ripple btn-main-primary btn-block"
+                                                    name="login"><?= $lingua['index-botao-login']; ?></button>
                                         </form>
                                     </div>
                                 </div>

@@ -203,8 +203,28 @@
 							</ul>
 						</li>
 					<?php } ?>
-					
-					
+					<?php if (PHBPermissoes::Categoria("vips")) { ?>
+						<li class="nav-item">
+							<a class="nav-link with-sub" href="#"><span class="shape1"></span><span class="shape2"></span><i class="fa fa-star sidemenu-icon"></i><span class="sidemenu-label"><?= $lingua['menu-vips']; ?></span><i class="angle fe fe-chevron-right"></i></a>
+							<ul class="nav-sub">
+								<?php if (PHBPermissoes::Check("vips_adicionar")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/vips-adicionar"><?= $lingua['menu-vips-adicionar']; ?></a>
+									</li>
+								<?php } ?>
+								<?php if (PHBPermissoes::Check("vips_usuarios")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/vips-usuarios"><?= $lingua['menu-vips-usuarios']; ?></a>
+									</li>
+								<?php } ?>
+								<?php if (PHBPermissoes::Check("vips_logs")) { ?>
+									<li class="nav-sub-item">
+										<a class="nav-sub-link" href="/vips-logs"><?= $lingua['menu-vips-logs']; ?></a>
+									</li>
+								<?php } ?>
+							</ul>
+						</li>
+					<?php } ?>
 				</ul>
 			</div>
 		</div>

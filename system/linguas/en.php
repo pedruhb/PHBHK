@@ -61,8 +61,8 @@ $lingua['menu-logs'] = "Log's";
 $lingua['menu-logs-conversasdequarto'] = "Room Conversations";
 $lingua['menu-logs-conversasprivadas'] = "Private Conversations";
 $lingua['menu-logs-comandosstaffs'] = "Staffs Commands";
-$lingua['menu-logs-trocas'] = "changes";
-$lingua['menu-logs-comprasderaros'] = "Rare Shopping";
+$lingua['menu-logs-trocas'] = "Trades";
+$lingua['menu-logs-comprasderaros'] = "LTD Buys";
 $lingua['menu-logs-paineldecontrole'] = "Control Panel";
 $lingua['menu-logs-feiralivre'] = "free fair";
 $lingua['menu-logs-escolhermobis'] = "Choose furniture";
@@ -328,9 +328,9 @@ $lingua['logs-staffs-parametros'] = "Parameters";
 $lingua['logs-staffs-data'] = "Date";
 
 // logs-trocas.php 
-$lingua['logs-trocas-titulo'] = "Exchange history";
-$lingua['logs-trocas-texto1'] = "Exchange history";
-$lingua['logs-trocas-texto2'] = "See here the last exchanges made at the hotel.";
+$lingua['logs-trocas-titulo'] = "Trades history";
+$lingua['logs-trocas-texto1'] = "Trades history";
+$lingua['logs-trocas-texto2'] = "See here the last trades made at the hotel.";
 $lingua['logs-trocas-id'] = "ID";
 $lingua['logs-trocas-usuario1'] = "User 1";
 $lingua['logs-trocas-usuario1-deu'] = "User 1 gave";

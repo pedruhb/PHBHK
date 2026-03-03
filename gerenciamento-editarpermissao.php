@@ -8,7 +8,7 @@ if (!PHBPermissoes::Check("gerenciamento_permissoes_editar")) {
 	header("Location: /index");
 	die();
 }
-if (!isset($_GET['id'])) {
+if (!isset($_GET['id']) || (int)$_GET['id'] < 1) {
 	header("Location: /index");
 	die();
 }
@@ -74,36 +74,50 @@ if (!isset($_GET['id'])) {
 										<p class="text-muted card-sub-title"><?= $lingua['gerenciamento-editarpermissao-texto2']; ?></p>
 									</div>
 									<form method="post">
+										<?= PHBCSRF::field(); ?>
 										<?php
-										$id = $_GET['id'];
-										if (isset($_POST['salvar']) && PHBPermissoes::Check("gerenciamento_permissoes_editar")) {
+										$id = (int)$_GET['id'];
+										if (isset($_POST['salvar']) && PHBPermissoes::Check("gerenciamento_permissoes_editar") && PHBCSRF::validate()) {
+											$colunasValidas = [];
+											$stmtCols = $db->prepare("SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = :db AND TABLE_NAME = 'permissions'");
+											$stmtCols->bindValue(':db', $database['db']);
+											$stmtCols->execute();
+											while ($col = $stmtCols->fetch()) $colunasValidas[] = $col['COLUMN_NAME'];
 											$count = 0;
 											$sql = "UPDATE permissions SET ";
 											foreach ($_POST as $field => $value) {
-												if ($field == "salvar")
+												if ($field == "salvar" || $field == "csrf_token" || !in_array($field, $colunasValidas, true))
 													continue;
 
 												if ($count != 0) $sql .= ",";
-
-												$sql .= "`" . $field . "`='" . $value . "'";
+												$sql .= "`" . $field . "` = :val_" . $count;
 												$count++;
 											}
-											$sql .= " WHERE id = '" . $id . "'";
-
-											try {
-												$update = $db->prepare($sql);
-												$update->execute();
-											} catch (PDOException $ee) {
-												echo '<div class="alert alert-solid-danger" role="alert">
-												<button aria-label="Close" class="close" data-dismiss="alert" type="button">
-												<span aria-hidden="true">&times;</span></button>
-												<strong>' . $lingua['generico-erro'] . '</strong> ' . $lingua['gerenciamento-editarpermissao-errosql'] . ' (' . $e . ').</div>';
+											if ($count > 0) {
+												$sql .= " WHERE id = :id";
+												try {
+													$update = $db->prepare($sql);
+													$bindCount = 0;
+													foreach ($_POST as $field => $value) {
+														if ($field == "salvar" || $field == "csrf_token" || !in_array($field, $colunasValidas, true))
+															continue;
+														$update->bindValue(":val_" . $bindCount, $value);
+														$bindCount++;
+													}
+													$update->bindValue(":id", $id);
+													$update->execute();
+													PHBLogger::AddLog($lingua['gerenciamento-editarpermissao-log'] . ' ' . $id . '.');
+													echo '<div class="alert alert-solid-success" role="alert">
+													<button aria-label="Close" class="close" data-dismiss="alert" type="button">
+													<span aria-hidden="true">&times;</span></button>
+													<strong>' . $lingua['generico-sucesso'] . '</strong> ' . $lingua['gerenciamento-editarpermissao-sucesso'] . '</div>';
+												} catch (PDOException $ee) {
+													echo '<div class="alert alert-solid-danger" role="alert">
+													<button aria-label="Close" class="close" data-dismiss="alert" type="button">
+													<span aria-hidden="true">&times;</span></button>
+													<strong>' . $lingua['generico-erro'] . '</strong> ' . $lingua['gerenciamento-editarpermissao-errosql'] . '</div>';
+												}
 											}
-											PHBLogger::AddLog($lingua['gerenciamento-editarpermissao-log'] . ' ' . $id . '.');
-											echo '<div class="alert alert-solid-success" role="alert">
-												<button aria-label="Close" class="close" data-dismiss="alert" type="button">
-												<span aria-hidden="true">&times;</span></button>
-												<strong>' . $lingua['generico-sucesso'] . '</strong> ' . $lingua['gerenciamento-editarpermissao-sucesso'] . '</div>';
 										}
 										?>
 										<div class="row row-sm">
@@ -117,8 +131,8 @@ if (!isset($_GET['id'])) {
 												$selectRanks->execute();
 												return $selectRanks->fetch()[0];
 											}
-											$selectRanks = $db->prepare("SELECT * FROM `information_schema`.`COLUMNS` WHERE TABLE_SCHEMA='" . $database['db'] . "' AND TABLE_NAME='permissions' ORDER BY ORDINAL_POSITION;");
-											$selectRanks->bindParam(':id', $id);
+											$selectRanks = $db->prepare("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = :db AND TABLE_NAME = 'permissions' ORDER BY ORDINAL_POSITION");
+											$selectRanks->bindValue(':db', $database['db']);
 											$selectRanks->execute();
 											while ($rank = $selectRanks->fetch()) {
 												echo '<div class="col-md-3">

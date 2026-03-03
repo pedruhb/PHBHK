@@ -71,7 +71,7 @@ if (!PHBPermissoes::Check("vips_adicionar")) {
 									</div>
 									<?php
 
-									if (isset($_POST['add-vip']) && PHBPermissoes::Check("vips_adicionar") && isset($_POST['expira']) && $_POST['expira'] != "") {
+									if (isset($_POST['add-vip']) && PHBPermissoes::Check("vips_adicionar") && PHBCSRF::validate() && isset($_POST['expira']) && $_POST['expira'] != "") {
 
 										$expira = date_format(date_create_from_format('d/m/Y H:i:s', $_POST['expira']), 'U');
 
@@ -134,6 +134,7 @@ if (!PHBPermissoes::Check("vips_adicionar")) {
 									}
 									?>
 									<form method="post">
+										<?= PHBCSRF::field(); ?>
 										<div class="row row-sm">
 
 											<div class="col-md-6">

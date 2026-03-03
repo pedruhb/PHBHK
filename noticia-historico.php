@@ -71,7 +71,7 @@ if (!PHBPermissoes::Check("noticia_historico")) {
 									</div>
 									<div class="table-responsive">
 										<?php
-										if (isset($_POST['id_noticia']) && PHBPermissoes::Check("noticia_apagar")) {
+										if (isset($_POST['id_noticia']) && PHBPermissoes::Check("noticia_apagar") && PHBCSRF::validate()) {
 											$id = $_POST['id_noticia'];
 											$noticias = $db->prepare("UPDATE phb_hk_news SET apagada = '1' WHERE id = :id ");
 											$noticias->bindParam(':id', $id);
@@ -111,7 +111,7 @@ if (!PHBPermissoes::Check("noticia_historico")) {
 														<td class="text-primary"><?= date("d/m/y H:i", $noticia['date']); ?></td>
 														<?php if (PHBPermissoes::Check("noticia_editar")) { ?><td class="text-primary"><b><a href="/noticia-editar/<?= $noticia['id']; ?>"><img draggable="false" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVQ4jcWTOw4DIQxEh2jPRG13PhU1vhEV4mbeCuQQVssmRVwivZnxh4CbIiKb31pr4Y4bcK3Vaq1mZpZztpXgT/CxI6aqKKW8Re9ir604i3QpJWwLxBgH6OFHCVJKEBF0mJmvBYjIROQyCTNDVddOfvo557EFX34jxwz7/rzjXB/H5J2969bh/A/GtIXeKzNvf5gh8A0MAGGO+gQGgBNnXrPwXhYvmQAAAABJRU5ErkJggg=="></a></b></td><?php } ?>
 														<?php if (PHBPermissoes::Check("noticia_apagar")) { ?><td class="text-primary">
-																<form method="post"><input type="hidden" name="id_noticia" value="<?= $noticia['id']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('Tem certeza que deseja excluir essa notícia?')"></form>
+																<form method="post"><?= PHBCSRF::field(); ?><input type="hidden" name="id_noticia" value="<?= (int)$noticia['id']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('Tem certeza que deseja excluir essa notícia?')"></form>
 															</td>
 														<?php } ?>
 													</tr>

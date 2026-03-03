@@ -75,7 +75,7 @@ if (!isset($_GET['user_id'])) {
 									</div>
 									<div class="table-responsive">
 										<?php
-										if (isset($_POST['codigo_emblema']) && PHBPermissoes::Check("usuarios_emblemas_apagar")) {
+										if (isset($_POST['codigo_emblema']) && PHBPermissoes::Check("usuarios_emblemas_apagar") && PHBCSRF::validate()) {
 
 											$apagaEmblema = $db->prepare("DELETE FROM users_badges WHERE badge_code = :codigo AND user_id = :userid LIMIT 1");
 											$apagaEmblema->bindValue(':codigo', $_POST['codigo_emblema']);
@@ -121,7 +121,7 @@ if (!isset($_GET['user_id'])) {
 														<td class="text-primary"><?= $TextosEmblemas['nome']; ?></td>
 														<td class="text-primary"><?= $TextosEmblemas['descricao']; ?></td>
 														<?php if (PHBPermissoes::Check("usuarios_emblemas_apagar")) { ?><td class="text-primary">
-																<form method="post"><input type="hidden" name="codigo_emblema" value="<?= $emblemas['badge_code']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('<?= $lingua['generico-excluir-confirmacao'];?>')"></form>
+																<form method="post"><?= PHBCSRF::field(); ?><input type="hidden" name="codigo_emblema" value="<?= htmlspecialchars($emblemas['badge_code']); ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('<?= $lingua['generico-excluir-confirmacao'];?>')"></form>
 															</td>
 														<?php } ?>
 													</tr>

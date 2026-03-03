@@ -193,7 +193,7 @@ if (!isset($_SESSION['id_painel'])) {
 															$porcentagem .= "%</b>";
 														} else {
 															$porcentagem = $lingua['principal-eventos-aumento'] . " <b class=\"text-success\">";
-															if($maxOnlinesOntem>0)
+															if($maxEventosOntem>0)
 															$time = @floor((($maxEventosHoje * 100) / $maxEventosOntem) - 100);
 															else $time = 0;
 															if ($time > 0)
@@ -254,7 +254,7 @@ if (!isset($_SESSION['id_painel'])) {
 													</thead>
 													<tbody>
 														<?php
-														$getBans = $db->prepare("SELECT bans.timestamp, bans.ban_expire, bans.ip, bans.machine_id, bans.ban_reason, bans.type, users1.username AS banido, users2.username AS staff FROM bans, users users1, users users2 WHERE users1.id = bans.user_id AND users2.id = bans.user_staff_id GROUP BY bans.user_id ORDER BY bans.id DESC LIMIT 10;");
+														$getBans = $db->prepare("SELECT bans.timestamp, bans.ban_expire, bans.ip, bans.machine_id, bans.ban_reason, bans.type, users1.username AS banido, users2.username AS staff FROM bans LEFT JOIN users users1 ON users1.id = bans.user_id LEFT JOIN users users2 ON users2.id = bans.user_staff_id ORDER BY bans.id DESC LIMIT 10");
 														$getBans->execute();
 														while ($bans = $getBans->fetch()) {
 
@@ -285,10 +285,10 @@ if (!isset($_SESSION['id_painel'])) {
 															<tr>
 																<td><span class="badge badge-pill badge-primary-light"><?= $tipo; ?></span></td>
 																<td class="text-primary"><?= date("d/m/y H:i:s", $bans['timestamp']); ?></td>
-																<td class="text-primary"><?= date("d/m/y H:i:s", $bans['ban_expire']); ?></td>
-																<td class="text-primary"><?= $bans['ban_reason']; ?></td>
-																<td class="text-primary"><?= $bans['staff']; ?></td>
-																<td class="text-primary"><?= $valor; ?></td>
+																<td class="text-primary"><?= ($bans['ban_expire'] > 0) ? date("d/m/y H:i:s", $bans['ban_expire']) : ($lingua['principal-banimentos-permanente'] ?? 'Permanente'); ?></td>
+																<td class="text-primary"><?= htmlspecialchars($bans['ban_reason'] ?? '-'); ?></td>
+																<td class="text-primary"><?= htmlspecialchars($bans['staff'] ?? '-'); ?></td>
+																<td class="text-primary"><?= htmlspecialchars($valor ?? '-'); ?></td>
 															</tr>
 														<?php } ?>
 													</tbody>

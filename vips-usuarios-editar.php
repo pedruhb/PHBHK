@@ -71,7 +71,7 @@ if (!PHBPermissoes::Check("vips_usuarios_editar")) {
 									</div>
 									<?php
 
-									if (isset($_POST['add-vip']) && PHBPermissoes::Check("vips_usuarios_editar") && isset($_POST['expira']) && $_POST['expira'] != "") {
+									if (isset($_POST['add-vip']) && PHBPermissoes::Check("vips_usuarios_editar") && PHBCSRF::validate() && isset($_POST['expira']) && $_POST['expira'] != "") {
 
 										$expira = date_format(date_create_from_format('d/m/Y H:i:s', $_POST['expira']), 'U');
 
@@ -98,12 +98,13 @@ if (!PHBPermissoes::Check("vips_usuarios_editar")) {
 
 									?>
 									<form method="post">
+										<?= PHBCSRF::field(); ?>
 										<div class="row row-sm">
 
 											<div class="col-md-6">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['vips-usuarios-usuario']; ?></p>
-													<input type="text" class="form-control" placeholder="<?= $lingua['vips-usuarios-usuario-placeholder']; ?>" disabled value="<?= $vip['username']; ?>">
+													<input type="text" class="form-control" placeholder="<?= $lingua['vips-usuarios-usuario-placeholder']; ?>" disabled value="<?= htmlspecialchars($vip['username'] ?? ''); ?>">
 												</div>
 											</div>
 											<div class="col-md-6">

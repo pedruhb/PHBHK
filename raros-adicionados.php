@@ -71,7 +71,7 @@ if (!PHBPermissoes::Check("raros_adicionados")) {
 									</div>
 									<div class="table-responsive">
 										<?php
-										if (isset($_POST['id_mobi']) && PHBPermissoes::Check("raros_adicionados_apagar")) {
+										if (isset($_POST['id_mobi']) && PHBPermissoes::Check("raros_adicionados_apagar") && PHBCSRF::validate()) {
 
 											$apaga = $db->prepare("DELETE FROM catalog_items WHERE id = :id LIMIT 1");
 											$apaga->bindValue(':id', $_POST['id_mobi']);
@@ -109,7 +109,7 @@ if (!PHBPermissoes::Check("raros_adicionados")) {
 														<td class="text-primary"><?= $raros['limited_stack']; ?></td>
 														<td class="text-primary"><?= $raros['limited_sells']; ?></td>
 														<?php if (PHBPermissoes::Check("raros_adicionados_apagar")) { ?><td class="text-primary">
-																<form method="post"><input type="hidden" name="id_mobi" value="<?= $raros['id']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('<?= $lingua['generico-excluir-confirmacao']; ?>')"></form>
+																<form method="post"><?= PHBCSRF::field(); ?><input type="hidden" name="id_mobi" value="<?= (int)$raros['id']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('<?= $lingua['generico-excluir-confirmacao']; ?>')"></form>
 															</td>
 														<?php } ?>
 													</tr>

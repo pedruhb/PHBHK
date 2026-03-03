@@ -67,7 +67,7 @@ if (!PHBPermissoes::Check("emblema_hospedar")) {
 										<p class="text-muted card-sub-title"><?= $lingua['emblemas-hospedar-texto2'];?></p>
 									</div>
 									<?php
-									if (isset($_POST['hospedar-emblema']) && PHBPermissoes::Check("emblema_hospedar")) {
+									if (isset($_POST['hospedar-emblema']) && PHBPermissoes::Check("emblema_hospedar") && PHBCSRF::validate()) {
 										if (isset($_POST['codigo']) && isset($_POST['nome']) && isset($_POST['descricao']) && isset($_FILES['arquivo'])) {
 											$codigo = strtoupper(trim($_POST['codigo']));
 											$nome = $_POST['nome'];
@@ -118,6 +118,7 @@ if (!PHBPermissoes::Check("emblema_hospedar")) {
 									}
 									?>
 									<form method="post" enctype="multipart/form-data">
+										<?= PHBCSRF::field(); ?>
 										<div class="row row-sm">
 
 											<div class="col-md-6">

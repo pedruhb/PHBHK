@@ -71,7 +71,7 @@ if (!PHBPermissoes::Check("vips_usuarios")) {
 									</div>
 									<div class="table-responsive">
 										<?php
-										if (isset($_POST['id']) && PHBPermissoes::Check("vips_usuarios_remover")) {
+										if (isset($_POST['id']) && PHBPermissoes::Check("vips_usuarios_remover") && PHBCSRF::validate()) {
 											$resultado = PHBVIP::removerVip($_POST['id'], false);
 											if ($resultado == "ok") {
 												echo '<div class="alert alert-solid-success" role="alert">
@@ -120,7 +120,7 @@ if (!PHBPermissoes::Check("vips_usuarios")) {
 														<td class="text-primary"><?= $log['desativar_automaticamente']; ?></td>
 														<?php if (PHBPermissoes::Check("vips_usuarios_editar")) { ?><td class="text-primary"><b><a href="/vips-usuarios-editar/<?= $log['user_id']; ?>"><img draggable="false" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVQ4jcWTOw4DIQxEh2jPRG13PhU1vhEV4mbeCuQQVssmRVwivZnxh4CbIiKb31pr4Y4bcK3Vaq1mZpZztpXgT/CxI6aqKKW8Re9ir604i3QpJWwLxBgH6OFHCVJKEBF0mJmvBYjIROQyCTNDVddOfvo557EFX34jxwz7/rzjXB/H5J2969bh/A/GtIXeKzNvf5gh8A0MAGGO+gQGgBNnXrPwXhYvmQAAAABJRU5ErkJggg=="></a></b></td><?php } ?>
 														<?php if (PHBPermissoes::Check("vips_usuarios_remover")) { ?><td class="text-primary">
-																<form method="post"><input type="hidden" name="id" value="<?= $log['user_id']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('<?= $lingua['generico-excluir-confirmacao'];?>')"></form>
+																<form method="post"><?= PHBCSRF::field(); ?><input type="hidden" name="id" value="<?= (int)$log['user_id']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('<?= $lingua['generico-excluir-confirmacao'];?>')"></form>
 															</td>
 														<?php } ?>
 													</tr>

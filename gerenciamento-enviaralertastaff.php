@@ -67,7 +67,7 @@ if (!PHBPermissoes::Check("gerenciamento_enviaralertastaff")) {
 										<p class="text-muted card-sub-title"><?= $lingua['gerenciamento-alertastaff-texto2']; ?></p>
 									</div>
 									<?php
-									if (isset($_POST['enviar-alerta']) && PHBPermissoes::Check("gerenciamento_enviaralertastaff")) {
+									if (isset($_POST['enviar-alerta']) && PHBPermissoes::Check("gerenciamento_enviaralertastaff") && PHBCSRF::validate()) {
 										if (isset($_POST['conteudo']) && $_POST['conteudo'] != "") {
 											$result = PHBSocket::SendMessage(json_encode(['key' => 'staffalert', 'data' => ['message' => $_POST['conteudo']]]));
 											if ($json = json_decode($result)) {
@@ -98,6 +98,7 @@ if (!PHBPermissoes::Check("gerenciamento_enviaralertastaff")) {
 									}
 									?>
 									<form method="post" enctype="multipart/form-data">
+										<?= PHBCSRF::field(); ?>
 										<div class="row row-sm">
 											<div class="col-md-12">
 												<div class="form-group">

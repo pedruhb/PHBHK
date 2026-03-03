@@ -4,10 +4,11 @@ if (!isset($_SESSION['id_painel'])) {
 	header("Location: /index");
 	die();
 }
-if (!PHBPermissoes::Check("gerenciamento_catalogo_items") || !isset($_GET['id'])) {
+if (!PHBPermissoes::Check("gerenciamento_catalogo_items") || !isset($_GET['id']) || (int)$_GET['id'] < 1) {
 	header("Location: /index");
 	die();
 }
+$idPagina = (int)$_GET['id'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -71,13 +72,13 @@ if (!PHBPermissoes::Check("gerenciamento_catalogo_items") || !isset($_GET['id'])
 									</div>
 									<div class="table-responsive">
 										<?php
-										if (isset($_POST['id_mobi']) && PHBPermissoes::Check("gerenciamento_catalogo_item_apagar")) {
+										if (isset($_POST['id_mobi']) && PHBPermissoes::Check("gerenciamento_catalogo_item_apagar") && PHBCSRF::validate()) {
 
 											$apaga = $db->prepare("DELETE FROM catalog_items WHERE id = :id LIMIT 1");
-											$apaga->bindValue(':id', $_POST['id_mobi']);
+											$apaga->bindValue(':id', (int)$_POST['id_mobi']);
 											$apaga->execute();
 
-											PHBLogger::AddLog($lingua['gerenciamento-catalogo-items-apagar-log'] . ' ' . $_POST['id_mobi'] . ".");
+											PHBLogger::AddLog($lingua['gerenciamento-catalogo-items-apagar-log'] . ' ' . (int)$_POST['id_mobi'] . ".");
 
 											echo '<div class="alert alert-solid-success" role="alert">
 											<button aria-label="Close" class="close" data-dismiss="alert" type="button">
@@ -103,7 +104,7 @@ if (!PHBPermissoes::Check("gerenciamento_catalogo_items") || !isset($_GET['id'])
 											<tbody>
 												<?php
 												$obtemItems = $db->prepare("SELECT * FROM catalog_items WHERE page_id = :id ORDER BY order_number;");
-												$obtemItems->bindValue(":id", $_GET['id']);
+												$obtemItems->bindValue(":id", $idPagina);
 												$obtemItems->execute();
 												while ($items = $obtemItems->fetch()) {
 													$obtemItemBase = $db->prepare("SELECT * FROM items_base WHERE id = :id;");
@@ -114,7 +115,7 @@ if (!PHBPermissoes::Check("gerenciamento_catalogo_items") || !isset($_GET['id'])
 													<tr>
 														<td class="text-primary"><img src="<?= str_replace("%classname%", str_replace("*", "_", $itemBase['item_name']), $config['PathIconesMobis']); ?>"></td>
 														<td class="text-primary"><?= $items['id']; ?></td>
-														<td class="text-primary"><?= $items['catalog_name']; ?></td>
+														<td class="text-primary"><?= htmlspecialchars($items['catalog_name']); ?></td>
 														<td class="text-primary"><?= $items['amount']; ?></td>
 														<td class="text-primary"><?= $items['cost_credits']; ?></td>
 														<td class="text-primary"><?= $items['cost_points']; ?></td>
@@ -122,7 +123,7 @@ if (!PHBPermissoes::Check("gerenciamento_catalogo_items") || !isset($_GET['id'])
 														<td class="text-primary"><?= $items['limited_sells']; ?> de <?= $items['limited_stack']; ?></td>
 														<?php if (PHBPermissoes::Check("gerenciamento_catalogo_item_editar")) { ?><td class="text-primary"><b><a href="/gerenciamento-catalogo-editaritem/<?= $items['id']; ?>"><img draggable="false" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVQ4jcWTOw4DIQxEh2jPRG13PhU1vhEV4mbeCuQQVssmRVwivZnxh4CbIiKb31pr4Y4bcK3Vaq1mZpZztpXgT/CxI6aqKKW8Re9ir604i3QpJWwLxBgH6OFHCVJKEBF0mJmvBYjIROQyCTNDVddOfvo557EFX34jxwz7/rzjXB/H5J2969bh/A/GtIXeKzNvf5gh8A0MAGGO+gQGgBNnXrPwXhYvmQAAAABJRU5ErkJggg=="></a></b></td><?php } ?>
 														<?php if (PHBPermissoes::Check("gerenciamento_catalogo_item_apagar")) { ?><td class="text-primary">
-																<form method="post"><input type="hidden" name="id_mobi" value="<?= $items['id']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('<?= $lingua['generico-excluir-confirmacao'];?>')"></form>
+																<form method="post"><?= PHBCSRF::field(); ?><input type="hidden" name="id_mobi" value="<?= (int)$items['id']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('<?= htmlspecialchars($lingua['generico-excluir-confirmacao'], ENT_QUOTES, 'UTF-8'); ?>')"></form>
 															</td>
 														<?php } ?>
 													</tr>

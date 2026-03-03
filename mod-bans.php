@@ -71,7 +71,7 @@ if (!PHBPermissoes::Check("mod_bans")) {
 									</div>
 									<div class="table-responsive">
 										<?php
-										if (isset($_POST['ban']) && PHBPermissoes::Check("mod_bans_apagar")) {
+										if (isset($_POST['ban']) && PHBPermissoes::Check("mod_bans_apagar") && PHBCSRF::validate()) {
 											$apagaTexto = $db->prepare("DELETE FROM `bans` WHERE `id`= :id");
 											$apagaTexto->bindValue(':id', $_POST['ban']);
 											$apagaTexto->execute();
@@ -132,7 +132,7 @@ if (!PHBPermissoes::Check("mod_bans")) {
 														<td class="text-primary"><?= $bans['staff']; ?></td>
 														<td class="text-primary"><?= $valor; ?></td>
 														<?php if (PHBPermissoes::Check("mod_bans_apagar")) { ?><td class="text-primary">
-																<form method="post"><input type="hidden" name="ban" value="<?= $bans['id']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('<?= $lingua['generico-excluir-confirmacao'];?>')"></form>
+																<form method="post"><?= PHBCSRF::field(); ?><input type="hidden" name="ban" value="<?= (int)$bans['id']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('<?= $lingua['generico-excluir-confirmacao'];?>')"></form>
 															</td>
 														<?php } ?>
 													</tr>

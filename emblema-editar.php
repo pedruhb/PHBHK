@@ -67,7 +67,7 @@ if (!PHBPermissoes::Check("emblema_editar") || !isset($_GET['codigo'])) {
 										<p class="text-muted card-sub-title"><?= $lingua['emblemas-editar-texto2']; ?></p>
 									</div>
 									<?php
-									if (isset($_POST['editar-emblema']) && PHBPermissoes::Check("emblema_editar")) {
+									if (isset($_POST['editar-emblema']) && PHBPermissoes::Check("emblema_editar") && PHBCSRF::validate()) {
 										if (isset($_POST['nome']) && isset($_POST['descricao'])) {
 											$codigo = $_GET['codigo'];
 											$nome = $_POST['nome'];
@@ -122,6 +122,7 @@ if (!PHBPermissoes::Check("emblema_editar") || !isset($_GET['codigo'])) {
 
 									?>
 									<form method="post" enctype="multipart/form-data">
+										<?= PHBCSRF::field(); ?>
 										<div class="row row-sm">
 
 											<div class="col-md-6">

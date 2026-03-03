@@ -8,6 +8,11 @@ if (!PHBPermissoes::Check("gerenciamento_catalogo_item_editar")) {
 	header("Location: /index");
 	die();
 }
+if (!isset($_GET['id']) || (int)$_GET['id'] < 1) {
+	header("Location: /index");
+	die();
+}
+$idItem = (int)$_GET['id'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -67,7 +72,7 @@ if (!PHBPermissoes::Check("gerenciamento_catalogo_item_editar")) {
 										<p class="text-muted card-sub-title"><?= $lingua['gerenciamento-editaritem-texto2']; ?></p>
 									</div>
 									<?php
-									if (isset($_POST['salvar']) && PHBPermissoes::Check("gerenciamento_catalogo_item_editar")) {
+									if (isset($_POST['salvar']) && PHBPermissoes::Check("gerenciamento_catalogo_item_editar") && PHBCSRF::validate()) {
 										if (isset($_POST['catalog_name']) && isset($_POST['item_ids']) && isset($_POST['cost_credits']) && isset($_POST['cost_points']) && isset($_POST['amount']) && isset($_POST['limited_stack']) && isset($_POST['order_number'])) {
 											$update = $db->prepare("UPDATE catalog_items SET catalog_name = :catalog_name, item_ids = :item_ids, page_id = :page_id, cost_credits = :cost_credits, cost_points = :cost_points, points_type = :points_type, amount = :amount, limited_stack = :limited_stack, order_number = :order_number, extradata = :extradata WHERE id = :id");
 											$update->bindValue(":catalog_name", $_POST['catalog_name']);
@@ -80,9 +85,9 @@ if (!PHBPermissoes::Check("gerenciamento_catalogo_item_editar")) {
 											$update->bindValue(":limited_stack", $_POST['limited_stack']);
 											$update->bindValue(":order_number", $_POST['order_number']);
 											$update->bindValue(":extradata", $_POST['extradata']);
-											$update->bindValue(":id", $_GET['id']);
+											$update->bindValue(":id", $idItem);
 											if ($update->execute()) {
-												PHBLogger::AddLog($lingua['gerenciamento-editaritem-log'] . " \"" . $_POST['catalog_name'] . "\" (" . $_GET['id'] . ").");
+												PHBLogger::AddLog($lingua['gerenciamento-editaritem-log'] . " \"" . $_POST['catalog_name'] . "\" (" . $idItem . ").");
 												echo '<div class="alert alert-solid-success" role="alert">
 												<button aria-label="Close" class="close" data-dismiss="alert" type="button">
 												<span aria-hidden="true">&times;</span></button>
@@ -102,24 +107,29 @@ if (!PHBPermissoes::Check("gerenciamento_catalogo_item_editar")) {
 									}
 
 									$obtemItems = $db->prepare("SELECT * FROM catalog_items WHERE id = :id;");
-									$obtemItems->bindValue(":id", $_GET['id']);
+									$obtemItems->bindValue(":id", $idItem);
 									$obtemItems->execute();
 									$item = $obtemItems->fetch();
+									if (!$item) {
+										header("Location: /index");
+										die();
+									}
 
 									?>
 									<form method="post" enctype="multipart/form-data">
+										<?= PHBCSRF::field(); ?>
 										<div class="row row-sm">
 
 											<div class="col-md-4">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['gerenciamento-editaritem-nome']; ?></p>
-													<input type="text" class="form-control" name="catalog_name" placeholder="<?= $lingua['gerenciamento-editaritem-nome-placeholder']; ?>" value="<?= $item['catalog_name'] ?>" required>
+													<input type="text" class="form-control" name="catalog_name" placeholder="<?= htmlspecialchars($lingua['gerenciamento-editaritem-nome-placeholder']); ?>" value="<?= htmlspecialchars($item['catalog_name'] ?? ''); ?>" required>
 												</div>
 											</div>
 											<div class="col-md-4">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['gerenciamento-editaritem-itemids']; ?></p>
-													<input type="text" class="form-control" name="item_ids" placeholder="<?= $lingua['gerenciamento-editaritem-itemids-placeholder']; ?>" value="<?= $item['item_ids'] ?>" required>
+													<input type="text" class="form-control" name="item_ids" placeholder="<?= htmlspecialchars($lingua['gerenciamento-editaritem-itemids-placeholder']); ?>" value="<?= htmlspecialchars($item['item_ids'] ?? ''); ?>" required>
 												</div>
 											</div>
 											<div class="col-md-4">
@@ -132,7 +142,7 @@ if (!PHBPermissoes::Check("gerenciamento_catalogo_item_editar")) {
 														$getCatalogPages->execute();
 														while ($page = $getCatalogPages->fetch()) {
 														?>
-															<option value="<?= $page['id'] ?>" <?php if ($page['id'] == $item['page_id']) echo "selected"; ?>><?= $page['caption']; ?> - <?= $page['id'] ?></option>
+															<option value="<?= (int)$page['id'] ?>" <?php if ($page['id'] == $item['page_id']) echo "selected"; ?>><?= htmlspecialchars($page['caption']); ?> - <?= (int)$page['id'] ?></option>
 														<?php } ?>
 													</select>
 												</div>
@@ -140,13 +150,13 @@ if (!PHBPermissoes::Check("gerenciamento_catalogo_item_editar")) {
 											<div class="col-md-1">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['gerenciamento-editaritem-creditos']; ?></p>
-													<input type="number" class="form-control" name="cost_credits" value="<?= $item['cost_credits'] ?>" required>
+													<input type="number" class="form-control" name="cost_credits" value="<?= (int)($item['cost_credits'] ?? 0); ?>" required>
 												</div>
 											</div>
 											<div class="col-md-1">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['gerenciamento-editaritem-pontos']; ?></p>
-													<input type="number" class="form-control" name="cost_points" value="<?= $item['cost_points'] ?>" required>
+													<input type="number" class="form-control" name="cost_points" value="<?= (int)($item['cost_points'] ?? 0); ?>" required>
 												</div>
 											</div>
 											<div class="col-md-2">
@@ -162,25 +172,25 @@ if (!PHBPermissoes::Check("gerenciamento_catalogo_item_editar")) {
 											<div class="col-md-2">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['gerenciamento-editaritem-quantidade']; ?></p>
-													<input type="number" class="form-control" name="amount" value="<?= $item['amount'] ?>" required>
+													<input type="number" class="form-control" name="amount" value="<?= (int)($item['amount'] ?? 0); ?>" required>
 												</div>
 											</div>
 											<div class="col-md-1">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['gerenciamento-editaritem-estoque']; ?></p>
-													<input type="number" class="form-control" name="limited_stack" value="<?= $item['limited_stack'] ?>" required>
+													<input type="number" class="form-control" name="limited_stack" value="<?= (int)($item['limited_stack'] ?? 0); ?>" required>
 												</div>
 											</div>
 											<div class="col-md-1">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['gerenciamento-editaritem-ordem']; ?></p>
-													<input type="number" class="form-control" name="order_number" value="<?= $item['order_number'] ?>" required>
+													<input type="number" class="form-control" name="order_number" value="<?= (int)($item['order_number'] ?? 0); ?>" required>
 												</div>
 											</div>
 											<div class="col-md-4">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['gerenciamento-editaritem-extradata'] ?></p>
-													<input type="text" class="form-control" name="extradata" value="<?= $item['extradata'] ?>">
+													<input type="text" class="form-control" name="extradata" value="<?= htmlspecialchars($item['extradata'] ?? ''); ?>">
 												</div>
 											</div>
 										</div>

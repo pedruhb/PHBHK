@@ -91,7 +91,7 @@ $userSettings = $pegaUsersSettings->fetch();
 										</div>
 										<?php
 
-										$apiIpCurrent = json_decode(file_get_contents("http://ip-api.com/json/" . $user['ip_current'] . "?fields=status,message,continent,country,countryCode,region,regionName,city,zip,lat,lon,timezone,isp,org,as,proxy,hosting,query"), true);
+										$apiIpCurrent = @json_decode(@file_get_contents("http://ip-api.com/json/" . urlencode($user['ip_current']) . "?fields=status,message,continent,country,countryCode,region,regionName,city,zip,lat,lon,timezone,isp,org,as,proxy,hosting,query"), true) ?: ['status' => 'fail'];
 
 										$pegaUsersBadges = $db->prepare("SELECT id FROM users_badges WHERE user_id = :user");
 										$pegaUsersBadges->bindValue(":user", $user['id']);
@@ -103,8 +103,9 @@ $userSettings = $pegaUsersSettings->fetch();
 										$pegaRooms->execute();
 										$rooms = $pegaRooms->rowCount();
 
-										$pegaContasNoIP = $db->prepare("SELECT id FROM users WHERE ip_current = :ip OR ip_register = :ip");
-										$pegaContasNoIP->bindValue(":ip", $user['ip_current']);
+										$pegaContasNoIP = $db->prepare("SELECT id FROM users WHERE ip_current = :ip1 OR ip_register = :ip2");
+										$pegaContasNoIP->bindValue(":ip1", $user['ip_current']);
+										$pegaContasNoIP->bindValue(":ip2", $user['ip_current']);
 										$pegaContasNoIP->execute();
 										$contasNoIP = $pegaContasNoIP->rowCount();
 
@@ -129,21 +130,21 @@ $userSettings = $pegaUsersSettings->fetch();
 											<div class="col-md-2">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['usuarios-editar-ultimoip']; ?></p>
-													<input type="text" class="form-control" value="<?= $user['ip_current']; ?>" disabled>
+													<input type="text" class="form-control" value="<?= htmlspecialchars($user['ip_current'] ?? ''); ?>" disabled>
 												</div>
 											</div>
 
 											<div class="col-md-2">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['usuarios-editar-ipregistro']; ?></p>
-													<input type="text" class="form-control" value="<?= $user['ip_register']; ?>" disabled>
+													<input type="text" class="form-control" value="<?= htmlspecialchars($user['ip_register'] ?? ''); ?>" disabled>
 												</div>
 											</div>
 
 											<div class="col-md-6">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['usuarios-editar-machineid']; ?></p>
-													<input type="text" class="form-control" value="<?= $user['machine_id']; ?>" disabled>
+													<input type="text" class="form-control" value="<?= htmlspecialchars($user['machine_id'] ?? ''); ?>" disabled>
 												</div>
 											</div>
 
@@ -158,28 +159,28 @@ $userSettings = $pegaUsersSettings->fetch();
 												<div class="col-md-2">
 													<div class="form-group">
 														<p class="mg-b-10"><?= $lingua['usuarios-editar-provedor']; ?></p>
-														<input type="text" class="form-control" value="<?= $apiIpCurrent['org']; ?>" disabled>
+														<input type="text" class="form-control" value="<?= htmlspecialchars($apiIpCurrent['org'] ?? ''); ?>" disabled>
 													</div>
 												</div>
 
 												<div class="col-md-2">
 													<div class="form-group">
 														<p class="mg-b-10"><?= $lingua['usuarios-editar-pais']; ?></p>
-														<input type="text" class="form-control" value="<?= $apiIpCurrent['country']; ?> (<?= $apiIpCurrent['continent']; ?>)" disabled>
+														<input type="text" class="form-control" value="<?= htmlspecialchars($apiIpCurrent['country'] ?? ''); ?> (<?= htmlspecialchars($apiIpCurrent['continent'] ?? ''); ?>)" disabled>
 													</div>
 												</div>
 
 												<div class="col-md-2">
 													<div class="form-group">
 														<p class="mg-b-10"><?= $lingua['usuarios-editar-cidade']; ?></p>
-														<input type="text" class="form-control" value="<?= $apiIpCurrent['city']; ?>" disabled>
+														<input type="text" class="form-control" value="<?= htmlspecialchars($apiIpCurrent['city'] ?? ''); ?>" disabled>
 													</div>
 												</div>
 
 												<div class="col-md-2">
 													<div class="form-group">
 														<p class="mg-b-10"><?= $lingua['usuarios-editar-estado']; ?></p>
-														<input type="text" class="form-control" value="<?= $apiIpCurrent['regionName']; ?>" disabled>
+														<input type="text" class="form-control" value="<?= htmlspecialchars($apiIpCurrent['regionName'] ?? ''); ?>" disabled>
 													</div>
 												</div>
 
@@ -263,7 +264,7 @@ $userSettings = $pegaUsersSettings->fetch();
 											<p class="text-muted card-sub-title"><?= $lingua['usuarios-editar-texto4']; ?></p>
 										</div>
 										<?php
-										if (isset($_POST['editar-usuario']) && PHBPermissoes::Check("usuarios_editar")) {
+										if (isset($_POST['editar-usuario']) && PHBPermissoes::Check("usuarios_editar") && PHBCSRF::validate()) {
 
 											if (isset($_POST['motto']) && isset($_POST['mail']) && isset($_POST['prefixo']) && isset($_POST['game_level']) && isset($_POST['game_total_level']) && isset($_POST['promo_level']) && isset($_POST['respects_received']) && isset($_POST['achievement_score']) &&  $_POST['mail'] != "" && $_POST['game_level'] != "" && $_POST['game_total_level'] != "" && $_POST['promo_level'] != "" && $_POST['respects_received'] != "" && $_POST['achievement_score'] != "") {
 
@@ -343,24 +344,25 @@ $userSettings = $pegaUsersSettings->fetch();
 
 										?>
 										<form method="post">
+											<?= PHBCSRF::field(); ?>
 											<div class="row row-sm">
 
 												<div class="col-md-6">
 													<div class="form-group">
 														<p class="mg-b-10"><?= $lingua['usuarios-editar-nick']; ?></p>
-														<input type="text" class="form-control" name="username" value="<?= $user['username']; ?>" disabled>
+														<input type="text" class="form-control" name="username" value="<?= htmlspecialchars($user['username']); ?>" disabled>
 													</div>
 												</div>
 												<div class="col-md-6">
 													<div class="form-group">
 														<p class="mg-b-10"><?= $lingua['usuarios-editar-missao']; ?></p>
-														<input type="text" class="form-control" name="motto" value="<?= strip_tags($user['motto']); ?>">
+														<input type="text" class="form-control" name="motto" value="<?= htmlspecialchars($user['motto'] ?? ''); ?>">
 													</div>
 												</div>
 												<div class="col-md-4">
 													<div class="form-group">
 														<p class="mg-b-10"><?= $lingua['usuarios-editar-email']; ?></p>
-														<input type="text" class="form-control" name="mail" value="<?= strip_tags($user['mail']); ?>">
+														<input type="text" class="form-control" name="mail" value="<?= htmlspecialchars($user['mail'] ?? ''); ?>">
 													</div>
 												</div>
 												<div class="col-md-4">
@@ -372,7 +374,7 @@ $userSettings = $pegaUsersSettings->fetch();
 															$pegaRank->execute();
 															while ($rank = $pegaRank->fetch()) {
 															?>
-																<option value="<?= $rank['id']; ?>" <?php if ($user['rank'] == $rank['id']) echo "selected"; ?>><?= $rank['id']; ?> - <?= $rank['rank_name']; ?></option>
+																<option value="<?= (int)$rank['id']; ?>" <?php if ($user['rank'] == $rank['id']) echo "selected"; ?>><?= (int)$rank['id']; ?> - <?= htmlspecialchars($rank['rank_name']); ?></option>
 															<?php } ?>
 														</select>
 													</div>
@@ -380,7 +382,7 @@ $userSettings = $pegaUsersSettings->fetch();
 												<div class="col-md-4">
 													<div class="form-group">
 														<p class="mg-b-10"><?= $lingua['usuarios-editar-prefixo']; ?></p>
-														<input type="text" class="form-control" name="prefixo" value="<?= $user['prefixo']; ?>">
+														<input type="text" class="form-control" name="prefixo" value="<?= htmlspecialchars($user['prefixo'] ?? ''); ?>">
 													</div>
 												</div>
 
@@ -433,7 +435,7 @@ $userSettings = $pegaUsersSettings->fetch();
 											<p class="text-muted card-sub-title"><?= $lingua['usuarios-editar-texto6']; ?></p>
 										</div>
 										<?php
-										if (isset($_POST['atualizar-creditos'])) {
+										if (isset($_POST['atualizar-creditos']) && PHBCSRF::validate()) {
 
 											$erro = false;
 											$diferencaCreditos = $_POST['credits'] - $user['credits'];
@@ -474,11 +476,12 @@ $userSettings = $pegaUsersSettings->fetch();
 										}
 										?>
 										<form method="post">
+											<?= PHBCSRF::field(); ?>
 											<div class="row row-sm">
 												<div class="col-md-2">
 													<div class="form-group">
 														<p class="mg-b-10"><?= $lingua['usuarios-editar-creditos-creditos']; ?></p>
-														<input type="text" class="form-control" name="credits" value="<?= $user['credits']; ?>">
+														<input type="text" class="form-control" name="credits" value="<?= htmlspecialchars($user['credits'] ?? '0'); ?>">
 													</div>
 												</div>
 												<?php

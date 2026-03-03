@@ -70,9 +70,10 @@ if (!PHBPermissoes::Check("gerenciamento_configuracoesemulador")) {
 										<p class="text-muted card-sub-title"><?= $lingua['gerenciamento-configuracoesemulador-texto2']; ?></p>
 									</div>
 									<form method="post">
+										<?= PHBCSRF::field(); ?>
 										<?php
 
-										if (isset($_POST['salvar']) && PHBPermissoes::Check("gerenciamento_configuracoesemulador")) {
+										if (isset($_POST['salvar']) && PHBPermissoes::Check("gerenciamento_configuracoesemulador") && PHBCSRF::validate()) {
 
 											foreach ($_POST as $key => $val) {
 

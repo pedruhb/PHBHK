@@ -12,29 +12,31 @@ if (empty($_SESSION['count_login_error'])) {
 function LoginError($mensagem)
 {
     global $lingua;
-    echo '<div class="alert alert-solid-danger mg-b-0" role="alert">
+            echo '<div class="alert alert-solid-danger mg-b-0" role="alert">
     <button aria-label="Close" class="close" data-dismiss="alert" type="button">
     <span aria-hidden="true">&times;</span></button>
-    <strong>'.$lingua['generico-erro'].'</strong> ' . $mensagem . '
+    <strong>'.htmlspecialchars($lingua['generico-erro']).'</strong> ' . htmlspecialchars($mensagem) . '
     </div>
     <br>';
 }
 
 if (isset($_POST['login'])) {
-
-    if ($_SESSION['count_login_error'] >= 10) {
-        $segundosblock = time() - $_SESSION['last_login_error'];
-        if ($segundosblock >= 600) {
-            $continua = true;
-        } else {
-            $faltasegundos = $segundosblock - 600;
-            $mensagem_erro = str_replace("%segundos%",  str_replace("-", "", $faltasegundos), $lingua['index-erro-cooldown']);
-            $continua = false;
-        }
+    if (!PHBCSRF::validate()) {
+        $mensagem_erro = $lingua['index-erro-dados'];
     } else {
-        $continua = true;
-    }
-    if ($continua) {
+        if ($_SESSION['count_login_error'] >= 10) {
+            $segundosblock = time() - $_SESSION['last_login_error'];
+            if ($segundosblock >= 600) {
+                $continua = true;
+            } else {
+                $faltasegundos = 600 - $segundosblock;
+                $mensagem_erro = str_replace("%segundos%", str_replace("-", "", (string)$faltasegundos), $lingua['index-erro-cooldown']);
+                $continua = false;
+            }
+        } else {
+            $continua = true;
+        }
+        if ($continua) {
         if (empty($_POST['email']) && $config['TipoLogin'] == "email")
             $mensagem_erro = $lingua['index-erro-email'];
         else if (empty($_POST['usuario']) && $config['TipoLogin'] == "usuario")
@@ -55,7 +57,7 @@ if (isset($_POST['login'])) {
                 $stmt->execute();
             }
 
-            if ($stmt->RowCount() == 1) {
+            if ($stmt->rowCount() == 1) {
 
                 $userdb = $stmt->fetch();
 
@@ -88,6 +90,7 @@ if (isset($_POST['login'])) {
                 $mensagem_erro = $lingua['index-erro-dados'] . " (" . $_SESSION['count_login_error'] . ")";
             }
         }
+    }
     }
 }
 ?>
@@ -146,6 +149,7 @@ if (isset($_POST['login'])) {
                                     <div class="card-body mt-2 mb-2">
                                         <div class="clearfix"></div>
                                         <form method="post">
+                                            <?= PHBCSRF::field(); ?>
                                             <h5 class="text-left mb-2"><?= $lingua['index-texto1']; ?></h5>
                                             <p class="mb-4 text-muted tx-13 ml-0 text-left"><?= $lingua['index-texto2']; ?></p>
                                             <?php if (isset($mensagem_erro)) {

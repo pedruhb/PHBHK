@@ -71,7 +71,7 @@ if (!PHBPermissoes::Check("gerenciamento_catalogo_paginas")) {
 									</div>
 									<div class="table-responsive">
 										<?php
-										if (isset($_POST['id']) && PHBPermissoes::Check("gerenciamento_catalogo_paginas_apagar")) {
+										if (isset($_POST['id']) && PHBPermissoes::Check("gerenciamento_catalogo_paginas_apagar") && PHBCSRF::validate()) {
 
 											$apaga = $db->prepare("DELETE FROM catalog_pages WHERE id = :id LIMIT 1");
 											$apaga->bindValue(':id', $_POST['id']);
@@ -134,7 +134,7 @@ if (!PHBPermissoes::Check("gerenciamento_catalogo_paginas")) {
 														<?php if (PHBPermissoes::Check("gerenciamento_catalogo_items")) { ?><td class="text-primary"><b><a href="/gerenciamento-catalogo-items/<?= $paginas['id']; ?>"><img draggable="false" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB0klEQVQ4jeWSsWsTYQDFf6eX3KHUkCAFhxYuFTKkRIcErnCIFvxsQNwKHbJK1m79D/oPdHAoCIVsgRNcggdXpFfQ3CS15yQphkBIB4eUOy5pvnwubYdOruLb3vvBW96Df17aLf8AeA4IoAgUrvLfQA/wgM/A+HaBBrwxDOOtEOJxo9FYjKLo/vHxcRbAcZxpuVyOW63Wued5PyeTyT7wEVB3ABPYrtVqO0EQOK7rlqSU+aWlpWwcJ8Rxgud5WSll3nXdUhAETq1W2wG2ARNd1zeEEIej0WiSJIlKkkT5vq+UUmp//71ynBdKiNeq0Wioaz4ajSZCiENd1zd0pdSWbdsFwzCy0+kUgN3dXeJYsrf3DoCVlVUGgx9cc8MwsrZtF3zf39I1TTsIwzA/Ho9LpmmaAJZl4ftfWFt7CYBpGmQy1k1BmqZpGIa/NE07uDufz4dnZ2fzbrcrq9Xqw1wutyClJIq+Uyw+IZcrMBhErK8/w7Iser3esNlsdo6Ojj5IKb2bFXRdt03TfFWv11c3NzdX+/3+o5OTkwWASqVysby8PGy326edTuc0TdNPs9nsK6Bu/+BeJpMpA0+VUovAwlV+oWnaOfDt8vIyApK/etl/oj8XatEuUSKKkgAAAABJRU5ErkJggg=="></a></b></td><?php } ?>
 														<?php if (PHBPermissoes::Check("gerenciamento_catalogo_paginas_editar")) { ?><td class="text-primary"><b><a href="/gerenciamento-catalogo-editarpagina/<?= $paginas['id']; ?>"><img draggable="false" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVQ4jcWTOw4DIQxEh2jPRG13PhU1vhEV4mbeCuQQVssmRVwivZnxh4CbIiKb31pr4Y4bcK3Vaq1mZpZztpXgT/CxI6aqKKW8Re9ir604i3QpJWwLxBgH6OFHCVJKEBF0mJmvBYjIROQyCTNDVddOfvo557EFX34jxwz7/rzjXB/H5J2969bh/A/GtIXeKzNvf5gh8A0MAGGO+gQGgBNnXrPwXhYvmQAAAABJRU5ErkJggg=="></a></b></td><?php } ?>
 														<?php if (PHBPermissoes::Check("gerenciamento_catalogo_paginas_apagar")) { ?><td class="text-primary">
-																<form method="post"><input type="hidden" name="id" value="<?= $paginas['id']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('<?= $lingua['generico-excluir-confirmacao']; ?>')"></form>
+																<form method="post"><?= PHBCSRF::field(); ?><input type="hidden" name="id" value="<?= (int)$paginas['id']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('<?= $lingua['generico-excluir-confirmacao']; ?>')"></form>
 															</td>
 														<?php } ?>
 													</tr>

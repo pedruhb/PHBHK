@@ -66,7 +66,7 @@ if (!PHBPermissoes::Check("usuarios_darcreditos")) {
 										<p class="text-muted card-sub-title"><?= $lingua['usuarios-darcreditos-texto2']; ?></p>
 									</div>
 									<?php
-									if (isset($_POST['dar-creditos']) && PHBPermissoes::Check("usuarios_darcreditos")) {
+									if (isset($_POST['dar-creditos']) && PHBPermissoes::Check("usuarios_darcreditos") && PHBCSRF::validate()) {
 
 										$erro = false;
 
@@ -107,6 +107,7 @@ if (!PHBPermissoes::Check("usuarios_darcreditos")) {
 									}
 									?>
 									<form method="post">
+										<?= PHBCSRF::field(); ?>
 										<div class="row row-sm">
 
 											<div class="col-md-2">

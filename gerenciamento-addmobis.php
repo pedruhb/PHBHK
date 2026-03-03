@@ -11,6 +11,8 @@ if (!PHBPermissoes::Check("gerenciamento_addmobis")) {
 
 set_time_limit(0);
 
+$erroAddmobis = '';
+
 $arrRequestHeaders = array(
 	'http' => array(
 		'method'        => 'GET',
@@ -20,12 +22,18 @@ $arrRequestHeaders = array(
 	)
 );
 
-if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobis")) {
-	$xml = $_POST['xml'];
-	$xmlwall = $_POST['xml_wall'];
-	$pasta = $_POST['catalog_name'] . "-" . time();
-	$pagina = $_POST['catalog_name'];
-	$page_parent_id = $_POST['parent_id'];
+if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobis") && PHBCSRF::validate()) {
+	$catalogName = preg_replace('/[^a-zA-Z0-9_\s\-]/', '', trim($_POST['catalog_name'] ?? ''));
+	if (empty($catalogName)) {
+		$erroAddmobis = $lingua['gerenciamento-addmobis-erro-nome'] ?? 'Nome do catálogo inválido.';
+	} else {
+	$xml = $_POST['xml'] ?? '';
+	$xmlwall = $_POST['xml_wall'] ?? '';
+	$pasta = $catalogName . "-" . time();
+	$pagina = $catalogName;
+	$page_parent_id = (int)($_POST['parent_id'] ?? 0);
+	$hotelValido = ['habbo', 'habbocity', 'space', 'iron', 'age'];
+	$hotel = in_array($_POST['hotel'] ?? '', $hotelValido, true) ? $_POST['hotel'] : 'habbo';
 	$path_sql = "system/downloads/" . $pasta . "/sql.sql";
 	$path_xml = "system/downloads/" . $pasta . "/xml.txt";
 	$path_xml_original = "system/downloads/" . $pasta . "/xml_original.txt";
@@ -38,8 +46,11 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 	$zip_path = "system/downloads/" . $pasta . "/";
 	$_POST['download'] = '1';
 
-	$furnidataRoom = simplexml_load_string("<phb>" . $xml . "</phb>");
-	$furnidataWall = simplexml_load_string("<phb>" . $xmlwall . "</phb>");
+	$furnidataRoom = @simplexml_load_string("<phb>" . $xml . "</phb>");
+	$furnidataWall = @simplexml_load_string("<phb>" . $xmlwall . "</phb>");
+	if ($furnidataRoom === false || $furnidataWall === false) {
+		$erroAddmobis = $lingua['gerenciamento-addmobis-erro-xml'] ?? 'XML inválido. Verifique o formato.';
+	} else {
 
 	@mkdir("system/downloads/");
 	@mkdir("system/zip/");
@@ -47,17 +58,17 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 	@mkdir($path_pasta);
 	@mkdir($path_icones);
 
-	if(empty($_POST['catalog_icon']) || $_POST['catalog_icon'] < 1)
-		$_POST['catalog_icon'] = 0;
+	$catalogIcon = (int)($_POST['catalog_icon'] ?? 0);
+	if ($catalogIcon < 1) $catalogIcon = 0;
 
 	$inserePaginaCatalogo = $db->prepare("INSERT INTO `catalog_pages` (`parent_id`, `caption`, `icon_image`) VALUES (:parent, :caption, :icon);");
-	$inserePaginaCatalogo->bindParam(":parent", $page_parent_id);
-	$inserePaginaCatalogo->bindParam(":caption", $pagina);
-	$inserePaginaCatalogo->bindParam(":icon", $_POST['catalog_icon']);
+	$inserePaginaCatalogo->bindValue(":parent", $page_parent_id);
+	$inserePaginaCatalogo->bindValue(":caption", $pagina);
+	$inserePaginaCatalogo->bindValue(":icon", $catalogIcon);
 	$inserePaginaCatalogo->execute();
 	$itemPageId = $db->lastInsertId();
 
-	$sql_escreve .= "INSERT INTO `catalog_pages` (`id`, `parent_id`, `caption`, `icon_image`) VALUES ('" . $itemPageId . "', '" . $page_parent_id . "', '" . $pagina . "', '" . $_POST['catalog_icon'] . "');" . "\n";
+	$sql_escreve .= "INSERT INTO `catalog_pages` (`id`, `parent_id`, `caption`, `icon_image`) VALUES ('" . $itemPageId . "', '" . $page_parent_id . "', '" . addslashes($pagina) . "', '" . $catalogIcon . "');" . "\n";
 
 	/// Faz backup da furnidata
 	$nameXmlFile = $zip_path . "furnidata_backup_" . time() . ".xml";
@@ -116,8 +127,8 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 		$insereCatalog->execute();
 		$itemCatalog = $db->lastInsertId();
 
-		$sql_escreve .= "INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_sit`, `interaction_type`) VALUES ('" . $itemBaseId . "', '" . $itemBaseId . "', '" . $mobi->name . "', '" . $mobi['classname'] . "', 's', '" . $mobi->xdim . "', '" . $mobi->ydim . "', '1', '".$mobi->cansiton."', 'default');" . "\n";
-		$sql_escreve .= "INSERT INTO `catalog_items` (`id`, `item_ids`, `page_id`, `catalog_name`, `offer_id`) VALUES ('" . $itemCatalog . "', '" . $itemBaseId . "', '" . $itemPageId . "', '" . $mobi->name . "', '" . $itemBaseId . "');" . "\n";;
+		$sql_escreve .= "INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_sit`, `interaction_type`) VALUES ('" . $itemBaseId . "', '" . $itemBaseId . "', '" . addslashes((string)$mobi->name) . "', '" . addslashes((string)$mobi['classname']) . "', 's', '" . (int)$mobi->xdim . "', '" . (int)$mobi->ydim . "', '1', '" . (int)$mobi->cansiton . "', 'default');" . "\n";
+		$sql_escreve .= "INSERT INTO `catalog_items` (`id`, `item_ids`, `page_id`, `catalog_name`, `offer_id`) VALUES ('" . $itemCatalog . "', '" . $itemBaseId . "', '" . $itemPageId . "', '" . addslashes((string)$mobi->name) . "', '" . $itemBaseId . "');" . "\n";
 
 		/// Gera arquivo XML
 		$xml_escreve .= '<furnitype id="' . $itemBaseId . '" classname="' . $mobi['classname'] . '">' . "\n";
@@ -155,16 +166,16 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 			$icone = $mobi['classname'];
 		}
 
-		if ($_POST['hotel'] == "habbocity") {
+		if ($hotel == "habbocity") {
 			PHBTools::copy("https://swf.habbocity.me/dcr/hof_furni/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
 			PHBTools::copy("https://swf.habbocity.me/dcr/hof_furni/icons2/" . $icone . "_icon.png", $path_icones . $icone . "_icon.png", stream_context_create($arrRequestHeaders));
-		} else if ($_POST['hotel'] == "space") {
+		} else if ($hotel == "space") {
 			PHBTools::copy("https://images.spacehotel.co/hof_furni/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
 			PHBTools::copy("https://images.spacehotel.co/hof_furni/icon/view.php?name=" . $mobi['classname'] . "_icon.png", $path_icones . $mobi['classname'] . "_icon.png", stream_context_create($arrRequestHeaders));
-		} else if ($_POST['hotel'] == "iron") {
+		} else if ($hotel == "iron") {
 			PHBTools::copy("https://cdn.ironhotel.biz/static_global/furniture/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
 			PHBTools::copy("https://cdn.ironhotel.biz/static_global/furniture/icons/" . $mobi['classname'] . "_icon.png", $path_icones . $mobi['classname'] . "_icon.png", stream_context_create($arrRequestHeaders));
-		} else if ($_POST['hotel'] == "age") {
+		} else if ($hotel == "age") {
 			PHBTools::copy("https://agehotel.info/game/dcr/hof_furni/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
 			PHBTools::copy("https://agehotel.info/game/dcr/hof_furni/images/" . $mobi['classname'] . "_icon.png", $path_icones . $mobi['classname'] . "_icon.png", stream_context_create($arrRequestHeaders));
 		}  else {
@@ -225,8 +236,8 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 		$insereCatalog->execute();
 		$itemCatalog = $db->lastInsertId();
 
-		$sql_escreve .= "INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_sit`, `interaction_type`) VALUES ('" . $itemBaseId . "', '" . $itemBaseId . "', '" . $mobi->name . "', '" . $mobi['classname'] . "', 'i', '" . $mobi->xdim . "', '" . $mobi->ydim . "', '1', '".$mobi->cansiton."', 'default');" . "\n";
-		$sql_escreve .= "INSERT INTO `catalog_items` (`id`, `item_ids`, `page_id`, `catalog_name`, `offer_id`) VALUES ('" . $itemCatalog . "', '" . $itemBaseId . "', '" . $itemPageId . "', '" . $mobi->name . "', '" . $itemBaseId . "');" . "\n";;
+		$sql_escreve .= "INSERT INTO `items_base` (`id`, `sprite_id`, `public_name`, `item_name`, `type`, `width`, `length`, `stack_height`, `allow_sit`, `interaction_type`) VALUES ('" . $itemBaseId . "', '" . $itemBaseId . "', '" . addslashes((string)$mobi->name) . "', '" . addslashes((string)$mobi['classname']) . "', 'i', '" . (int)$mobi->xdim . "', '" . (int)$mobi->ydim . "', '1', '" . (int)$mobi->cansiton . "', 'default');" . "\n";
+		$sql_escreve .= "INSERT INTO `catalog_items` (`id`, `item_ids`, `page_id`, `catalog_name`, `offer_id`) VALUES ('" . $itemCatalog . "', '" . $itemBaseId . "', '" . $itemPageId . "', '" . addslashes((string)$mobi->name) . "', '" . $itemBaseId . "');" . "\n";
 
 		/// Gera arquivo XML
 		$xml_escreve .= '<furnitype id="' . $itemBaseId . '" classname="' . $mobi['classname'] . '">' . "\n";
@@ -255,16 +266,16 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 			$icone = $mobi['classname'];
 		}
 
-		if ($_POST['hotel'] == "habbocity") {
+		if ($hotel == "habbocity") {
 			PHBTools::copy("https://swf.habbocity.me/dcr/hof_furni/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
 			PHBTools::copy("https://swf.habbocity.me/dcr/hof_furni/icons2/" . $icone . "_icon.png", $path_icones . $icone . "_icon.png", stream_context_create($arrRequestHeaders));
-		} else if ($_POST['hotel'] == "space") {
+		} else if ($hotel == "space") {
 			PHBTools::copy("https://images.spacehotel.co/hof_furni/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
 			PHBTools::copy("https://images.spacehotel.co/hof_furni/icon/view.php?name=" . $mobi['classname'] . "_icon.png", $path_icones . $mobi['classname'] . "_icon.png", stream_context_create($arrRequestHeaders));
-		} else if ($_POST['hotel'] == "iron") {
+		} else if ($hotel == "iron") {
 			PHBTools::copy("https://cdn.ironhotel.biz/static_global/furniture/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
 			PHBTools::copy("https://cdn.ironhotel.biz/static_global/furniture/icons/" . $mobi['classname'] . "_icon.png", $path_icones . $mobi['classname'] . "_icon.png", stream_context_create($arrRequestHeaders));
-		} else if ($_POST['hotel'] == "age") {
+		} else if ($hotel == "age") {
 			PHBTools::copy("https://agehotel.info/game/dcr/hof_furni/" . $mobi['classname'] . ".swf", $path_pasta . $mobi['classname'] . ".swf", stream_context_create($arrRequestHeaders));
 			PHBTools::copy("https://agehotel.info/game/dcr/hof_furni/images/" . $mobi['classname'] . "_icon.png", $path_icones . $mobi['classname'] . "_icon.png", stream_context_create($arrRequestHeaders));
 		} else {
@@ -295,6 +306,8 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 
 	/// Gera arquivo ZIP e realiza o download.
 	$zipDownload = new PHBZip($zip_path, $zip_file);
+	}
+	}
 }
 
 
@@ -364,7 +377,14 @@ if (isset($_POST['baixar-mobis']) && PHBPermissoes::Check("gerenciamento_addmobi
 											<span aria-hidden="true">&times;</span></button>
 										<strong><?= $lingua['generico-sucesso'];?></strong> <?= $lingua['gerenciamento-addmobis-sucesso'];?>
 									</div>
+									<?php if (!empty($erroAddmobis)): ?>
+									<div class="alert alert-solid-danger" role="alert">
+										<button aria-label="Close" class="close" data-dismiss="alert" type="button"><span aria-hidden="true">&times;</span></button>
+										<strong><?= htmlspecialchars($lingua['generico-erro'] ?? 'Erro'); ?></strong> <?= htmlspecialchars($erroAddmobis); ?>
+									</div>
+									<?php endif; ?>
 									<form method="post">
+										<?= PHBCSRF::field(); ?>
 										<div class="row row-sm">
 											<div class="col-md-6">
 												<div class="form-group">

@@ -70,9 +70,10 @@ if (!PHBPermissoes::Check("gerenciamento_configuracoespainel")) {
 										<p class="text-muted card-sub-title"><?= $lingua['gerenciamento-configuracoespainel-texto2']; ?></p>
 									</div>
 									<form method="post">
+										<?= PHBCSRF::field(); ?>
 										<?php
 
-										if (isset($_POST['salvar']) && PHBPermissoes::Check("gerenciamento_configuracoespainel")) {
+										if (isset($_POST['salvar']) && PHBPermissoes::Check("gerenciamento_configuracoespainel") && PHBCSRF::validate()) {
 
 											foreach ($_POST as $key => $val) {
 
@@ -88,6 +89,7 @@ if (!PHBPermissoes::Check("gerenciamento_configuracoespainel")) {
 											}
 
 											PHBLogger::AddLog($lingua['gerenciamento-configuracoespainel-log']);
+											if (function_exists('PHBClearConfigCache')) PHBClearConfigCache();
 											echo '<div class="alert alert-solid-success" role="alert">
 												<button aria-label="Close" class="close" data-dismiss="alert" type="button">
 												<span aria-hidden="true">&times;</span></button>
@@ -102,7 +104,7 @@ if (!PHBPermissoes::Check("gerenciamento_configuracoespainel")) {
 												echo '<div class="col-md-3">
 												<div class="form-group">
 													<p class="mg-b-10">' . $configPainel['chave'] . ' - <button class="btn" style="padding: 0px 0px;" data-container="body" data-content="' . $configPainel['descricao'] . '" data-placement="top" data-popover-color="default" data-toggle="popover" title="" type="button" data-original-title="Informações"><i class="fa fa-info-circle" aria-hidden="true"></i>													</button></p>
-													<input type="text" class="form-control" name="' . str_replace(".", "_ponto_", $configPainel['chave']) . '" value="' . $configPainel['valor'] . '">
+													<input type="text" class="form-control" name="' . str_replace(".", "_ponto_", $configPainel['chave']) . '" value="' . htmlspecialchars($configPainel['valor']) . '">
 												</div>
 											</div>';
 											}

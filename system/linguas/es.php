@@ -147,7 +147,7 @@ $lingua['principal-banimentos'] = "Baneados";
 $lingua['principal-banimentos-desc'] = "Consulte los ultimos baneados";
 $lingua['principal-banimentos-tipo'] = "Tipo";
 $lingua['principal-banimentos-data'] = "Dia";
-$lingua['principal-banimentos-expiracao'] = "Explicacion";
+$lingua['principal-banimentos-expiracao'] = "Expiración";
 $lingua['principal-banimentos-razao'] = "Razon";
 $lingua['principal-banimentos-staff'] = "Staff";
 $lingua['principal-banimentos-valor'] = "Valor";
@@ -155,6 +155,7 @@ $lingua['principal-banimentos-tipo-ip'] = "IP";
 $lingua['principal-banimentos-tipo-conta'] = "Cuenta";
 $lingua['principal-banimentos-tipo-maquina'] = "Máquina";
 $lingua['principal-banimentos-tipo-super'] = "Super";
+$lingua['principal-banimentos-permanente'] = "Permanente";
 $lingua['principal-conversas'] = "Últimas conversasiones";
 $lingua['principal-conversas-desc'] = "consulte las ultimas conversaciones de usuarios";
 $lingua['principal-conversas-iraoquarto'] = "Ir a cuarto";
@@ -706,6 +707,8 @@ $lingua['gerenciamento-addmobis-xmlroom'] = "XML roomitemtypes Furnitype Tag's";
 $lingua['gerenciamento-addmobis-xmlwall'] = "XML wallitemtypes Furnitype Tag's";
 $lingua['gerenciamento-addmobis-botao'] = "Añadir Furnis";
 $lingua['gerenciamento-addmobis-log'] = "Añadio %count% furnis a la pagina %pagina%.";
+$lingua['gerenciamento-addmobis-erro-nome'] = "Nombre de catálogo inválido. Use solo letras, números, espacios, guiones y guiones bajos.";
+$lingua['gerenciamento-addmobis-erro-xml'] = "XML inválido. Verifique el formato de roomitemtypes y wallitemtypes.";
 
 // gerenciamento-arquivos.php 
 $lingua['gerenciamento-arquivos-titulo'] = "Gestor de archivos";

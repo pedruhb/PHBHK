@@ -123,11 +123,12 @@ class PHBTools
     public static function removerPastaseArquivosLocal($target)
     {
         if (is_dir($target)) {
-            $files = glob($target . '*', GLOB_MARK);
+            $targetPath = rtrim($target, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+            $files = glob($targetPath . '*', GLOB_MARK);
             foreach ($files as $file) {
                 PHBTools::removerPastaseArquivosLocal($file);
             }
-            rmdir($target);
+            rmdir(rtrim($target, DIRECTORY_SEPARATOR));
         } elseif (is_file($target)) {
             unlink($target);
         }

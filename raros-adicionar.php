@@ -67,7 +67,7 @@ if (!PHBPermissoes::Check("raros_adicionar")) {
 										<p class="text-muted card-sub-title"><?= $lingua['raros-adicionar-texto2']; ?></p>
 									</div>
 									<?php
-									if (isset($_POST['add-raro']) && PHBPermissoes::Check("raros_adicionar")) {
+									if (isset($_POST['add-raro']) && PHBPermissoes::Check("raros_adicionar") && PHBCSRF::validate()) {
 
 										if (isset($_POST['catalog_name']) && $_POST['catalog_name'] != "" &&  isset($_POST['item_id']) && $_POST['item_id'] != "" && isset($_POST['estoque']) && $_POST['estoque'] != "" && isset($_POST['page_id']) && $_POST['page_id'] != "") {
 
@@ -139,6 +139,7 @@ if (!PHBPermissoes::Check("raros_adicionar")) {
 									}
 									?>
 									<form method="post" enctype="multipart/form-data">
+										<?= PHBCSRF::field(); ?>
 										<div class="row row-sm">
 
 											<div class="col-md-6">

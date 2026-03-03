@@ -67,7 +67,7 @@ if (!PHBPermissoes::Check("gerenciamento_textos_editar") || !isset($_GET['chave'
 										<p class="text-muted card-sub-title"><?= $lingua['gerenciamento-editartexto-texto2']; ?></p>
 									</div>
 									<?php
-									if (isset($_POST['editar-texto']) && PHBPermissoes::Check("gerenciamento_textos_editar")) {
+									if (isset($_POST['editar-texto']) && PHBPermissoes::Check("gerenciamento_textos_editar") && PHBCSRF::validate()) {
 										if (isset($_POST['value'])) {
 
 											$atualizaTexto = $db->prepare("UPDATE emulator_texts SET value = :texto WHERE emulator_texts.key = :e");
@@ -98,11 +98,12 @@ if (!PHBPermissoes::Check("gerenciamento_textos_editar") || !isset($_GET['chave'
 
 									?>
 									<form method="post">
+										<?= PHBCSRF::field(); ?>
 										<div class="row row-sm">
 											<div class="col-md-12">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['gerenciamento-editartexto-texto']; ?></p>
-													<input type="text" class="form-control" name="value" value="<?= $textos['value']; ?>">
+													<input type="text" class="form-control" name="value" value="<?= htmlspecialchars($textos['value'] ?? ''); ?>">
 												</div>
 											</div>
 										</div>

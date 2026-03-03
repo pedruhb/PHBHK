@@ -1,6 +1,12 @@
 <?php
 
-//session_set_cookie_params('604800', '/', (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off')? true : false, true);
+session_set_cookie_params([
+    'lifetime' => 604800,
+    'path' => '/',
+    'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+    'httponly' => true,
+    'samesite' => 'Lax'
+]);
 session_start();
 
 define('PHB_HK', 1);
@@ -9,16 +15,29 @@ require_once $_SERVER['DOCUMENT_ROOT'].'/system/config.php';
 
 /// Cria uma conexão com o banco de dados
 try {
-	$db = new PDO('mysql:host='.$database['host'].':'.$database['porta'].';dbname='.$database['db'].';charset=utf8', $database['usuario'], $database['senha']);
+	$db = new PDO('mysql:host='.$database['host'].':'.$database['porta'].';dbname='.$database['db'].';charset=utf8', $database['usuario'], $database['senha'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 } catch (PDOException $e){
-    die("Erro ao obter uma conexão com o servidor MySQL<br>".$e);
+    die("Erro ao obter uma conexão com o servidor MySQL. Verifique as configurações em system/config.php");
 }
 
-/// Obtém configurações extras do banco de dados na variável config
-$getConfigs = $db->prepare("SELECT * FROM phb_hk_settings");
-$getConfigs->execute();
-while($dbConfig = $getConfigs->fetch()){
-    $config[$dbConfig['chave']] = $dbConfig['valor'];
+/// Obtém configurações extras do banco de dados na variável config (com cache de 60s)
+$configCacheFile = sys_get_temp_dir() . '/phb_hk_config_' . md5($database['db'] ?? 'default') . '.cache';
+$configCacheTime = 60;
+if (file_exists($configCacheFile) && (time() - filemtime($configCacheFile)) < $configCacheTime) {
+    $config = unserialize(file_get_contents($configCacheFile));
+} else {
+    $config = [];
+    $getConfigs = $db->prepare("SELECT * FROM phb_hk_settings");
+    $getConfigs->execute();
+    while ($dbConfig = $getConfigs->fetch()) {
+        $config[$dbConfig['chave']] = $dbConfig['valor'];
+    }
+    file_put_contents($configCacheFile, serialize($config));
+}
+
+function PHBClearConfigCache() {
+    $dir = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR);
+    foreach (glob($dir . DIRECTORY_SEPARATOR . 'phb_hk_config_*.cache') ?: [] as $f) @unlink($f);
 }
 
 /// Obtem dados do usuário na variável myUser

@@ -13,16 +13,16 @@
 					</div>
 					<?php if (PHBPermissoes::Check("usuarios_buscar")) { ?>
 						<?php
-						if (isset($_POST['search'])) {
+						if (isset($_POST['search']) && PHBCSRF::validate()) {
 							switch ($_POST['search']) {
 								case "username":
 									$pesquisaUser = $db->prepare("SELECT username FROM users WHERE username = :username");
 									$pesquisaUser->bindValue(":username", $_POST['valor']);
 									$pesquisaUser->execute();
 									if ($pesquisaUser->rowCount() > 0) {
-										echo '<meta http-equiv="refresh" content="0;url=/usuarios-editar/' . $pesquisaUser->fetch()['username'] . '">';
+										echo '<meta http-equiv="refresh" content="0;url=/usuarios-editar/' . rawurlencode($pesquisaUser->fetch()['username']) . '">';
 									} else {
-										echo $lingua['search-erro-nome'];
+										echo htmlspecialchars($lingua['search-erro-nome']);
 									}
 									break;
 								case "email":
@@ -30,9 +30,9 @@
 									$pesquisaUser->bindValue(":mail", $_POST['valor']);
 									$pesquisaUser->execute();
 									if ($pesquisaUser->rowCount() > 0) {
-										echo '<meta http-equiv="refresh" content="0;url=/usuarios-editar/' . $pesquisaUser->fetch()['username'] . '">';
+										echo '<meta http-equiv="refresh" content="0;url=/usuarios-editar/' . rawurlencode($pesquisaUser->fetch()['username']) . '">';
 									} else {
-										echo $lingua['search-erro-email'];
+										echo htmlspecialchars($lingua['search-erro-email']);
 									}
 									break;
 								case "id_user":
@@ -40,19 +40,20 @@
 									$pesquisaUser->bindValue(":id", $_POST['valor']);
 									$pesquisaUser->execute();
 									if ($pesquisaUser->rowCount() > 0) {
-										echo '<meta http-equiv="refresh" content="0;url=/usuarios-editar/' . $pesquisaUser->fetch()['username'] . '">';
+										echo '<meta http-equiv="refresh" content="0;url=/usuarios-editar/' . rawurlencode($pesquisaUser->fetch()['username']) . '">';
 									} else {
-										echo $lingua['search-erro-id'];
+										echo htmlspecialchars($lingua['search-erro-id']);
 									}
 									break;
 								case "ip":
-									$pesquisaUser = $db->prepare("SELECT username FROM users WHERE ip_current = :ip OR ip_register = :ip LIMIT 1");
-									$pesquisaUser->bindValue(":ip", $_POST['valor']);
+									$pesquisaUser = $db->prepare("SELECT username FROM users WHERE ip_current = :ip1 OR ip_register = :ip2 LIMIT 1");
+									$pesquisaUser->bindValue(":ip1", $_POST['valor']);
+									$pesquisaUser->bindValue(":ip2", $_POST['valor']);
 									$pesquisaUser->execute();
 									if ($pesquisaUser->rowCount() > 0) {
-										echo '<meta http-equiv="refresh" content="0;url=/mod-contasip/' . $_POST['valor'] . '">';
+										echo '<meta http-equiv="refresh" content="0;url=/mod-contasip/' . rawurlencode($_POST['valor']) . '">';
 									} else {
-										echo $lingua['search-erro-ip'];
+										echo htmlspecialchars($lingua['search-erro-ip']);
 									}
 									break;
 
@@ -60,6 +61,7 @@
 						}
 						?>
 						<form method="post">
+							<?= PHBCSRF::field(); ?>
 							<div class="input-group">
 								<div class="input-group-btn search-panel">
 									<select class="form-control select2-no-search select2-hidden-accessible" name="search" data-select2-id="1" tabindex="-1" aria-hidden="true">
@@ -74,7 +76,7 @@
 										</option>
 										<option value="ip">
 											<?= $lingua['search-ip'];?>
-										</option>>
+										</option>
 									</select>
 								</div>
 								<input type="search" class="form-control rounded-0" placeholder="<?= $lingua['search-placeholder'];?>" name="valor">
@@ -96,8 +98,8 @@
 						</a>
 						<div class="dropdown-menu">
 							<div class="header-navheading">
-								<h6 class="main-notification-title"><?= $myUser['username']; ?></h6>
-								<p class="main-notification-text"><?= $myUser['rank_name']; ?></p>
+								<h6 class="main-notification-title"><?= htmlspecialchars($myUser['username'] ?? ''); ?></h6>
+								<p class="main-notification-text"><?= htmlspecialchars($myUser['rank_name'] ?? ''); ?></p>
 							</div>
 							<a class="dropdown-item" href="/sair">
 								<i class="fe fe-power"></i> <?= $lingua['sign-out'];?>

@@ -67,7 +67,7 @@ if (!PHBPermissoes::Check("gerenciamento_hospedarimagem")) {
 										<p class="text-muted card-sub-title"><?= $lingua['gerenciamento-hospedarimagem-texto2']; ?></p>
 									</div>
 									<?php
-									if (isset($_POST['hospedar-imagem']) && PHBPermissoes::Check("gerenciamento_hospedarimagem")) {
+									if (isset($_POST['hospedar-imagem']) && PHBPermissoes::Check("gerenciamento_hospedarimagem") && PHBCSRF::validate()) {
 										if (isset($_FILES['arquivo'])) {
 											$nome = time() . "-" . $_SESSION['id_painel'];
 											$arquivo = $_FILES['arquivo'];
@@ -100,6 +100,7 @@ if (!PHBPermissoes::Check("gerenciamento_hospedarimagem")) {
 									}
 									?>
 									<form method="post" enctype="multipart/form-data">
+										<?= PHBCSRF::field(); ?>
 										<div class="row row-sm">
 											<div class="col-sm-2 col-md-12">
 												<input type="file" class="dropify" data-height="200" name="arquivo" />

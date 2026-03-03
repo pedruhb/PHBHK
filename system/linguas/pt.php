@@ -156,6 +156,7 @@ $lingua['principal-banimentos-tipo-ip'] = "IP";
 $lingua['principal-banimentos-tipo-conta'] = "Conta";
 $lingua['principal-banimentos-tipo-maquina'] = "Máquina";
 $lingua['principal-banimentos-tipo-super'] = "Super";
+$lingua['principal-banimentos-permanente'] = "Permanente";
 $lingua['principal-conversas'] = "Últimas conversas";
 $lingua['principal-conversas-desc'] = "Confira as últimas conversas de usuários.";
 $lingua['principal-conversas-iraoquarto'] = "Ir ao quarto";
@@ -711,6 +712,8 @@ $lingua['gerenciamento-addmobis-xmlroom'] = "XML roomitemtypes Furnitype Tag's";
 $lingua['gerenciamento-addmobis-xmlwall'] = "XML wallitemtypes Furnitype Tag's";
 $lingua['gerenciamento-addmobis-botao'] = "Adicionar Mobis";
 $lingua['gerenciamento-addmobis-log'] = "Adicionou %count% mobis à página %pagina%.";
+$lingua['gerenciamento-addmobis-erro-nome'] = "Nome do catálogo inválido. Use apenas letras, números, espaços, hífens e underscores.";
+$lingua['gerenciamento-addmobis-erro-xml'] = "XML inválido. Verifique o formato do roomitemtypes e wallitemtypes.";
 
 // gerenciamento-arquivos.php 
 $lingua['gerenciamento-arquivos-titulo'] = "Gerenciador de Arquivos";

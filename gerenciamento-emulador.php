@@ -103,7 +103,7 @@ if (!PHBPermissoes::Check("gerenciamento_emulador")) {
 										<p class="text-muted card-sub-title"><?= $lingua['gerenciamento-emulador-texto2']; ?></p>
 									</div>
 									<?php
-									if (isset($_POST['desligar']) && PHBPermissoes::Check("gerenciamento_emulador")) {
+									if (isset($_POST['desligar']) && PHBPermissoes::Check("gerenciamento_emulador") && PHBCSRF::validate()) {
 										if (PHBSocket::SendMessage(json_encode(['key' => 'desligar', 'data' => ['' => '']]))) {
 											PHBLogger::AddLog($lingua['gerenciamento-emulador-desligar-log']);
 											echo '<div class="alert alert-solid-success" role="alert">
@@ -116,7 +116,7 @@ if (!PHBPermissoes::Check("gerenciamento_emulador")) {
 										<span aria-hidden="true">&times;</span></button>
 										<strong>' . $lingua['generico-erro'] . '</strong> ' . $lingua['gerenciamento-emulador-desligar-erro'] . '</div>';
 										}
-									} else if (isset($_POST['reiniciar']) && PHBPermissoes::Check("gerenciamento_emulador")) {
+									} else if (isset($_POST['reiniciar']) && PHBPermissoes::Check("gerenciamento_emulador") && PHBCSRF::validate()) {
 										if (PHBSocket::SendMessage(json_encode(['key' => 'reiniciar', 'data' => ['' => '']]))) {
 											PHBLogger::AddLog($lingua['gerenciamento-emulador-reiniciar-log']);
 											echo '<div class="alert alert-solid-success" role="alert">
@@ -129,7 +129,7 @@ if (!PHBPermissoes::Check("gerenciamento_emulador")) {
 										<span aria-hidden="true">&times;</span></button>
 										<strong>' . $lingua['generico-erro'] . '</strong> ' . $lingua['gerenciamento-emulador-reiniciar-erro'] . '</div>';
 										}
-									} else if (isset($_POST['ligar']) && PHBPermissoes::Check("gerenciamento_emulador") && $config['ArcturusExePath'] != "") {
+									} else if (isset($_POST['ligar']) && PHBPermissoes::Check("gerenciamento_emulador") && PHBCSRF::validate() && $config['ArcturusExePath'] != "") {
 
 										$taskName = "emu".time();
 										shell_exec('SCHTASKS /F /Create /TN '.$taskName.' /TR "' . $config['ArcturusExePath'] . '/run.bat' . '"" /SC DAILY /RU INTERACTIVE');
@@ -146,6 +146,7 @@ if (!PHBPermissoes::Check("gerenciamento_emulador")) {
 									?>
 									<center>
 										<form method="post">
+											<?= PHBCSRF::field(); ?>
 											<div class="btn btn-list">
 												<?php if ($config['ArcturusExePath'] != "") { ?><button name="ligar" class="btn ripple btn-success"><?= $lingua['gerenciamento-emulador-ligar']; ?></button><?php } ?>
 												<button name="desligar" class="btn ripple btn-danger"><?= $lingua['gerenciamento-emulador-desligar']; ?></button>

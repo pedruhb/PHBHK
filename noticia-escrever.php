@@ -78,7 +78,7 @@ if (!PHBPermissoes::Check("noticia_escrever")) {
 										<p class="text-muted card-sub-title"><?= $lingua['noticia-escrever-texto2']; ?></p>
 									</div>
 									<?php
-									if (isset($_POST['postar-noticia']) && PHBPermissoes::Check("noticia_escrever")) {
+									if (isset($_POST['postar-noticia']) && PHBPermissoes::Check("noticia_escrever") && PHBCSRF::validate()) {
 
 										if (isset($_POST['titulo']) && isset($_POST['subtitulo']) && isset($_POST['link_imagem']) && isset($_POST['conteudo']) && isset($_POST['tipo']) && $_POST['titulo'] != "" && $_POST['subtitulo'] != "" && $_POST['link_imagem'] != "" && $_POST['conteudo'] != "" && $_POST['tipo'] != "") {
 
@@ -119,6 +119,7 @@ if (!PHBPermissoes::Check("noticia_escrever")) {
 									}
 									?>
 									<form method="post">
+										<?= PHBCSRF::field(); ?>
 										<div class="row row-sm">
 
 											<div class="col-md-6">

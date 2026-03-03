@@ -82,7 +82,7 @@ if (!isset($_GET['id_noticia'])) {
 										<p class="text-muted card-sub-title"><?= $lingua['noticia-editar-texto2']; ?></p>
 									</div>
 									<?php
-									if (isset($_POST['postar-noticia']) && PHBPermissoes::Check("noticia_editar")) {
+									if (isset($_POST['postar-noticia']) && PHBPermissoes::Check("noticia_editar") && PHBCSRF::validate()) {
 
 										if (isset($_GET['id_noticia']) && isset($_POST['titulo']) && isset($_POST['subtitulo']) && isset($_POST['link_imagem']) && isset($_POST['conteudo']) && isset($_POST['tipo']) && $_POST['titulo'] != "" && $_POST['subtitulo'] != "" && $_POST['link_imagem'] != "" && $_POST['conteudo'] != "" && $_POST['tipo'] != "" && $_GET['id_noticia'] != "") {
 
@@ -138,24 +138,25 @@ if (!isset($_GET['id_noticia'])) {
 
 									?>
 									<form method="post">
+										<?= PHBCSRF::field(); ?>
 										<div class="row row-sm">
 
 											<div class="col-md-6">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['noticia-editar-titulo']; ?></p>
-													<input type="text" class="form-control" name="titulo" placeholder="<?= $lingua['noticia-editar-titulo-placeholder']; ?>" value="<?= $noticia['title']; ?>">
+													<input type="text" class="form-control" name="titulo" placeholder="<?= $lingua['noticia-editar-titulo-placeholder']; ?>" value="<?= htmlspecialchars($noticia['title'] ?? ''); ?>">
 												</div>
 											</div>
 											<div class="col-md-6">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['noticia-editar-subtitulo']; ?></p>
-													<input type="text" class="form-control" name="subtitulo" placeholder="<?= $lingua['noticia-editar-subtitulo-placeholder']; ?>" value="<?= $noticia['shortstory']; ?>">
+													<input type="text" class="form-control" name="subtitulo" placeholder="<?= $lingua['noticia-editar-subtitulo-placeholder']; ?>" value="<?= htmlspecialchars($noticia['shortstory'] ?? ''); ?>">
 												</div>
 											</div>
 											<div class="col-md-6">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['noticia-editar-link-imagem']; ?></p>
-													<input type="text" class="form-control" name="link_imagem" placeholder="<?= $lingua['noticia-editar-link-imagem-placeholder']; ?>" value="<?= $noticia['image']; ?>">
+													<input type="text" class="form-control" name="link_imagem" placeholder="<?= $lingua['noticia-editar-link-imagem-placeholder']; ?>" value="<?= htmlspecialchars($noticia['image'] ?? ''); ?>">
 												</div>
 											</div>
 											<div class="col-md-6">

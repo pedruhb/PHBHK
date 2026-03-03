@@ -71,7 +71,7 @@ if (!PHBPermissoes::Check("mod_filtro")) {
 											<p class="text-muted card-sub-title"><?= $lingua['mod-filtro-texto2'];?></p>
 										</div>
 										<?php
-										if (isset($_POST['proibir']) && PHBPermissoes::Check("mod_filtro_adicionar")) {
+										if (isset($_POST['proibir']) && PHBPermissoes::Check("mod_filtro_adicionar") && PHBCSRF::validate()) {
 											if (isset($_POST['key']) && isset($_POST['replacement']) && isset($_POST['mute']) && isset($_POST['report']) && $_POST['key'] != ""  && $_POST['key'] != ""  && $_POST['mute'] != ""  && $_POST['report'] != "") {
 
 												$addTexts = $db->prepare("INSERT INTO `wordfilter` (`key`, `replacement`, `report`, `mute`) VALUES (:key, :replace, :report, :mute);");
@@ -95,6 +95,7 @@ if (!PHBPermissoes::Check("mod_filtro")) {
 										}
 										?>
 										<form method="post">
+											<?= PHBCSRF::field(); ?>
 											<div class="row row-sm">
 
 												<div class="col-md-3">
@@ -144,7 +145,7 @@ if (!PHBPermissoes::Check("mod_filtro")) {
 									</div>
 									<div class="table-responsive">
 										<?php
-										if (isset($_POST['palavra']) && PHBPermissoes::Check("mod_filtro_apagar")) {
+										if (isset($_POST['palavra']) && PHBPermissoes::Check("mod_filtro_apagar") && PHBCSRF::validate()) {
 											$apagaTexto = $db->prepare("DELETE FROM `wordfilter` WHERE `key`= :key");
 											$apagaTexto->bindValue(':key', $_POST['palavra']);
 											$apagaTexto->execute();
@@ -182,12 +183,12 @@ if (!PHBPermissoes::Check("mod_filtro")) {
 														$log['mute'] = $log['mute'] . " ".$lingua['generico-segundos'];
 												?>
 													<tr>
-														<td class="text-primary"><?= $log['key']; ?></td>
-														<td class="text-primary"><?= $log['replacement']; ?></td>
+														<td class="text-primary"><?= htmlspecialchars($log['key']); ?></td>
+														<td class="text-primary"><?= htmlspecialchars($log['replacement']); ?></td>
 														<td class="text-primary"><?= $log['mute']; ?></td>
 														<td class="text-primary"><?= $log['report']; ?></td>
 														<?php if (PHBPermissoes::Check("mod_filtro_apagar")) { ?><td class="text-primary">
-																<form method="post"><input type="hidden" name="palavra" value="<?= $log['key']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('<?= $lingua['generico-excluir-confirmacao'];?>')"></form>
+																<form method="post"><?= PHBCSRF::field(); ?><input type="hidden" name="palavra" value="<?= htmlspecialchars($log['key']); ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('<?= $lingua['generico-excluir-confirmacao'];?>')"></form>
 															</td>
 														<?php } ?>
 													</tr>

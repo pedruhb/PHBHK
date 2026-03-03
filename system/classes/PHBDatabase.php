@@ -159,10 +159,35 @@ class PHBDatabase
         PHBDatabase::addConfig("FileManagerRootPath", "C:\inetpub\wwwroot\\", "The root folder to edit files in fileManager, set blank to desactive.");
     }
 
+    private static $permissoesWhitelist = [
+        'noticia_escrever', 'noticia_historico', 'noticia_apagar', 'noticia_editar',
+        'logs_conversas', 'logs_console', 'logs_login', 'logs_comprasdequarto', 'logs_pay',
+        'logs_staffs', 'logs_trocas', 'logs_raros', 'logs_hk', 'logs_marketplace',
+        'logs_escolhermobis', 'logs_trocadenome', 'logs_eventos', 'logs_redeem',
+        'gerenciamento_catalogo_paginas', 'gerenciamento_catalogo_items', 'gerenciamento_catalogo_paginas_apagar',
+        'gerenciamento_hospedarimagem', 'gerenciamento_catalogo_paginas_editar', 'gerenciamento_catalogo_item_editar',
+        'gerenciamento_catalogo_item_apagar', 'gerenciamento_enviaralertastaff', 'gerenciamento_textos',
+        'gerenciamento_textos_editar', 'gerenciamento_addmobis', 'gerenciamento_emulador', 'gerenciamento_arquivos',
+        'gerenciamento_bancodedados', 'gerenciamento_permissoes', 'gerenciamento_permissoes_editar',
+        'gerenciamento_permissoespainel', 'gerenciamento_permissoespainel_editar', 'gerenciamento_configuracoespainel',
+        'gerenciamento_configuracoesemulador', 'emblema_hospedar', 'emblema_hospedados', 'emblema_editar', 'emblema_apagar',
+        'mod_filtro', 'mod_filtro_adicionar', 'mod_filtro_apagar', 'mod_bans', 'mod_bans_apagar', 'mod_ip', 'mod_contasip',
+        'usuarios_buscar', 'usuarios_emblemas', 'usuarios_emblemas_apagar', 'usuarios_quartos', 'usuarios_editar',
+        'usuarios_informacoes', 'usuarios_editar_rank', 'usuarios_editar_creditos', 'usuarios_online', 'usuarios_staffs',
+        'usuarios_inventario', 'usuarios_items', 'usuarios_grupos', 'usuarios_ltds', 'usuarios_fakes', 'usuarios_darcreditos',
+        'raros_adicionar', 'raros_adicionados', 'raros_adicionados_apagar', 'raros_editar', 'raros_apagar',
+        'relatorio_onlines', 'relatorio_eventos', 'vips_adicionar', 'vips_usuarios', 'vips_usuarios_editar',
+        'vips_logs', 'vips_usuarios_remover'
+    ];
+
     private static function addPermissao($nome, $padrao)
     {
         global $db;
-        $insere = $db->prepare("ALTER TABLE `phb_hk_permissoes` ADD COLUMN IF NOT EXISTS " . $nome . " ENUM('0','1') NULL DEFAULT '" . $padrao . "'");;
+        if (!in_array($nome, self::$permissoesWhitelist, true)) {
+            return;
+        }
+        $padrao = ($padrao === 0 || $padrao === '0') ? '0' : '1';
+        $insere = $db->prepare("ALTER TABLE `phb_hk_permissoes` ADD COLUMN IF NOT EXISTS `" . $nome . "` ENUM('0','1') NULL DEFAULT '" . $padrao . "'");
         @$insere->execute();
     }
 

@@ -8,14 +8,16 @@ $(function () {
 		})
 		.then(function (data) {
 			var jsonfile = data;
-			var labels = jsonfile.phbplugin_peak.map(function (e) {
+			var peak = jsonfile.phbplugin_peak || [];
+			if (peak.length === 0) peak = [{ timestamp: Math.floor(Date.now()/1000), onlines: 0 }];
+			var labels = peak.map(function (e) {
 				var date = new Date(e.timestamp * 1000);
 				return date;
 			});
-			var onlines = jsonfile.phbplugin_peak.map(function (e) {
+			var onlines = peak.map(function (e) {
 				return e.onlines;
-			});;
-			var quartos = jsonfile.phbplugin_peak.map(function (e) {
+			});
+			var quartos = peak.map(function (e) {
 				return e.quartos;
 			});;
 

@@ -20,6 +20,10 @@ try {
     die("Erro ao obter uma conexão com o servidor MySQL. Verifique as configurações em system/config.php");
 }
 
+/// Cria tabelas e dados iniciais ANTES de carregar a config (phb_hk_settings precisa existir)
+require_once $_SERVER['DOCUMENT_ROOT'].'/system/classes/PHBDatabase.php';
+PHBDatabase::CheckDB();
+
 /// Obtém configurações extras do banco de dados na variável config (com cache de 60s)
 $configCacheFile = sys_get_temp_dir() . '/phb_hk_config_' . md5($database['db'] ?? 'default') . '.cache';
 $configCacheTime = 60;
@@ -52,13 +56,10 @@ if(isset($_SESSION['id_painel'])){
 if($config['IdiomaHK'] == null || $config['IdiomaHK'] == "") $config['IdiomaHK'] = "pt";
 require_once $_SERVER['DOCUMENT_ROOT'].'/system/linguas/'.$config['IdiomaHK'].'.php';
 
-/// Carrega todas as classes
+/// Carrega todas as classes (PHBDatabase já carregado acima)
 foreach (glob($_SERVER['DOCUMENT_ROOT']."/system/classes/*.php") as $arquivo) {
     require_once $_SERVER['DOCUMENT_ROOT']."/system/classes/".basename($arquivo);
 }
-
-/// Database
-PHBDatabase::checkDB();
 
 /// Verificação de VIP's vencidos
 PHBVIP::VerificarVipsVencidos();

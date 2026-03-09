@@ -159,6 +159,7 @@ $lingua['principal-banimentos-permanente'] = "Permanente";
 $lingua['principal-conversas'] = "Últimas conversasiones";
 $lingua['principal-conversas-desc'] = "consulte las ultimas conversaciones de usuarios";
 $lingua['principal-conversas-iraoquarto'] = "Ir a cuarto";
+$lingua['principal-conversas-vazio'] = "No hay conversaciones recientes.";
 
 /// noticia-escrever.php
 $lingua['noticia-escrever-titulo'] = "Escribir una noticia";
@@ -302,6 +303,7 @@ $lingua['logs-pay-destinatario'] = "Destinatario";
 $lingua['logs-pay-valor'] = "Valor";
 $lingua['logs-pay-tipo'] = "Tipo";
 $lingua['logs-pay-data'] = "fecha";
+$lingua['logs-pay-erro-tabela'] = "La tabla phbplugin_paylogs no existe. Instale el plugin PayLogs en el emulador Arcturus para rastrear pagos/apuestas.";
 
 // logs-raros.php
 $lingua['logs-raros-titulo'] = "Historial de compras rares LTD";

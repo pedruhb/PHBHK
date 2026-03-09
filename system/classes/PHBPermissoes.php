@@ -23,8 +23,9 @@ class PHBPermissoes
         global $db;
         global $database;
         global $_SESSION;
-        $stmt = $db->prepare("SELECT COLUMN_NAME FROM `information_schema`.`COLUMNS` WHERE TABLE_SCHEMA='".$database['db']."' AND TABLE_NAME='phb_hk_permissoes' AND COLUMN_NAME LIKE \"".$nome."%\" ORDER BY ORDINAL_POSITION ;");
-        $stmt->bindValue(':userid', $_SESSION['id_painel']);
+        $stmt = $db->prepare("SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = :db AND TABLE_NAME = 'phb_hk_permissoes' AND COLUMN_NAME LIKE :prefix ORDER BY ORDINAL_POSITION");
+        $stmt->bindValue(':db', $database['db']);
+        $stmt->bindValue(':prefix', $nome . '%');
         $stmt->execute();
         while($result = $stmt->fetch()){
             if(PHBPermissoes::Check($result['COLUMN_NAME']))

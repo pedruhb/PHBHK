@@ -306,9 +306,16 @@ if (!isset($_SESSION['id_painel'])) {
 								<table class="table table-hover m-b-0 transcations mt-2">
 									<tbody>
 										<?php
-										$pegarChatlog = $db->prepare("SELECT chatlogs_room.message, chatlogs_room.timestamp, chatlogs_room.room_id, users.username, users.look FROM chatlogs_room, users WHERE chatlogs_room.message != '' AND users.id = chatlogs_room.user_from_id ORDER BY chatlogs_room.timestamp DESC LIMIT 16");
-										$pegarChatlog->execute();
-										while ($msg = $pegarChatlog->fetch()) {
+										$conversas = [];
+										try {
+											$tabelaChat = $db->query("SHOW TABLES LIKE 'chatlogs_room'")->rowCount() > 0;
+											if ($tabelaChat) {
+												$pegarChatlog = $db->prepare("SELECT chatlogs_room.message, chatlogs_room.timestamp, chatlogs_room.room_id, users.username, users.look FROM chatlogs_room, users WHERE chatlogs_room.message != '' AND users.id = chatlogs_room.user_from_id ORDER BY chatlogs_room.timestamp DESC LIMIT 16");
+												$pegarChatlog->execute();
+												$conversas = $pegarChatlog->fetchAll(PDO::FETCH_ASSOC);
+											}
+										} catch (Exception $e) {}
+										foreach ($conversas as $msg) {
 										?>
 											<tr>
 												<td class="wd-5p">
@@ -319,18 +326,21 @@ if (!isset($_SESSION['id_painel'])) {
 												<td>
 													<div class="d-flex align-middle ml-3">
 														<div class="d-inline-block">
-															<h6 class="mb-1"><?= $msg['username']; ?></h6>
-															<p class="mb-0 tx-13 text-muted"><?= mb_strimwidth((strip_tags($msg['message'])), 0, 25, "..."); ?></p>
+															<h6 class="mb-1"><?= htmlspecialchars($msg['username'] ?? ''); ?></h6>
+															<p class="mb-0 tx-13 text-muted"><?= htmlspecialchars(mb_strimwidth(strip_tags($msg['message'] ?? ''), 0, 25, "...")); ?></p>
 														</div>
 													</div>
 												</td>
 												<td class="text-right">
 													<div class="d-inline-block">
-														<h6 class="mb-2 tx-15 font-weight-semibold"><a target="_blank" href="<?= str_replace("%id%", $msg['room_id'], $config['HotelRoomURL']); ?>"><?= $lingua['principal-conversas-iraoquarto']; ?></a></h6>
-														<p class="mb-0 tx-11 text-muted"><?= date("d/m/y \á\s H:i:s", $msg['timestamp']); ?></p>
+														<h6 class="mb-2 tx-15 font-weight-semibold"><a target="_blank" href="<?= str_replace("%id%", $msg['room_id'] ?? '', $config['HotelRoomURL']); ?>"><?= $lingua['principal-conversas-iraoquarto']; ?></a></h6>
+														<p class="mb-0 tx-11 text-muted"><?= date("d/m/y \á\s H:i:s", (int)($msg['timestamp'] ?? 0)); ?></p>
 													</div>
 												</td>
 											</tr>
+										<?php }
+										if (empty($conversas)) { ?>
+											<tr><td colspan="3" class="text-center text-muted py-3"><?= htmlspecialchars($lingua['principal-conversas-vazio'] ?? 'Nenhuma conversa recente.'); ?></td></tr>
 										<?php } ?>
 
 									</tbody>

@@ -82,17 +82,30 @@ if (!PHBPermissoes::Check("logs_pay")) {
 											</thead>
 											<tbody>
 												<?php
-												$obtemLogs = $db->prepare("SELECT phbplugin_paylogs.valor, phbplugin_paylogs.currency, phbplugin_paylogs.time, envia.username AS envia, recebe.username AS recebe FROM phbplugin_paylogs,users envia, users recebe WHERE recebe.id = phbplugin_paylogs.user_recebe AND envia.id = phbplugin_paylogs.user_envia ORDER BY phbplugin_paylogs.id DESC");
-												$obtemLogs->execute();
-												while ($log = $obtemLogs->fetch()) {
+												$logsPayErro = false;
+												try {
+													$tabelaExiste = $db->query("SHOW TABLES LIKE 'phbplugin_paylogs'")->rowCount() > 0;
+													if (!$tabelaExiste) {
+														$logsPayErro = $lingua['logs-pay-erro-tabela'] ?? 'A tabela phbplugin_paylogs não existe. Instale o plugin PayLogs no emulador Arcturus.';
+													} else {
+														$obtemLogs = $db->prepare("SELECT phbplugin_paylogs.valor, phbplugin_paylogs.currency, phbplugin_paylogs.time, envia.username AS envia, recebe.username AS recebe FROM phbplugin_paylogs,users envia, users recebe WHERE recebe.id = phbplugin_paylogs.user_recebe AND envia.id = phbplugin_paylogs.user_envia ORDER BY phbplugin_paylogs.id DESC");
+														$obtemLogs->execute();
+														while ($log = $obtemLogs->fetch()) {
+															$nomeMoeda = $config['NomeCurrency.' . $log['currency']] ?? $log['currency'];
 												?>
 													<tr>
-														<td class="text-primary"><?= $log['envia']; ?></td>
-														<td class="text-primary"><?= $log['recebe']; ?></td>
-														<td class="text-primary"><?= $log['valor']; ?></td>
-														<td class="text-primary"><span class="badge badge-pill badge-primary-light"><?= $config['NomeCurrency.' . $log['currency']]; ?></span></td>
-														<td class="text-primary"><?= date("d/m/y H:i", $log['time']); ?></td>
+														<td class="text-primary"><?= htmlspecialchars($log['envia']); ?></td>
+														<td class="text-primary"><?= htmlspecialchars($log['recebe']); ?></td>
+														<td class="text-primary"><?= htmlspecialchars($log['valor']); ?></td>
+														<td class="text-primary"><span class="badge badge-pill badge-primary-light"><?= htmlspecialchars($nomeMoeda); ?></span></td>
+														<td class="text-primary"><?= date("d/m/y H:i", (int)$log['time']); ?></td>
 													</tr>
+												<?php } } } catch (PDOException $e) {
+													$logsPayErro = $lingua['logs-pay-erro-tabela'] ?? 'A tabela phbplugin_paylogs não existe. Instale o plugin PayLogs no emulador Arcturus.';
+												}
+												if ($logsPayErro) {
+												?>
+													<tr><td colspan="5" class="text-center text-muted py-4"><?= htmlspecialchars($logsPayErro); ?></td></tr>
 												<?php } ?>
 											</tbody>
 										</table>

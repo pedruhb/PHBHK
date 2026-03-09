@@ -80,28 +80,18 @@ if (!PHBPermissoes::Check("noticia_escrever")) {
 									<?php
 									if (isset($_POST['postar-noticia']) && PHBPermissoes::Check("noticia_escrever") && PHBCSRF::validate()) {
 
-										if (isset($_POST['titulo']) && isset($_POST['subtitulo']) && isset($_POST['link_imagem']) && isset($_POST['conteudo']) && isset($_POST['tipo']) && $_POST['titulo'] != "" && $_POST['subtitulo'] != "" && $_POST['link_imagem'] != "" && $_POST['conteudo'] != "" && $_POST['tipo'] != "") {
+										if (isset($_POST['titulo']) && isset($_POST['short_story']) && isset($_POST['link_imagem']) && isset($_POST['conteudo']) && $_POST['titulo'] != "" && $_POST['short_story'] != "" && $_POST['link_imagem'] != "" && $_POST['conteudo'] != "") {
 
-											$postarNoticia = $db->prepare("INSERT INTO `phb_hk_news` (`title`, `image`, `shortstory`, `longstory`, `author`, `date`, `tipo`) VALUES (:titulo, :imagem, :subtitulo, :noticia, :autor, :data, :tipo);");
+											$slug = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $_POST['titulo'])));
+											$postarNoticia = $db->prepare("INSERT INTO `website_articles` (`slug`, `title`, `short_story`, `full_story`, `user_id`, `image`, `can_comment`, `created_at`, `updated_at`) VALUES (:slug, :titulo, :subtitulo, :noticia, :autor, :imagem, '1', NOW(), NOW());");
+											$postarNoticia->bindValue(':slug', $slug);
 											$postarNoticia->bindValue(':titulo', $_POST['titulo']);
-											$postarNoticia->bindValue(':subtitulo', $_POST['subtitulo']);
+											$postarNoticia->bindValue(':subtitulo', $_POST['short_story']);
 											$postarNoticia->bindValue(':imagem', $_POST['link_imagem']);
 											$postarNoticia->bindValue(':noticia', $_POST['conteudo']);
 											$postarNoticia->bindValue(':autor', $_SESSION['id_painel']);
-											$postarNoticia->bindValue(':tipo', $_POST['tipo']);
-											$postarNoticia->bindValue(':data', time());
 											$postarNoticia->execute();
 											$idNoticia = $db->lastInsertId();
-
-											if ($_POST['tipo'] == "promocao") {
-												$inicio_timestamp = date_format(date_create_from_format('d/m/Y H:i:s', $_POST['inicio_promocao']), 'U');
-												$fim_timestamp = date_format(date_create_from_format('d/m/Y H:i:s', $_POST['fim_promocao']), 'U');
-												$postarPromocao = $db->prepare("INSERT INTO `phb_hk_promocoes` (`news_id`, `timestamp_inicio`, `timestamp_fim`) VALUES (:new_id, :inicio, :fim);");
-												$postarPromocao->bindValue(':new_id', $idNoticia);
-												$postarPromocao->bindValue(':inicio', $inicio_timestamp);
-												$postarPromocao->bindValue(':fim', $fim_timestamp);
-												$postarPromocao->execute();
-											}
 
 											PHBLogger::AddLog($lingua['noticia-log'] . "\"" . $_POST['titulo'] . "\" (" . $idNoticia . ").");
 											PHBLogger::NotificarNoticia($idNoticia);
@@ -131,34 +121,13 @@ if (!PHBPermissoes::Check("noticia_escrever")) {
 											<div class="col-md-6">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['noticia-subtitulo']; ?></p>
-													<input type="text" class="form-control" name="subtitulo" placeholder="<?= $lingua['noticia-subtitulo-placeholder']; ?>">
+													<input type="text" class="form-control" name="short_story" placeholder="<?= $lingua['noticia-subtitulo-placeholder']; ?>">
 												</div>
 											</div>
-											<div class="col-md-6">
+											<div class="col-md-12">
 												<div class="form-group">
 													<p class="mg-b-10"><?= $lingua['noticia-link-imagem']; ?></p>
 													<input type="text" class="form-control" name="link_imagem" placeholder="<?= $lingua['noticia-link-imagem-placeholder']; ?>">
-												</div>
-											</div>
-											<div class="col-md-6">
-												<div class="form-group">
-													<p class="mg-b-10"><?= $lingua['noticia-tipo']; ?></p>
-													<select class="form-control" name="tipo" id="tipo">
-														<option value="noticia"><?= $lingua['noticia-tipo-noticia']; ?></option>
-														<option value="promocao"><?= $lingua['noticia-tipo-promocao']; ?></option>
-													</select>
-												</div>
-											</div>
-											<div class="col-md-6" id="iniciopromocao" style="display:none">
-												<div class="form-group">
-													<p class="mg-b-10"><?= $lingua['noticia-promocao-inicio']; ?></p>
-													<input type="text" class="form-control" name="inicio_promocao" placeholder="<?= $lingua['noticia-promocao-inicio-placeholder']; ?>" id="datetimepicker">
-												</div>
-											</div>
-											<div class="col-md-6" id="fimpromocao" style="display:none">
-												<div class="form-group">
-													<p class="mg-b-10"><?= $lingua['noticia-promocao-fim']; ?></p>
-													<input type="text" class="form-control" name="fim_promocao" placeholder="<?= $lingua['noticia-promocao-fim-placeholder']; ?>" id="datetimepicker2">
 												</div>
 											</div>
 											<div class="col-md-12 ">
@@ -181,18 +150,6 @@ if (!PHBPermissoes::Check("noticia_escrever")) {
 		<!-- End Main Content-->
 		<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/system/includes/footer.php'; ?>
 	</div>
-	<script type="text/javascript">
-		document.getElementById('tipo').addEventListener("change", function() {
-			var opcao = document.getElementById('tipo');
-			if (opcao.value == "noticia") {
-				document.getElementById('iniciopromocao').style.display = 'none';
-				document.getElementById('fimpromocao').style.display = 'none';
-			} else if (opcao.value == "promocao") {
-				document.getElementById('iniciopromocao').style.display = '';
-				document.getElementById('fimpromocao').style.display = '';
-			}
-		});
-	</script>
 	<!-- Back-to-top -->
 	<a href="#top" id="back-to-top"><i class="fe fe-arrow-up"></i></a>
 	<!-- Jquery js-->
@@ -231,14 +188,6 @@ if (!PHBPermissoes::Check("noticia_escrever")) {
 		CKEDITOR.replace('ckeditor');
 		CKEDITOR.config.skin = "<?= $skin_ck; ?>";
 		$(function() {
-			$('#datetimepicker').datetimepicker({
-				format: 'dd/mm/yyyy hh:ii:ss',
-				autoclose: true
-			});
-			$('#datetimepicker2').datetimepicker({
-				format: 'dd/mm/yyyy hh:ii:ss',
-				autoclose: true
-			});
 		});
 	</script>
 </body>

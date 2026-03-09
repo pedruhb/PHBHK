@@ -36,7 +36,7 @@ class PHBLogger
         global $lingua;
 
         if ($config['DiscordWebHookNews'] != "") {
-            $getNoticia = $db->prepare("SELECT phb_hk_news.title, phb_hk_news.image, users.username FROM phb_hk_news,users WHERE phb_hk_news.id = :id AND users.id = phb_hk_news.author;");
+            $getNoticia = $db->prepare("SELECT website_articles.title, website_articles.image, users.username FROM website_articles JOIN users ON users.id = website_articles.user_id WHERE website_articles.id = :id;");
             $getNoticia->bindParam(':id', $idnoticia);
             $getNoticia->execute();
             $noticia = $getNoticia->fetch();

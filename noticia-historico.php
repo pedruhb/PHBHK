@@ -73,7 +73,7 @@ if (!PHBPermissoes::Check("noticia_historico")) {
 										<?php
 										if (isset($_POST['id_noticia']) && PHBPermissoes::Check("noticia_apagar") && PHBCSRF::validate()) {
 											$id = $_POST['id_noticia'];
-											$noticias = $db->prepare("UPDATE phb_hk_news SET apagada = '1' WHERE id = :id ");
+											$noticias = $db->prepare("UPDATE website_articles SET deleted_at = NOW() WHERE id = :id ");
 											$noticias->bindParam(':id', $id);
 											$noticias->execute();
 											PHBLogger::AddLog($lingua['noticia-historico-apagar-log']." \"" . $id . "\".");
@@ -90,7 +90,6 @@ if (!PHBPermissoes::Check("noticia_historico")) {
 													<th class="wd-25p"><?= $lingua['noticia-historico-titulo2'];?></th>
 													<th class="wd-20p"><?= $lingua['noticia-historico-subtitulo'];?></th>
 													<th class="wd-15p"><?= $lingua['noticia-historico-autor'];?></th>
-													<th class="wd-20p"><?= $lingua['noticia-historico-tipo'];?></th>
 													<th class="wd-20p"><?= $lingua['noticia-historico-data'];?></th>
 													<?php if (PHBPermissoes::Check("noticia_editar")) { ?><th class="wd-20p"></th><?php } ?>
 													<?php if (PHBPermissoes::Check("noticia_apagar")) { ?><th class="wd-20p"></th><?php } ?>
@@ -98,17 +97,16 @@ if (!PHBPermissoes::Check("noticia_historico")) {
 											</thead>
 											<tbody>
 												<?php
-												$noticias = $db->prepare("SELECT phb_hk_news.id, phb_hk_news.title, phb_hk_news.date, phb_hk_news.shortstory, phb_hk_news.visitas, phb_hk_news.tipo, users.username FROM phb_hk_news,users WHERE users.id = phb_hk_news.author AND phb_hk_news.apagada = '0' ORDER BY phb_hk_news.id DESC;");
+												$noticias = $db->prepare("SELECT website_articles.id, website_articles.title, website_articles.short_story, website_articles.created_at, users.username FROM website_articles JOIN users ON users.id = website_articles.user_id WHERE website_articles.deleted_at IS NULL ORDER BY website_articles.id DESC;");
 												$noticias->execute();
 												while ($noticia = $noticias->fetch()) {
 												?>
 													<tr>
 														<td class="text-primary">#<?= $noticia['id']; ?></td>
 														<td class="text-primary"><?= $noticia['title']; ?></td>
-														<td class="text-primary"><?= $noticia['shortstory']; ?></td>
+														<td class="text-primary"><?= $noticia['short_story']; ?></td>
 														<td class="text-primary"><?= $noticia['username']; ?></td>
-														<td class="text-primary"><span class="badge badge-pill badge-primary-light"><?= $noticia['tipo']; ?></span></td>
-														<td class="text-primary"><?= date("d/m/y H:i", $noticia['date']); ?></td>
+														<td class="text-primary"><?= ($noticia['created_at'] ? date("d/m/y H:i", strtotime($noticia['created_at'])) : '---'); ?></td>
 														<?php if (PHBPermissoes::Check("noticia_editar")) { ?><td class="text-primary"><b><a href="/noticia-editar/<?= $noticia['id']; ?>"><img draggable="false" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVQ4jcWTOw4DIQxEh2jPRG13PhU1vhEV4mbeCuQQVssmRVwivZnxh4CbIiKb31pr4Y4bcK3Vaq1mZpZztpXgT/CxI6aqKKW8Re9ir604i3QpJWwLxBgH6OFHCVJKEBF0mJmvBYjIROQyCTNDVddOfvo557EFX34jxwz7/rzjXB/H5J2969bh/A/GtIXeKzNvf5gh8A0MAGGO+gQGgBNnXrPwXhYvmQAAAABJRU5ErkJggg=="></a></b></td><?php } ?>
 														<?php if (PHBPermissoes::Check("noticia_apagar")) { ?><td class="text-primary">
 																<form method="post"><?= PHBCSRF::field(); ?><input type="hidden" name="id_noticia" value="<?= (int)$noticia['id']; ?>"><input type="image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVQ4jWP0is/8zzCkAeMw9cK2hdMZqWbDfwaG//8bGzEs+d/Y+P8/AwPh8IMpRDYEWQxnLCB7439j43+G+noGhsZGiACUzVhfT7xX4baiuYaJaBNwANp7gVAgEjaAQDRSnJAALgpiF4bpNiMAAAAASUVORK5CYII=" onclick="return confirm('Tem certeza que deseja excluir essa notícia?')"></form>

@@ -344,4 +344,39 @@ $(function() {
 		$(this).toggleClass('active').siblings().removeClass('active');
 	});	
 
+	// Global Action Modal Logic
+	window.PHBConfirm = function(options) {
+		const modal = $('#globalConfirmModal');
+		const body = $('#globalConfirmModalBody');
+		const confirmBtn = $('#globalConfirmBtn');
+		
+		if (options.title) $('#globalConfirmModalLabel').text(options.title);
+		if (options.message) body.text(options.message);
+		if (options.confirmText) confirmBtn.text(options.confirmText);
+		if (options.cancelText) $('.modal-footer .btn-secondary').text(options.cancelText);
+		
+		confirmBtn.off('click').on('click', function() {
+			if (typeof options.onConfirm === 'function') {
+				options.onConfirm();
+			}
+			modal.modal('hide');
+		});
+		
+		modal.modal('show');
+	};
+
+	// Automatic replacement for certain forms
+	$(document).on('click', 'input[type="image"][onclick^="return confirm"]', function(e) {
+		e.preventDefault();
+		const form = $(this).closest('form');
+		const message = $(this).attr('onclick').match(/'([^']+)'/)[1];
+		
+		window.PHBConfirm({
+			message: message,
+			onConfirm: function() {
+				form.submit();
+			}
+		});
+	});
+
 });

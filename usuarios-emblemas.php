@@ -108,7 +108,7 @@ if (!isset($_GET['user_id'])) {
 												while ($emblemas = $obtemEmblemas->fetch()) {
 
 													$obtemTextosEmblemas = $db->prepare("SELECT * FROM phb_hk_emblemas WHERE codigo = :codigo");
-													$obtemTextosEmblemas->bindValue(":codigo",  $emblemas['badge_code']);
+													$obtemTextosEmblemas->bindValue(":codigo", (string)($emblemas['badge_code'] ?? ''));
 													$obtemTextosEmblemas->execute();
 													$TextosEmblemas = $obtemTextosEmblemas->fetch();
 													$TextosEmblemas['nome'] = isset($TextosEmblemas['nome']) ? $TextosEmblemas['nome'] : $lingua['usuarios-emblema-nome-naocadastrado'];

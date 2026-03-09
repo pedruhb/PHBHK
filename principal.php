@@ -285,7 +285,7 @@ if (!isset($_SESSION['id_painel'])) {
 															<tr>
 																<td><span class="badge badge-pill badge-primary-light"><?= $tipo; ?></span></td>
 																<td class="text-primary"><?= date("d/m/y H:i:s", $bans['timestamp']); ?></td>
-																<td class="text-primary"><?= ($bans['ban_expire'] > 0) ? date("d/m/y H:i:s", $bans['ban_expire']) : ($lingua['principal-banimentos-permanente'] ?? 'Permanente'); ?></td>
+																<td class="text-primary"><?= ($bans['ban_expire'] ? date("d/m/y H:i", (int)$bans['ban_expire']) : ($lingua['principal-banimentos-permanente'] ?? 'Permanente')); ?></td>
 																<td class="text-primary"><?= htmlspecialchars($bans['ban_reason'] ?? '-'); ?></td>
 																<td class="text-primary"><?= htmlspecialchars($bans['staff'] ?? '-'); ?></td>
 																<td class="text-primary"><?= htmlspecialchars($valor ?? '-'); ?></td>
